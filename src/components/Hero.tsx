@@ -130,9 +130,9 @@ export default function Hero({ onOpenContact }: HeroProps) {
             >
               <div className="aspect-[5/3] overflow-hidden bg-[var(--surface-input)]">
                 <img
-                  src="/images/artbox-hq/leads-card.webp"
-                  alt="Artbox HQ lead list on sample data, with each invented business scored and sorted by priority"
-                  className="w-full h-full object-cover object-left-top group-hover:scale-105 transition-transform duration-700 ease-out"
+                  src="/images/artbox-hq/mockup-laptop.webp"
+                  alt="A laptop showing the Artbox HQ Pipeline page on sample data: a green card counting 10 leads in the pipeline by stage, Email outreach figures, a Ready to contact list, a Find leads form and a Runner jobs list."
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
               </div>
               <div className="p-4 flex flex-1 flex-col">

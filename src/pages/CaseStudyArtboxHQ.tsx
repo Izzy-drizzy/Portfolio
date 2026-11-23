@@ -127,12 +127,13 @@ export default function CaseStudyArtboxHQ() {
           >
             <figure className="rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
               <ImageZoom
-                src={`${IMG}/leads.webp`}
-                alt="Artbox HQ lead list on sample data. Thirteen invented businesses, each with its trade, town, Google rating and review count, a priority score from 82 down to 19 with a bar (one new lead has no score yet), how it may be reached (Email or Letter / form), whether an owner's mobile is listed, and a sample status. Tabs above count the leads by status, and a note in the sidebar says every business is invented."
-                className="w-full h-auto object-contain block"
+                src={`${IMG}/mockup-laptop.webp`}
+                alt="A laptop showing the Artbox HQ Pipeline page on sample data: a green card counting 10 leads in the pipeline by stage, Email outreach figures, a Ready to contact list, a Find leads form and a Runner jobs list."
+                className="w-full h-auto object-contain block aspect-[4/3]"
+                loading="eager"
               />
               <figcaption className="text-xs text-[var(--text-500)] px-4 py-3 border-t border-[var(--border)]">
-                The lead list, sorted by priority. Screens show sample data.
+                The Pipeline page on a laptop. Screens show sample data.
               </figcaption>
             </figure>
           </motion.div>
@@ -204,6 +205,17 @@ export default function CaseStudyArtboxHQ() {
             </motion.ol>
 
             <div className="grid grid-cols-1 gap-6">
+              <motion.figure variants={fadeUp} className="rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
+                <ImageZoom
+                  src={`${IMG}/leads.webp`}
+                  alt="Artbox HQ lead list on sample data. Thirteen invented businesses, each with its trade, town, Google rating and review count, a priority score from 82 down to 19 with a bar (one new lead has no score yet), how it may be reached (Email or Letter / form), whether an owner's mobile is listed, and a sample status. Tabs above count the leads by status, and a note in the sidebar says every business is invented."
+                  className="w-full h-auto object-contain block"
+                />
+                <figcaption className="text-xs text-[var(--text-500)] px-4 py-3 border-t border-[var(--border)]">
+                  The lead list, sorted by priority. Screens show sample data.
+                </figcaption>
+              </motion.figure>
+
               <motion.figure variants={fadeUp} className="rounded-xl overflow-hidden bg-[var(--surface)] border border-[var(--border)]">
                 <ImageZoom
                   src={`${IMG}/lead-detail.webp`}
@@ -324,16 +336,28 @@ export default function CaseStudyArtboxHQ() {
                   </li>
                 ))}
               </ul>
-              <figure className="rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
-                <ImageZoom
-                  src={`${IMG}/pipeline.webp`}
-                  alt="The Artbox HQ Pipeline page on sample data. A summary of 12 live leads broken down by status, including sample On trial and Paying statuses. A Ready to contact list of the three audited leads. A Find leads form with a trade, a town and a result limit. A Runner jobs list of the latest 8 jobs, marked running, queued, done or failed."
-                  className="w-full h-auto object-contain block"
-                />
-                <figcaption className="text-xs text-[var(--text-500)] px-4 py-3 border-t border-[var(--border)]">
-                  The Pipeline page: lead counts, the search form, and the job queue the runner works through.
-                </figcaption>
-              </figure>
+              <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 items-stretch">
+                <figure className="sm:col-span-3 rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
+                  <ImageZoom
+                    src={`${IMG}/pipeline.webp`}
+                    alt="The Artbox HQ Pipeline page on sample data. A summary of 12 live leads broken down by status, including sample On trial and Paying statuses. A Ready to contact list of the three audited leads. A Find leads form with a trade, a town and a result limit. A Runner jobs list of the latest 8 jobs, marked running, queued, done or failed."
+                    className="w-full h-auto object-contain block"
+                  />
+                  <figcaption className="text-xs text-[var(--text-500)] px-4 py-3 border-t border-[var(--border)]">
+                    The Pipeline page: lead counts, the search form, and the job queue the runner works through.
+                  </figcaption>
+                </figure>
+                <figure className="sm:col-span-2 rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col">
+                  <ImageZoom
+                    src={`${IMG}/mockup-phone.webp`}
+                    alt="A phone showing the Artbox HQ Pipeline page on sample data: 10 leads in the pipeline in a green card with stage counts, and an Email outreach card below it."
+                    className="w-full h-auto object-contain block aspect-[4/3] sm:aspect-auto sm:flex-1 sm:min-h-0 sm:object-cover"
+                  />
+                  <figcaption className="text-xs text-[var(--text-500)] px-4 py-3 border-t border-[var(--border)]">
+                    The Pipeline page on a phone.
+                  </figcaption>
+                </figure>
+              </div>
             </motion.div>
           </motion.div>
         </section>
