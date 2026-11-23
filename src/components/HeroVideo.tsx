@@ -5,6 +5,15 @@ import { posterFor, prefersReducedMotion } from './AutoVideo';
 interface HeroVideoProps {
   src: string;
   label: string;
+  /** False when the video sits on a hidden slide: it pauses, and restarts from 0:00 when active again. Default true. */
+  active?: boolean;
+  /** Default true. A slideshow passes false and moves on from onEnded. */
+  loop?: boolean;
+  onEnded?: () => void;
+  /** Drop the outer aspect box and rounding because a parent frame provides them. */
+  bare?: boolean;
+  /** Default 'auto'. */
+  preload?: 'auto' | 'metadata' | 'none';
 }
 
 /**
@@ -13,7 +22,7 @@ interface HeroVideoProps {
  * press anywhere on the page, unless the visitor has already used the toggle. It pauses when it
  * scrolls out of view or the tab is hidden, and people who ask for reduced motion start on the poster.
  */
-export default function HeroVideo({ src, label }: HeroVideoProps) {
+export default function HeroVideo({ src, label, active = true, loop = true, onEnded, bare = false, preload = 'auto' }: HeroVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const [reduced] = useState(prefersReducedMotion);
@@ -22,6 +31,8 @@ export default function HeroVideo({ src, label }: HeroVideoProps) {
   const [started, setStarted] = useState(!reduced); // false = waiting on the poster (reduced motion)
   const usedToggle = useRef(false);
   const inView = useRef(true);
+  const activeRef = useRef(active);
+  activeRef.current = active;
 
   const play = (withSound: boolean) => {
     const v = videoRef.current;
@@ -37,17 +48,26 @@ export default function HeroVideo({ src, label }: HeroVideoProps) {
     });
   };
 
-  // Start with sound.
+  // Start with sound when active; pause when it stops being active, and restart from 0:00 when it returns.
   useEffect(() => {
-    if (!reduced) play(true);
+    const v = videoRef.current;
+    if (!v) return;
+    if (active) {
+      if (v.currentTime > 0) v.currentTime = 0;
+      if (!reduced && inView.current && document.visibilityState === 'visible') play(true);
+    } else {
+      v.pause();
+      if (reduced) setStarted(false);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [active]);
 
   // If the browser made us start muted, turn the sound on at the visitor's first interaction.
   useEffect(() => {
     const onGesture = (e: Event) => {
       const v = videoRef.current;
       const t = e.target as HTMLElement | null;
+      if (!activeRef.current) return;
       if (t?.closest?.('[data-video-control]')) return; // the controls handle themselves
       if (v && !usedToggle.current && v.muted && !v.paused) {
         v.muted = false;
@@ -70,7 +90,8 @@ export default function HeroVideo({ src, label }: HeroVideoProps) {
     const box = boxRef.current;
     if (!v || !box) return;
     const sync = () => {
-      if (!started) return;
+      if (!started || !activeRef.current) return;
+      if (v.ended) return;
       if (inView.current && document.visibilityState === 'visible') v.play().catch(() => {});
       else v.pause();
     };
@@ -109,21 +130,23 @@ export default function HeroVideo({ src, label }: HeroVideoProps) {
   };
 
   return (
-    <div ref={boxRef} className="relative w-full aspect-video rounded-xl overflow-hidden bg-[#06060b]">
+    <div ref={boxRef} className={bare ? 'relative w-full h-full' : 'relative w-full aspect-video rounded-xl overflow-hidden bg-[#06060b]'}>
       <video
         ref={videoRef}
         src={src}
         poster={posterFor(src)}
-        loop
+        loop={loop}
         playsInline
-        preload="auto"
+        preload={preload}
         aria-label={label}
         className="w-full h-full object-cover"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
+        onEnded={() => { setPlaying(false); onEnded?.(); }}
+        onError={() => onEnded?.()}
       />
 
-      {!started && !playing && (
+      {active && !started && !playing && (
         <button
           type="button"
           data-video-control
@@ -135,7 +158,7 @@ export default function HeroVideo({ src, label }: HeroVideoProps) {
         </button>
       )}
 
-      <button
+      {active && <button
         type="button"
         data-video-control
         onClick={toggleSound}
@@ -145,7 +168,7 @@ export default function HeroVideo({ src, label }: HeroVideoProps) {
         className="absolute bottom-4 right-4 w-10 h-10 rounded-full bg-black/60 border border-white/15 text-white flex items-center justify-center backdrop-blur-sm hover:bg-black/80 transition-colors"
       >
         {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
-      </button>
+      </button>}
     </div>
   );
 }

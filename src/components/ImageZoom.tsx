@@ -6,10 +6,19 @@ interface ImageZoomProps {
   src: string;
   alt: string;
   className?: string;
+  /** Default 'lazy'. */
+  loading?: 'lazy' | 'eager';
+  /** Called with true when the zoom overlay opens and false when it closes. */
+  onOpenChange?: (open: boolean) => void;
 }
 
-export default function ImageZoom({ src, alt, className }: ImageZoomProps) {
+export default function ImageZoom({ src, alt, className, loading = 'lazy', onOpenChange }: ImageZoomProps) {
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    onOpenChange?.(open);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -23,7 +32,7 @@ export default function ImageZoom({ src, alt, className }: ImageZoomProps) {
       <img
         src={src}
         alt={alt}
-        loading="lazy"
+        loading={loading}
         className={`${className} cursor-zoom-in`}
         onClick={() => setOpen(true)}
       />

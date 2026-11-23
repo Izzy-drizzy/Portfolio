@@ -86,13 +86,14 @@ export default function Hero({ onOpenContact }: HeroProps) {
         {/* Right Column - wider, cards side by side */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:col-span-6 lg:col-start-7">
           <motion.div
+            className="h-full"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
           >
             <Link
               to="/work/Hobpay"
-              className="group block relative rounded-xl overflow-hidden bg-[var(--surface)] shadow-sm hover:shadow-md transition-shadow border border-[var(--border)]"
+              className="group flex flex-col h-full relative rounded-xl overflow-hidden bg-[var(--surface)] shadow-sm hover:shadow-md transition-shadow border border-[var(--border)]"
             >
               <div className="aspect-[5/3] overflow-hidden bg-[var(--surface-input)]">
                 <img
@@ -101,15 +102,15 @@ export default function Hero({ onOpenContact }: HeroProps) {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
               </div>
-              <div className="p-4">
-                <WorkLabel kind="Shipped product, in-house team" className="mb-3" />
+              <div className="p-4 flex flex-1 flex-col">
+                <WorkLabel kind="Shipped product, in-house team" className="mb-3 self-start" />
                 <h2 className="text-base font-medium mb-2 leading-snug">
                   Redesigning the core flows of a live consumer fintech product
                 </h2>
                 <p className="text-xs text-[var(--text-400)] mb-3 line-clamp-3">
                   Lead product designer on a platform serving 10,000+ users. I rebuilt the transaction flows and led a web build for the 28% of potential users the Android-only app could not reach.
                 </p>
-                <div className="flex items-center gap-1.5 text-xs font-medium border-t border-[var(--border)] pt-3 mt-1 pb-1">
+                <div className="flex items-center gap-1.5 text-xs font-medium border-t border-[var(--border)] pt-3 mt-auto pb-1">
                   <ArrowRight size={13} />
                   View Case Study
                 </div>
@@ -118,13 +119,14 @@ export default function Hero({ onOpenContact }: HeroProps) {
           </motion.div>
 
           <motion.div
+            className="h-full"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45, ease: "easeOut" }}
           >
             <Link
               to="/work/artbox-hq"
-              className="group block relative rounded-xl overflow-hidden bg-[var(--surface)] shadow-sm hover:shadow-md transition-shadow border border-[var(--border)]"
+              className="group flex flex-col h-full relative rounded-xl overflow-hidden bg-[var(--surface)] shadow-sm hover:shadow-md transition-shadow border border-[var(--border)]"
             >
               <div className="aspect-[5/3] overflow-hidden bg-[var(--surface-input)]">
                 <img
@@ -133,15 +135,15 @@ export default function Hero({ onOpenContact }: HeroProps) {
                   className="w-full h-full object-cover object-left-top group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
               </div>
-              <div className="p-4">
-                <WorkLabel kind="Internal tool" className="mb-3" />
+              <div className="p-4 flex flex-1 flex-col">
+                <WorkLabel kind="Internal tool" className="mb-3 self-start" />
                 <h2 className="text-base font-medium mb-2 leading-snug">
                   Artbox HQ: the CRM my studio runs on
                 </h2>
                 <p className="text-xs text-[var(--text-400)] mb-3 line-clamp-3">
                   I designed and built it in React and Supabase. It finds and scores leads, checks each prospect's website and reviews, and builds a private audit page for each one.
                 </p>
-                <div className="flex items-center gap-1.5 text-xs font-medium border-t border-[var(--border)] pt-3 mt-1 pb-1">
+                <div className="flex items-center gap-1.5 text-xs font-medium border-t border-[var(--border)] pt-3 mt-auto pb-1">
                   <ArrowRight size={13} />
                   View Case Study
                 </div>
