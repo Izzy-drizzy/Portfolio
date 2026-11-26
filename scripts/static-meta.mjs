@@ -19,6 +19,8 @@ for (const f of pages) {
   if (m) seo[m[3]] = { title: m[1], description: m[2] };
 }
 
+// Unlisted pages: marked noindex in the static HTML as well as by the SEO component.
+const NOINDEX_ROUTES = ['/for/monzo', '/for/engine', '/for/metaview'];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 let n = 0;
 for (const { route, image } of routes) {
@@ -26,7 +28,7 @@ for (const { route, image } of routes) {
   if (!info) { console.warn('static-meta: no SEO tag found for', route); continue; }
   const title = `${info.title} | Bukunmi Isijola`;
   const url = SITE + route;
-  const robots = route === '/for/monzo' ? '<meta name="robots" content="noindex, nofollow" />' : '';
+  const robots = NOINDEX_ROUTES.includes(route) ? '<meta name="robots" content="noindex, nofollow" />' : '';
   let html = base
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(info.description)}$2`)

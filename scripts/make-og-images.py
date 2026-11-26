@@ -29,3 +29,43 @@ for name, p in SRC.items():
     out = ImageOps.fit(im, (1200, 630), Image.LANCZOS, centering=CENTERING.get(name, (0.5, 0.5)))
     out.save(f'public/og/{name}.jpg', 'JPEG', quality=84, optimize=True, progressive=True)
     print(name, im.size)
+
+
+# Engine ID photo page (/for/engine): a title card with three phone screens on the site's dark background.
+# Fonts come from the Windows font folder; run this on Windows.
+from PIL import ImageDraw, ImageFont
+def card_engine():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 60)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    d.text((70, 215), 'When the ID', font=title, fill='#F2F2F2')
+    d.text((70, 285), 'photo fails', font=title, fill='#F2F2F2')
+    d.text((70, 380), "A concept for Engine by Starling's", font=sub, fill='#9A9A9A')
+    d.text((70, 416), 'onboarding', font=sub, fill='#9A9A9A')
+    shots = [('s03', 600, 70), ('s07', 800, 130), ('s09', 1000, 70)]
+    for sid, x, y in shots:
+        ph = Image.open(f'public/images/engine-id-photo/screens/{sid}.webp').convert('RGB')
+        w = 175; ph = ph.resize((w, round(ph.height * w / ph.width)), Image.LANCZOS)
+        mask = Image.new('L', ph.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, ph.width - 1, ph.height - 1), 22, fill=255)
+        bg.paste(ph, (x, y), mask)
+        ImageDraw.Draw(bg).rounded_rectangle((x, y, x + ph.width - 1, y + ph.height - 1), 22, outline='#3A3A3A', width=2)
+    bg.save('public/og/engine-id-photo.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('engine-id-photo')
+card_engine()
+
+
+# Metaview page (/for/metaview): a title card with one crop of the spot check panel (no logo in the crop).
+def card_metaview():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    d.text((70, 220), 'Spot check', font=title, fill='#F2F2F2')
+    d.text((70, 330), 'An unsolicited concept for', font=sub, fill='#9A9A9A')
+    d.text((70, 366), "Metaview's Application Review", font=sub, fill='#9A9A9A')
+    im = Image.open('public/images/metaview-spot-check/screens/s02.webp').convert('RGB')
+    crop = im.crop((1464, 0, 2880, 1487)).resize((560, 588), Image.LANCZOS)  # the right-hand panel only
+    x, y = 590, 42
+    mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
+    bg.paste(crop, (x, y), mask)
+    d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
+    bg.save('public/og/metaview-spot-check.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('metaview-spot-check')
+card_metaview()

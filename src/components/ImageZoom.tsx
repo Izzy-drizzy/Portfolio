@@ -6,13 +6,16 @@ interface ImageZoomProps {
   src: string;
   alt: string;
   className?: string;
+  /** Optional intrinsic size, so the layout does not jump while the image loads. */
+  width?: number;
+  height?: number;
   /** Default 'lazy'. */
   loading?: 'lazy' | 'eager';
   /** Called with true when the zoom overlay opens and false when it closes. */
   onOpenChange?: (open: boolean) => void;
 }
 
-export default function ImageZoom({ src, alt, className, loading = 'lazy', onOpenChange }: ImageZoomProps) {
+export default function ImageZoom({ src, alt, className, loading = 'lazy', width, height, onOpenChange }: ImageZoomProps) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -33,6 +36,8 @@ export default function ImageZoom({ src, alt, className, loading = 'lazy', onOpe
         src={src}
         alt={alt}
         loading={loading}
+        width={width}
+        height={height}
         className={`${className} cursor-zoom-in`}
         onClick={() => setOpen(true)}
       />

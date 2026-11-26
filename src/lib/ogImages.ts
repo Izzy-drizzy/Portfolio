@@ -13,4 +13,6 @@ export const OG_IMAGES: Record<string, string> = {
   '/work/Nexora': '/og/nexora.jpg',
   '/work/spotify-sound-match': '/og/spotify-sound-match.jpg',
   '/for/monzo': '/og/monzo-left-to-spend.jpg',
+  '/for/engine': '/og/engine-id-photo.jpg',
+  '/for/metaview': '/og/metaview-spot-check.jpg',
 };

@@ -18,6 +18,8 @@ const CaseStudyFreshRoute = lazy(() => import('./pages/CaseStudyFreshRoute.tsx')
 const CaseStudyNexora = lazy(() => import('./pages/CaseStudyNexora.tsx'));
 const CaseStudySpotifySoundMatch = lazy(() => import('./pages/CaseStudySpotifySoundMatch.tsx'));
 const CaseStudyMonzoLeftToSpend = lazy(() => import('./pages/CaseStudyMonzoLeftToSpend.tsx'));
+const CaseStudyEngineIdPhoto = lazy(() => import('./pages/CaseStudyEngineIdPhoto.tsx'));
+const CaseStudyMetaviewSpotCheck = lazy(() => import('./pages/CaseStudyMetaviewSpotCheck.tsx'));
 const CaseStudyArtboxHQ = lazy(() => import('./pages/CaseStudyArtboxHQ.tsx'));
 import './index.css';
 
@@ -51,6 +53,8 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/work/Nexora" element={<CaseStudyNexora />} />
           <Route path="/work/spotify-sound-match" element={<CaseStudySpotifySoundMatch />} />
           <Route path="/for/monzo" element={<CaseStudyMonzoLeftToSpend />} />
+          <Route path="/for/engine" element={<CaseStudyEngineIdPhoto />} />
+          <Route path="/for/metaview" element={<CaseStudyMetaviewSpotCheck />} />
         </Routes>
         </Suspense>
       </BrowserRouter>
