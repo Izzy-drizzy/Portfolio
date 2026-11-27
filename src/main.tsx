@@ -20,6 +20,10 @@ const CaseStudySpotifySoundMatch = lazy(() => import('./pages/CaseStudySpotifySo
 const CaseStudyMonzoLeftToSpend = lazy(() => import('./pages/CaseStudyMonzoLeftToSpend.tsx'));
 const CaseStudyEngineIdPhoto = lazy(() => import('./pages/CaseStudyEngineIdPhoto.tsx'));
 const CaseStudyMetaviewSpotCheck = lazy(() => import('./pages/CaseStudyMetaviewSpotCheck.tsx'));
+const CaseStudyGearsetAbandonFeature = lazy(() => import('./pages/CaseStudyGearsetAbandonFeature.tsx'));
+const CaseStudyCorgiContractCheck = lazy(() => import('./pages/CaseStudyCorgiContractCheck.tsx'));
+const CaseStudyGranolaRecordingStatus = lazy(() => import('./pages/CaseStudyGranolaRecordingStatus.tsx'));
+const CaseStudyDuffelAssistantRecord = lazy(() => import('./pages/CaseStudyDuffelAssistantRecord.tsx'));
 const CaseStudyArtboxHQ = lazy(() => import('./pages/CaseStudyArtboxHQ.tsx'));
 import './index.css';
 
@@ -55,6 +59,10 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/for/monzo" element={<CaseStudyMonzoLeftToSpend />} />
           <Route path="/for/engine" element={<CaseStudyEngineIdPhoto />} />
           <Route path="/for/metaview" element={<CaseStudyMetaviewSpotCheck />} />
+          <Route path="/for/gearset" element={<CaseStudyGearsetAbandonFeature />} />
+          <Route path="/for/corgi" element={<CaseStudyCorgiContractCheck />} />
+          <Route path="/for/granola" element={<CaseStudyGranolaRecordingStatus />} />
+          <Route path="/for/duffel" element={<CaseStudyDuffelAssistantRecord />} />
         </Routes>
         </Suspense>
       </BrowserRouter>

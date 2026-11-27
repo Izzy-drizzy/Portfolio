@@ -330,7 +330,7 @@ export default function CaseStudyEngineIdPhoto() {
         </section>
 
         {/* ── Prototype ── */}
-        <section id="prototype" className={`${sectionClass} scroll-mt-20`}>
+        <section id="prototype" className={`${sectionClass} scroll-mt-20 overflow-x-clip`}>
           <Reveal>
             <PrototypeFrame
               src="/prototypes/engine-id-photo/index.html"

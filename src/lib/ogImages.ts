@@ -15,4 +15,8 @@ export const OG_IMAGES: Record<string, string> = {
   '/for/monzo': '/og/monzo-left-to-spend.jpg',
   '/for/engine': '/og/engine-id-photo.jpg',
   '/for/metaview': '/og/metaview-spot-check.jpg',
+  '/for/gearset': '/og/gearset-abandon-feature.jpg',
+  '/for/corgi': '/og/corgi-contract-check.jpg',
+  '/for/granola': '/og/granola-recording-status.jpg',
+  '/for/duffel': '/og/duffel-assistant-record.jpg',
 };

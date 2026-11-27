@@ -69,3 +69,79 @@ def card_metaview():
     d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
     bg.save('public/og/metaview-spot-check.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('metaview-spot-check')
 card_metaview()
+
+
+# Gearset page (/for/gearset): a title card with one crop of the Needs a person panel (no logo in the crop).
+def card_gearset():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    d.text((70, 170), 'Abandoning', font=title, fill='#F2F2F2')
+    d.text((70, 248), 'a feature', font=title, fill='#F2F2F2')
+    d.text((70, 360), 'An unsolicited concept for', font=sub, fill='#9A9A9A')
+    d.text((70, 396), 'Gearset Pipelines', font=sub, fill='#9A9A9A')
+    im = Image.open('public/images/gearset-abandon-feature/screens/s03.webp').convert('RGB')
+    crop = im.crop((1795, 500, 2800, 1330)).resize((520, 430), Image.LANCZOS)  # the Needs a person panel only
+    x, y = 640, 100
+    mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
+    bg.paste(crop, (x, y), mask)
+    d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
+    bg.save('public/og/gearset-abandon-feature.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('gearset-abandon-feature')
+card_gearset()
+
+
+# Corgi page (/for/corgi): a title card with one crop of the fix panel (no logo, wordmark or mascot in the crop).
+def card_corgi():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 58)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    d.text((70, 150), 'Checking a policy', font=title, fill='#F2F2F2')
+    d.text((70, 222), 'against a contract', font=title, fill='#F2F2F2')
+    d.text((70, 340), 'An unsolicited concept for', font=sub, fill='#9A9A9A')
+    d.text((70, 376), "Corgi's policyholder platform", font=sub, fill='#9A9A9A')
+    im = Image.open('public/images/corgi-contract-check/screens/s04.webp').convert('RGB')
+    crop = im.crop((1760, 43, 2822, 1152)).resize((440, 459), Image.LANCZOS)  # the cyber limit panel only
+    x, y = 700, 85
+    mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
+    bg.paste(crop, (x, y), mask)
+    d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
+    bg.save('public/og/corgi-contract-check.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('corgi-contract-check')
+card_corgi()
+
+
+# Granola page (/for/granola): a title card with one crop of the uploading status line (no logo or wordmark in the crop).
+def card_granola():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    d.text((70, 200), 'Where is my', font=title, fill='#F2F2F2')
+    d.text((70, 278), 'recording?', font=title, fill='#F2F2F2')
+    d.text((70, 390), 'An unsolicited concept for', font=sub, fill='#9A9A9A')
+    d.text((70, 426), 'Granola on iPhone', font=sub, fill='#9A9A9A')
+    im = Image.open('public/images/granola-recording-status/screens/s04.webp').convert('RGB')
+    crop = im.crop((30, 570, 1050, 1430)).resize((510, 430), Image.LANCZOS)  # the uploading card only
+    x, y = 640, 100
+    mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
+    bg.paste(crop, (x, y), mask)
+    d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
+    bg.save('public/og/granola-recording-status.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('granola-recording-status')
+card_granola()
+
+
+# Duffel page (/for/duffel): a title card with one crop of the Rules list (no logo or wordmark in the crop).
+def card_duffel():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    d.text((70, 190), 'What the', font=title, fill='#F2F2F2')
+    d.text((70, 268), 'Assistant did', font=title, fill='#F2F2F2')
+    d.text((70, 380), 'An unsolicited concept for', font=sub, fill='#9A9A9A')
+    d.text((70, 416), "Duffel's dashboard", font=sub, fill='#9A9A9A')
+    im = Image.open('public/images/duffel-assistant-record/screens/s05.webp').convert('RGB')
+    crop = im.crop((160, 530, 2100, 1440)).resize((520, 244), Image.LANCZOS)  # the rules list only
+    x, y = 640, 193
+    mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
+    bg.paste(crop, (x, y), mask)
+    d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
+    bg.save('public/og/duffel-assistant-record.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('duffel-assistant-record')
+card_duffel()
