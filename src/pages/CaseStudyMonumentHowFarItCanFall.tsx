@@ -31,9 +31,9 @@ function ExtLink({ href, children }: { href: string; children: ReactNode }) {
 }
 
 const alts: Record<string, string> = {
-  r01: "Monument's list of savings accounts rebuilt from the App Store images, with account names and balances",
-  r02: "The start of opening a savings account in Monument's app, rebuilt from the App Store images",
-  s01: 'The accounts screen with an Investments row at £320,000 and a card saying Borrow against your investments, up to £160,000 without selling',
+  r01: "Monument's list of savings accounts rebuilt from the App Store images, with an illustration, a name and an arrow on each row",
+  r02: "The top of an Easy Access Savings account in Monument's app, rebuilt from the App Store images, with the name, balance and rate centred on a teal header",
+  s01: 'The home screen with a total balance of £380,000.00 on a teal header, Easy Access Savings at £60,000.00, Investments at £320,000.00, and under Discover more a card saying Borrow against your investments, up to £160,000 without selling',
   s02: 'The What you can borrow screen with £144,000 chosen, a cost of £768 a month, and a bar showing £80,000 before Monument gets in touch and £128,000 before the client needs to act',
   s03: 'The review screen with both levels in pounds and as a percentage fall, where the money goes, the risk warning in full and a Confirm button',
   s04: 'The loan screen with the headline Your portfolio can fall £80,000 before we get in touch, a bar in three colours, loan to value of 45% in small type and a Try a fall button',

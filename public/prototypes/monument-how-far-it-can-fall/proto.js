@@ -55,18 +55,23 @@
   D.fallDay = new Date(Date.UTC(2026, 11, 11));                    // Friday 11 December: notice
   D.actDay = new Date(Date.UTC(2026, 11, 14));                     // Monday 14 December: action
   D.deadline = addWD(D.actDay, B.workingDays);                     // Monday 21 December
+  D.total = B.savings + B.portfolio;                               // 380,000, s01 total balance
   const must = (c, m) => { if (!c) throw new Error('sum check failed: ' + m); };
   must(D.maxLoan === 160000 && D.available === 16000 && D.ltv === 0.45 && D.monthly === 768, 'basics');
   must(D.noticeLevel === 240000 && D.actionLevel === 192000 && D.noticeRoom === 80000 && D.actionRoom === 128000, 'levels');
   must(st.c.value === 230400 && st.d.value === 185600 && st.b.value === 256000, 'stops');
   must(D.repayTarget === 111360 && D.repay === 32640 && D.savingsAfter === 27360 && D.addInvest === 54400, 'repay');
   must(D.afterActionRoom === 37120, 'after room');
+  must(D.total === 380000, 'total');
 
   // ---------- icons ----------
   const I = {
-    back: '<path d="M14.5 5 7.5 12l7 7"/>', chev: '<path d="m9 5 7 7-7 7"/>',
+    back: '<path d="M20 12H4.5M10.5 5.5 4 12l6.5 6.5"/>', chev: '<path d="m9 5 7 7-7 7"/>',
     user: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-4 3.5-5.5 7-5.5s6.2 1.5 7 5.5"/>',
     tick: '<path d="m5.5 12.5 4.5 4.5 8.5-9.5"/>',
+    home: '<path d="M3.5 10.6 12 3.8l8.5 6.8V20.5h-6v-5.8h-5v5.8h-6z" fill="currentColor" stroke="none"/>',
+    contact: '<path d="M3.8 4.3h16.4v12.2h-7.4L9 20v-3.5H3.8z"/><circle cx="12" cy="8.6" r="1.9"/><path d="M8.6 13.6c.7-1.5 1.9-2.2 3.4-2.2s2.7.7 3.4 2.2"/>',
+    layers: '<path d="M12 3.8 3.5 8.2 12 12.6l8.5-4.4z"/><path d="m3.5 12.2 8.5 4.4 8.5-4.4"/><path d="m3.5 16.2 8.5 4.4 8.5-4.4"/>',
   };
   const ic = (n, s, sw, stl) => `<svg class="ic" viewBox="0 0 24 24" style="width:${s || 20}px;height:${s || 20}px;${stl || ''}" fill="none" stroke="currentColor" stroke-width="${sw || 1.8}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
   // account illustrations (own drawing, in the public screenshots' two colours)
@@ -84,11 +89,13 @@
   // ---------- parts. Everything a person can press carries data-act ----------
   const btn = (act, cls, label, extra) => `<div class="btn${cls ? ' ' + cls : ''}" role="button" tabindex="0" data-act="${act}"${extra || ''}>${label}</div>`;
   const clock = (t) => `<div class="sb" aria-hidden="true"><span>${t}</span><span class="r"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="bat"><i></i></span></span></div>`;
-  const back = (act) => `<div class="back" role="button" tabindex="0" data-act="${act || 'nowhere'}" aria-label="Back">${ic('back', 24, 2)}</div>`;
-  const prof = () => `<div class="prof" role="button" tabindex="0" data-act="nowhere" aria-label="Profile">${ic('user', 20, 1.8)}</div>`;
+  const back = (act) => `<div class="back" role="button" tabindex="0" data-act="${act || 'nowhere'}" aria-label="Back">${ic('back', 24, 1.8)}</div>`;
+  const prof = (cls) => `<div class="prof${cls ? ' ' + cls : ''}" role="button" tabindex="0" data-act="nowhere" aria-label="Profile">${ic('user', 20, 1.8)}</div>`;
   const topbar = (backAct, noProf) => `<div class="top">${back(backAct)}${noProf ? '<div></div>' : prof()}</div>`;
   const head = (time, backAct) => `<div class="stick">${clock(time)}${topbar(backAct, true)}</div>`;
   const foot = (t) => `<div class="foot">${t || 'Concept design. Every figure on this screen is invented and is not an offer.'}</div>`;
+  // home account card (as on the real home): name, balance under it, set left, chevron on the name line
+  const acc = (name, bal, act) => `<div class="acc" role="button" tabindex="0" data-act="${act || 'nowhere'}"><div class="nm">${name}${bal ? `<span class="bal">${bal}</span>` : ''}</div><span class="cv">${ic('chev', 16, 2)}</span></div>`;
   const rowItem = (pic, name, sub, right, act) => `<div class="row" role="button" tabindex="0" data-act="${act || 'nowhere'}">${pic}<div class="nm">${name}${sub ? `<small>${sub}</small>` : ''}</div>${right || ''}${ic('chev', 16, 2)}</div>`;
 
   // the zone bar. One component, portfolio value on the axis from £320,000 down to the axis low.
@@ -119,21 +126,20 @@
 
   const S = {};
 
-  // s01 home with the offer
-  S.s01 = () => `${head('09:41')}
-  <h1 class="h1 sm" style="padding-bottom:14px">Your accounts</h1>
-  <div class="list">
-    ${rowItem(PIC.easy, 'Easy Access Savings', gbp(B.savings), '')}
-    ${rowItem(PIC.isa, 'Easy Access Cash ISA', '')}
-    ${rowItem(PIC.ltd, 'Limited Access Saver', '')}
-    ${rowItem(PIC.fixed, 'Fixed Term', '')}
-    ${rowItem(PIC.notice, 'Notice Account', '')}
-  </div>
-  <div class="sec">Investments</div>
-  <div class="list">${rowItem(PIC.invest, 'Investments', gbp(B.portfolio), '')}</div>
-  <div class="sec">Borrow</div>
-  <div class="newrow" role="button" tabindex="0" data-act="borrow">${PIC.borrow}<div class="nm">Borrow against your investments<small>Up to ${gbp(D.maxLoan)} without selling.</small></div>${ic('chev', 16, 2)}</div>
-  ${foot()}`;
+  // s01 home with the offer. Follows the real home: teal header with a centred total, one card per account held,
+  // Discover more with the promo card, and the tab bar. Home is the current tab, the other tabs show the toast.
+  const pence = (n) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const tabs = () => `<nav class="tabs" aria-label="Main"><div class="tab on" aria-current="page">${ic('home', 24)}Home</div><div class="tab" role="button" tabindex="0" data-act="nowhere">${ic('contact', 24, 1.6)}Contact us</div><div class="tab" role="button" tabindex="0" data-act="nowhere">${ic('layers', 24, 1.6)}More</div></nav>`;
+  S.s01 = () => `<div class="stick hdrhead">${clock('09:41')}<div class="top">${prof()}<div></div></div></div>
+  <div class="homehd"><div class="tb">Total balance</div><div class="tot">${money(D.total)}</div></div>
+  <div class="sec home">Savings accounts</div>
+  <div class="accs">${acc('Easy Access Savings', pence(B.savings))}</div>
+  <div class="sec home">Investments</div>
+  <div class="accs">${acc('Investments', pence(B.portfolio))}</div>
+  <div class="sec home">Discover more</div>
+  <div class="promo" role="button" tabindex="0" data-act="borrow"><div class="nm">Borrow against your investments<small>Up to ${gbp(D.maxLoan)} without selling.</small></div><div class="art">${PIC.borrow}</div></div>
+  <div class="foot ontab">Concept design. Every figure on this screen is invented and is not an offer.</div>
+  ${tabs()}`;
 
   // s02 what you can borrow
   const knobPct = (v) => (v - B.minLoan) / (D.maxLoan - B.minLoan) * 100;
