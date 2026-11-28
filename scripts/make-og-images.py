@@ -145,3 +145,193 @@ def card_duffel():
     d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
     bg.save('public/og/duffel-assistant-record.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('duffel-assistant-record')
 card_duffel()
+
+
+# Viber page (/for/viber): a title card with one crop of the three-figure bar (no logo or wordmark in the crop).
+def card_viber():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    d.text((70, 200), 'Money that', font=title, fill='#F2F2F2')
+    d.text((70, 278), 'waits', font=title, fill='#F2F2F2')
+    d.text((70, 390), 'An unsolicited concept for', font=sub, fill='#9A9A9A')
+    d.text((70, 426), 'Viber Pay', font=sub, fill='#9A9A9A')
+    im = Image.open('public/images/viber-money-that-waits/screens/s02.webp').convert('RGB')
+    crop = im.crop((30, 1190, 1050, 1730)).resize((520, 275), Image.LANCZOS)  # the bar and the three figures only
+    x, y = 640, 178
+    mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
+    bg.paste(crop, (x, y), mask)
+    d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
+    bg.save('public/og/viber-money-that-waits.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('viber-money-that-waits')
+
+
+card_viber()
+
+
+# Arva page (/for/arva): a title card with one crop of the status row and the first checks (no logo or wordmark in the crop).
+def card_arva():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    d.text((70, 190), 'One check,', font=title, fill='#F2F2F2')
+    d.text((70, 268), 'every state', font=title, fill='#F2F2F2')
+    d.text((70, 380), 'An unsolicited concept for', font=sub, fill='#9A9A9A')
+    d.text((70, 416), "Arva's customer profile", font=sub, fill='#9A9A9A')
+    im = Image.open('public/images/arva-check-states/screens/s01.webp').convert('RGB')
+    crop = im.crop((464, 430, 2800, 1190)).resize((520, 169), Image.LANCZOS)  # the status row and the first checks only
+    x, y = 640, 230
+    mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
+    bg.paste(crop, (x, y), mask)
+    d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
+    bg.save('public/og/arva-check-states.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('arva-check-states')
+
+
+card_arva()
+
+
+# Monument page (/for/monument): a title card with one crop of the loan headline and the bar (no logo or wordmark in the crop).
+def card_monument():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    d.text((70, 170), 'How far it', font=title, fill='#F2F2F2')
+    d.text((70, 248), 'can fall', font=title, fill='#F2F2F2')
+    d.text((70, 360), 'An unsolicited concept for', font=sub, fill='#9A9A9A')
+    d.text((70, 396), "Monument's lending against", font=sub, fill='#9A9A9A')
+    d.text((70, 432), 'investments', font=sub, fill='#9A9A9A')
+    im = Image.open('public/images/monument-how-far-it-can-fall/screens/s04.webp').convert('RGB')
+    crop = im.crop((60, 1040, 1020, 1700)).resize((460, 316), Image.LANCZOS)  # the headline and the bar only
+    x, y = 660, 148
+    mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
+    bg.paste(crop, (x, y), mask)
+    d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
+    bg.save('public/og/monument-how-far-it-can-fall.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('monument-how-far-it-can-fall')
+
+
+card_monument()
+
+
+# Letly page (/for/letly): a title card with one crop of December's line of steps (no logo or wordmark in the crop).
+def card_letly():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    d.text((70, 200), 'Where the', font=title, fill='#F2F2F2')
+    d.text((70, 278), 'rent is', font=title, fill='#F2F2F2')
+    d.text((70, 390), 'An unsolicited concept for', font=sub, fill='#9A9A9A')
+    d.text((70, 426), 'the landlord account', font=sub, fill='#9A9A9A')
+    im = Image.open('public/images/letly-where-the-rent-is/screens/s02.webp').convert('RGB')
+    crop = im.crop((40, 450, 1040, 1360)).resize((460, 419), Image.LANCZOS)  # the four steps only
+    x, y = 660, 105
+    mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
+    bg.paste(crop, (x, y), mask)
+    d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
+    bg.save('public/og/letly-where-the-rent-is.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('letly-where-the-rent-is')
+
+
+card_letly()
+
+
+# Fresha page (/for/fresha): a title card with one crop of the new client fee card (no logo or wordmark in the crop).
+def card_fresha():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    d.text((70, 200), 'Check', font=title, fill='#F2F2F2')
+    d.text((70, 278), 'this fee', font=title, fill='#F2F2F2')
+    d.text((70, 390), 'An unsolicited concept for', font=sub, fill='#9A9A9A')
+    d.text((70, 426), 'the Fresha business app', font=sub, fill='#9A9A9A')
+    im = Image.open('public/images/fresha-check-this-fee/screens/s02.webp').convert('RGB')
+    crop = im.crop((40, 915, 1040, 1580)).resize((460, 306), Image.LANCZOS)  # the fee card only
+    x, y = 660, 162
+    mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
+    bg.paste(crop, (x, y), mask)
+    d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
+    bg.save('public/og/fresha-check-this-fee.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('fresha-check-this-fee')
+
+
+card_fresha()
+
+
+# ASOS page (/for/asos): a title card with one crop of the outfit card, four pieces and the total (no logo or wordmark in the crop).
+def card_asos():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    d.text((70, 190), 'An outfit', font=title, fill='#F2F2F2')
+    d.text((70, 268), 'in your size', font=title, fill='#F2F2F2')
+    d.text((70, 380), 'An unsolicited concept for', font=sub, fill='#9A9A9A')
+    d.text((70, 416), 'the ASOS Stylist', font=sub, fill='#9A9A9A')
+    im = Image.open('public/images/asos-outfit-in-your-size/screens/s01.webp').convert('RGB')
+    crop = im.crop((40, 735, 1040, 1730)).resize((400, 398), Image.LANCZOS)  # the outfit card and its total only
+    x, y = 680, 116
+    mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
+    bg.paste(crop, (x, y), mask)
+    d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
+    bg.save('public/og/asos-outfit-in-your-size.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('asos-outfit-in-your-size')
+
+
+card_asos()
+
+
+# Beam page (/for/beam): a title card with one crop of the check bar and the first flagged statements (no logo or wordmark in the crop).
+def card_beam():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    d.text((70, 190), 'Check before', font=title, fill='#F2F2F2')
+    d.text((70, 268), 'you copy', font=title, fill='#F2F2F2')
+    d.text((70, 380), 'An unsolicited concept for', font=sub, fill='#9A9A9A')
+    d.text((70, 416), 'Beam Notes', font=sub, fill='#9A9A9A')
+    im = Image.open('public/images/beam-check-before-you-copy/screens/s01.webp').convert('RGB')
+    crop = im.crop((548, 420, 2708, 1724)).resize((520, 314), Image.LANCZOS)  # the check bar and the first flagged statements only
+    x, y = 640, 158
+    mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
+    bg.paste(crop, (x, y), mask)
+    d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
+    bg.save('public/og/beam-check-before-you-copy.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('beam-check-before-you-copy')
+
+
+card_beam()
+
+
+# Spruce page (/for/spruce): a title card with one crop of the heat loss range and the three inputs (no logo or wordmark in the crop).
+def card_spruce():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    d.text((70, 190), 'The inputs', font=title, fill='#F2F2F2')
+    d.text((70, 268), 'nobody checked', font=title, fill='#F2F2F2')
+    d.text((70, 380), 'An unsolicited concept for', font=sub, fill='#9A9A9A')
+    d.text((70, 416), "Spruce's heat loss design", font=sub, fill='#9A9A9A')
+    im = Image.open('public/images/spruce-inputs-nobody-checked/screens/s01.webp').convert('RGB')
+    crop = im.crop((140, 230, 1020, 1300)).resize((330, 401), Image.LANCZOS)  # the heat loss range and the three inputs only
+    x, y = 700, 115
+    mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
+    bg.paste(crop, (x, y), mask)
+    d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
+    bg.save('public/og/spruce-inputs-nobody-checked.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('spruce-inputs-nobody-checked')
+
+
+card_spruce()
+
+
+# AlphaSense page (/for/alphasense): a title card with one crop of the Assumed so far panel (no logo or wordmark in the crop).
+def card_alphasense():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    d.text((70, 190), 'What the', font=title, fill='#F2F2F2')
+    d.text((70, 268), 'research assumed', font=title, fill='#F2F2F2')
+    d.text((70, 380), 'An unsolicited concept for', font=sub, fill='#9A9A9A')
+    d.text((70, 416), 'Deep Research', font=sub, fill='#9A9A9A')
+    im = Image.open('public/images/alphasense-what-the-research-assumed/screens/s01.webp').convert('RGB')
+    crop = im.crop((1960, 120, 2870, 1330)).resize((400, 532), Image.LANCZOS)  # the Assumed so far panel only
+    x, y = 680, 49
+    mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
+    bg.paste(crop, (x, y), mask)
+    d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
+    bg.save('public/og/alphasense-what-the-research-assumed.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('alphasense-what-the-research-assumed')
+
+
+card_alphasense()

@@ -24,6 +24,15 @@ const CaseStudyGearsetAbandonFeature = lazy(() => import('./pages/CaseStudyGears
 const CaseStudyCorgiContractCheck = lazy(() => import('./pages/CaseStudyCorgiContractCheck.tsx'));
 const CaseStudyGranolaRecordingStatus = lazy(() => import('./pages/CaseStudyGranolaRecordingStatus.tsx'));
 const CaseStudyDuffelAssistantRecord = lazy(() => import('./pages/CaseStudyDuffelAssistantRecord.tsx'));
+const CaseStudyViberMoneyThatWaits = lazy(() => import('./pages/CaseStudyViberMoneyThatWaits.tsx'));
+const CaseStudyArvaCheckStates = lazy(() => import('./pages/CaseStudyArvaCheckStates.tsx'));
+const CaseStudyMonumentHowFarItCanFall = lazy(() => import('./pages/CaseStudyMonumentHowFarItCanFall.tsx'));
+const CaseStudyLetlyWhereTheRentIs = lazy(() => import('./pages/CaseStudyLetlyWhereTheRentIs.tsx'));
+const CaseStudyFreshaCheckThisFee = lazy(() => import('./pages/CaseStudyFreshaCheckThisFee.tsx'));
+const CaseStudyAsosOutfitInYourSize = lazy(() => import('./pages/CaseStudyAsosOutfitInYourSize.tsx'));
+const CaseStudyBeamCheckBeforeYouCopy = lazy(() => import('./pages/CaseStudyBeamCheckBeforeYouCopy.tsx'));
+const CaseStudySpruceInputsNobodyChecked = lazy(() => import('./pages/CaseStudySpruceInputsNobodyChecked.tsx'));
+const CaseStudyAlphaSenseWhatTheResearchAssumed = lazy(() => import('./pages/CaseStudyAlphaSenseWhatTheResearchAssumed.tsx'));
 const CaseStudyArtboxHQ = lazy(() => import('./pages/CaseStudyArtboxHQ.tsx'));
 import './index.css';
 
@@ -63,6 +72,15 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/for/corgi" element={<CaseStudyCorgiContractCheck />} />
           <Route path="/for/granola" element={<CaseStudyGranolaRecordingStatus />} />
           <Route path="/for/duffel" element={<CaseStudyDuffelAssistantRecord />} />
+          <Route path="/for/viber" element={<CaseStudyViberMoneyThatWaits />} />
+          <Route path="/for/arva" element={<CaseStudyArvaCheckStates />} />
+          <Route path="/for/monument" element={<CaseStudyMonumentHowFarItCanFall />} />
+          <Route path="/for/letly" element={<CaseStudyLetlyWhereTheRentIs />} />
+          <Route path="/for/fresha" element={<CaseStudyFreshaCheckThisFee />} />
+          <Route path="/for/asos" element={<CaseStudyAsosOutfitInYourSize />} />
+          <Route path="/for/beam" element={<CaseStudyBeamCheckBeforeYouCopy />} />
+          <Route path="/for/spruce" element={<CaseStudySpruceInputsNobodyChecked />} />
+          <Route path="/for/alphasense" element={<CaseStudyAlphaSenseWhatTheResearchAssumed />} />
         </Routes>
         </Suspense>
       </BrowserRouter>

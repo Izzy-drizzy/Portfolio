@@ -1,0 +1,341 @@
+import { Fragment, useState, type MouseEvent, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import { AlarmClock, ArrowDown, ChartColumn, CircleCheck, Landmark, Play, Route, Send, TriangleAlert, UserPlus } from 'lucide-react';
+import Navigation from '../components/Navigation';
+import Footer from '../components/Footer';
+import ContactModal from '../components/ContactModal';
+import SEO from '../components/SEO';
+import { Reveal, RevealGroup } from '../components/concept/Reveal';
+import PhoneShot from '../components/concept/PhoneShot';
+import Float from '../components/concept/Float';
+import Glow from '../components/concept/Glow';
+import StepRail from '../components/concept/StepRail';
+import PrototypeFrame from '../components/concept/PrototypeFrame';
+import ReadingProgress from '../components/concept/ReadingProgress';
+import { FaintNumeral, NumberMarker } from '../components/concept/FaintNumeral';
+
+// Unlisted page: not linked from Work or the home page, not in the sitemap, and marked noindex.
+const IMG = '/images/letly-where-the-rent-is/screens';
+const W = 1080;
+// Each screen keeps its own height, so no image is stretched or cropped.
+const HEIGHTS: Record<string, number> = {"s01": 2628, "s01b": 2481, "s01c": 2340, "s02": 2340, "s03": 2340, "s04": 2340, "s05": 2340, "s06a": 2340, "s06b": 2544, "s07": 2367, "s08": 2532};
+const STEP = 0.07; // seconds between screens in a row
+
+const linkClass = 'underline underline-offset-2 decoration-[var(--border-md)] hover:text-[var(--text)] hover:decoration-[#F45D01]';
+
+function ExtLink({ href, children }: { href: string; children: ReactNode }) {
+  return <a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>{children}</a>;
+}
+
+const alts: Record<string, string> = {
+  s01: "The landlord account home with a balance of £2,112.00, a card saying December rent is in the account and nothing is needed, and earlier months below",
+  s01b: "The home screen on 3 January with a card saying January rent is late",
+  s01c: "The home screen after the withdrawal, with a balance of £0.00 and a note that the payment is on its way",
+  s02: "December as a line of four steps, each with its date, with the fee in pounds and a note that the fee falls on 1 February 2027",
+  s03: "January rent is late, with the later steps greyed and three short blocks saying what happened, what Letly is doing and what the landlord needs to do",
+  s04: "January recovered, with the line complete, the reminder kept in the record and a balance of £4,224.00",
+  s05: "The withdraw screen with the full balance, the account ending 4417, when it should arrive and the charge",
+  s06a: "The withdrawal on its way, shown as its own line of steps",
+  s06b: "A delayed withdrawal, with a message that the money has left the balance once and will not be sent twice",
+  s07: "The year, with rent collected, fees and the amount paid out, and the next fee change in pounds",
+  s08: "A new landlord with a balance of £0.00, the date the first rent is due and a preview of the steps that will appear",
+};
+
+const src = (id: string) => `${IMG}/${id}.webp`;
+
+function Shown({ id, loading, delay, reveal, className }: { id: string; loading?: 'lazy' | 'eager'; delay?: number; reveal?: boolean; className?: string }) {
+  return <PhoneShot src={src(id)} alt={alts[id]} width={W} height={HEIGHTS[id]} loading={loading} delay={delay} reveal={reveal} className={className} />;
+}
+
+const gridCols = (n: number) =>
+  n >= 6 ? 'md:grid-cols-3' : n === 4 ? 'md:grid-cols-4' : n === 3 ? 'md:grid-cols-3' : n === 2 ? 'md:grid-cols-2' : 'md:grid-cols-1';
+const gridWidth = (n: number) =>
+  n >= 6 ? 'md:max-w-4xl' : n === 4 ? 'md:max-w-4xl' : n === 3 ? 'md:max-w-3xl' : n === 2 ? 'md:max-w-xl' : 'md:max-w-[17rem]';
+// Phone width: a swipeable strip inside its own box. md and up: a grid. The top and bottom padding leaves room for the lift and shadow.
+const stripClass = (n: number) =>
+  `flex gap-4 overflow-x-auto snap-x snap-mandatory pt-1 pb-3 md:overflow-visible md:grid ${gridCols(n)} ${gridWidth(n)}`;
+const stripItem = 'w-[62%] max-w-[16rem] shrink-0 snap-start md:w-auto md:max-w-none md:shrink';
+
+const steps: { title: string; body: string; ids: string[] }[] = [
+  { title: "Home.", body: "The balance is £2,112.00 and the card under it says December's rent is in the account and nothing is needed. Earlier months sit below.", ids: ["s01"] },
+  { title: "A month as a line.", body: "December has four steps: rent due, tenant paid, Letly's fee of £288.00 and £2,112.00 in the account, each with its date. A note says the fee falls to 8.4% on 1 February 2027.", ids: ["s02"] },
+  { title: "Rent is late.", body: "On 3 January the home screen says January's rent is late. The month stops at \"Tenant has not paid yet\" and the later steps are greyed, with the amounts they will show once the rent arrives. Three short blocks say what happened, what Letly is doing and what the landlord needs to do, which is nothing.", ids: ["s01b", "s03"] },
+  { title: "Recovered.", body: "The tenant pays on 6 January. The line completes and keeps the reminder in the record. The balance is £4,224.00.", ids: ["s04"] },
+  { title: "Withdraw.", body: "All £4,224.00, to the account ending 4417, with when it should arrive and the charge.", ids: ["s05"] },
+  { title: "On its way, or delayed.", body: "The withdrawal has its own line of steps. If the bank has not confirmed in time, the screen says the money has left the balance once, that it will not be sent twice, and when Letly will check again. Home shows £0.00 with the payment on its way.", ids: ["s06a", "s06b", "s01c"] },
+  { title: "The year.", body: "Rent collected, fees and the amount paid to the landlord for the tenancy year, with the next fee change in pounds.", ids: ["s07"] },
+];
+
+const decisions = [
+  "Every fee is in pounds beside its percentage, on the month and across the year.",
+  "A late step always answers the same questions in the same order, for rent and for withdrawals.",
+  "The balance counts only money that has arrived. Letly's public card says \"Current Balance\". Mine says \"Available balance\", so rent that is on its way is never shown as money to withdraw.",
+];
+
+const tests = [
+  "Can a landlord tell from the home screen whether they need to do anything? Show it for five seconds and ask.",
+  "How does \"You do not need to do anything\" read on the fifth day of late rent? Test the wording with landlords who have had a late payment.",
+  "Do landlords think about fees by the month or by the year? See which screen they go to when asked what Letly cost them.",
+];
+
+const railSteps = steps.map((s) => ({
+  key: s.title,
+  text: (
+    <p className="text-sm text-[var(--text-400)] leading-relaxed">
+      <strong className="font-semibold text-[var(--text)]">{s.title}</strong> {s.body}
+    </p>
+  ),
+  media: (
+    <div className={stripClass(s.ids.length)}>
+      {s.ids.map((id, i) => (
+        <div key={id} className={stripItem}>
+          <Shown id={id} delay={i * STEP} />
+        </div>
+      ))}
+    </div>
+  ),
+}));
+
+const protoCaptions: Record<string, string> = {
+  s01: "Home. December's rent is in the account and nothing is needed. Open December, or go to 3 January.",
+  s01b: "3 January. January's rent is late. Open it.",
+  s01c: "Home after the withdrawal. £0.00, with the payment on its way.",
+  s01d: "7 January. The rent has arrived. Open January, or withdraw.",
+  s02: "A month as a line. Four steps, each with its date, and the fee in pounds.",
+  s03: "Rent is late. What happened, what Letly is doing and what you need to do.",
+  s04: "Recovered. The line completes and keeps the reminder in the record.",
+  s05: "Withdraw. Where it goes, when it should arrive and the charge.",
+  s06a: "On its way. The withdrawal has its own line of steps.",
+  s06b: "Delayed. The money has left the balance once and will not be sent twice.",
+  s07: "The year. Rent collected, fees and the amount paid out.",
+  s08: "A new landlord. The first due date and a preview of the steps.",
+};
+
+const protoJumps = [
+  { screen: "s01", label: "Start", icon: <Play size={14} /> },
+  { screen: "s02", label: "A month as a line", icon: <Route size={14} /> },
+  { screen: "s03", label: "Rent is late", icon: <AlarmClock size={14} /> },
+  { screen: "s04", label: "Recovered", icon: <CircleCheck size={14} /> },
+  { screen: "s05", label: "Withdraw", icon: <Landmark size={14} /> },
+  { screen: "s06a", label: "On its way", icon: <Send size={14} /> },
+  { screen: "s06b", label: "Delayed", icon: <TriangleAlert size={14} /> },
+  { screen: "s07", label: "The year", icon: <ChartColumn size={14} /> },
+  { screen: "s08", label: "A new landlord", icon: <UserPlus size={14} /> },
+];
+
+function goToPrototype(e: MouseEvent<HTMLAnchorElement>) {
+  const section = document.getElementById('prototype');
+  if (!section) return;
+  e.preventDefault();
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  section.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  document.getElementById('prototype-heading')?.focus({ preventScroll: true });
+  history.replaceState(null, '', '#prototype');
+}
+
+const sectionClass = 'px-4 md:px-10 py-20 border-t border-[var(--border)]';
+const split = 'grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12';
+const bodyCol = 'lg:col-span-7 lg:col-start-6 space-y-4 text-sm text-[var(--text-400)] leading-relaxed';
+
+export default function CaseStudyLetlyWhereTheRentIs() {
+  const [contactOpen, setContactOpen] = useState(false);
+
+  return (
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+      <SEO title="Where the rent is" description="An unsolicited concept for the Letly landlord account. Not affiliated with Letly or Aravis." path="/for/letly" noindex />
+      <Navigation onOpenContact={() => setContactOpen(true)} />
+      <ReadingProgress />
+      <main>
+
+        {/* ── Hero ── */}
+        <section className="pt-28 pb-16 px-7 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center overflow-hidden">
+          <div className="lg:col-span-6 flex flex-col gap-6">
+            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Where the rent is</h1></Reveal>
+            <Reveal delay={0.08}>
+              <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
+                An unsolicited concept for the Letly landlord account. Not affiliated with Letly or Aravis.
+              </p>
+            </Reveal>
+            <Reveal delay={0.16}>
+              <p className="text-xs text-[var(--text-500)] leading-relaxed">Made for: Product Designer. November 2026.</p>
+            </Reveal>
+            <Reveal delay={0.24}>
+              <a href="#prototype" onClick={goToPrototype} className="inline-flex items-center gap-1.5 rounded text-sm text-[#F45D01] underline underline-offset-2 decoration-[#F45D01]/40 hover:decoration-[#F45D01] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text)]">
+                Try the prototype
+                <ArrowDown size={14} aria-hidden="true" />
+              </a>
+            </Reveal>
+          </div>
+
+          <div className="lg:col-span-6 lg:pl-10">
+            <div className="relative mx-auto lg:mx-0 w-[62%] max-w-[17rem] px-1 pb-4">
+              <Glow />
+              <Reveal delay={0.1} y={22}>
+                <Float amplitude={4} duration={7.5}><Shown id="s02" loading="eager" reveal={false} /></Float>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        {/* ── What the product does today ── */}
+        <section className={sectionClass}>
+          <div className={split}>
+            <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">What the product does today</h2></Reveal>
+            <Reveal delay={0.08} className={bodyCol}>
+<p>
+                Letly lets and manages homes for London landlords. On the <ExtLink href="https://letly.ai/service/managed">Managed service</ExtLink>, rent flows through the landlord's account, and Letly chases the tenant when rent is late. The fee is 10% of the monthly rent plus VAT, and the <ExtLink href="https://letly.ai/pricing">pricing page</ExtLink> says it falls by 30% on every tenancy anniversary. The <ExtLink href="https://letly.ai/service/secured">Secured page</ExtLink> carries the one piece of the account that is public: a balance with a Withdraw button.
+              </p>
+              <p>
+                The posting is for Aravis, the financial product Letly is building. It lists accounts and payments among its areas, and asks for costs and product states that people can understand, including errors, delays and recovery.
+              </p>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ── The gap ── */}
+        <section className={sectionClass}>
+          <div className={split}>
+            <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">The gap</h2></Reveal>
+            <Reveal delay={0.08} className={bodyCol}>
+<p>
+                No page shows what a landlord sees in the account. A landlord opens it with one thing in mind: has the rent come, and when can I have it. The harder moments are the ones the posting names. The rent is late, or a withdrawal has not reached the bank.
+              </p>
+              <p>
+                Since no screen of the account is public, nothing here is a rebuild. Letly may well have designed all of this already.
+              </p>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ── The feature ── */}
+        <section className={sectionClass}>
+          <div className={split}>
+            <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">The feature</h2></Reveal>
+            <div className="lg:col-span-7 lg:col-start-6">
+              <Reveal delay={0.08}>
+                <p className="text-2xl md:text-3xl font-medium leading-snug tracking-tight text-[var(--text)]">
+                  Each month's rent is one line of steps, from due to paid out, with the fee in pounds. When a step is late, the screen says what happened, what Letly is doing and whether the landlord needs to do anything.
+                </p>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        {/* ── How it works ── */}
+        <section className={sectionClass}>
+          <Reveal><h2 className="text-2xl font-medium mb-12">How it works</h2></Reveal>
+          <StepRail steps={railSteps} />
+          <div className={`${split} mt-16`}>
+            <div className="lg:col-span-7 lg:col-start-6 space-y-6">
+              <Reveal>
+                <p className="text-sm text-[var(--text-400)] leading-relaxed">
+                  A new landlord sees £0.00, the date the first rent is due, and a preview of the steps that will appear.
+                </p>
+              </Reveal>
+              <RevealGroup>
+                <div className={stripClass(1)}>
+                  <div className={stripItem}>
+                    <Shown id="s08" />
+                  </div>
+                </div>
+              </RevealGroup>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Three decisions ── */}
+        <section className={sectionClass}>
+          <Reveal><h2 className="text-2xl font-medium mb-10">Three decisions</h2></Reveal>
+          <RevealGroup>
+            <ul className="grid grid-cols-1 md:grid-cols-3 gap-6 list-none p-0 m-0">
+              {decisions.map((d, i) => (
+                <Fragment key={d}><Reveal as="li" delay={i * STEP} className="group relative rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 pt-14 text-sm text-[var(--text-400)] leading-relaxed">
+                  <FaintNumeral>{`0${i + 1}`}</FaintNumeral>
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-xl border border-[#F45D01]/50 opacity-0 motion-safe:transition-opacity motion-safe:duration-300 [@media(hover:hover)]:group-hover:opacity-70" />
+                  <span className="relative">{d}</span>
+                </Reveal></Fragment>
+              ))}
+            </ul>
+          </RevealGroup>
+        </section>
+
+        {/* ── What I would test first ── */}
+        <section className={sectionClass}>
+          <div className={split}>
+            <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">What I would test first</h2></Reveal>
+            <RevealGroup className="lg:col-span-7 lg:col-start-6">
+              <ul className="space-y-4 list-none p-0 m-0">
+                {tests.map((t, i) => (
+                  <Fragment key={t}><Reveal as="li" delay={i * STEP} className="flex gap-3 text-sm text-[var(--text-400)] leading-relaxed">
+                    <NumberMarker>{String(i + 1)}</NumberMarker>
+                    <span>{t}</span>
+                  </Reveal></Fragment>
+                ))}
+              </ul>
+            </RevealGroup>
+          </div>
+        </section>
+
+        {/* ── Prototype ── */}
+        <section id="prototype" className={`${sectionClass} scroll-mt-20 overflow-x-clip`}>
+          <Reveal>
+            <PrototypeFrame
+              src="/prototypes/letly-where-the-rent-is/index.html"
+              title="Interactive prototype: where the rent is"
+              width={360}
+              height={780}
+              frame="phone"
+              jumps={protoJumps}
+              jumpsLabel="Jump to a state"
+              captions={protoCaptions}
+              initialScreen="s01"
+              hint="Tap the buttons inside the phone. Nothing is sent or stored."
+              restartLabel="Start again"
+              intro={
+                <div className="space-y-4">
+                  <h2 id="prototype-heading" tabIndex={-1} className="text-2xl font-medium outline-none">See how the feature works for yourself</h2>
+                  <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
+                    This is a working prototype of the landlord account. Open a month, move the date on to see the rent arrive late, withdraw, or jump to any state.
+                  </p>
+                </div>
+              }
+            />
+          </Reveal>
+        </section>
+
+        {/* ── About me ── */}
+        <section className={sectionClass}>
+          <div className={split}>
+            <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">About me</h2></Reveal>
+            <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6 space-y-6">
+              <p className="text-sm text-[var(--text-400)] leading-relaxed">
+                I'm Bukunmi Isijola, a product designer who also builds. At Hobpay I owned end-to-end design for a consumer fintech platform serving 10,000+ users. I rebuilt its core transaction flows, and bill payment completion went from 45% to 85%. At Moolapay I designed a mobile cryptocurrency payments app and cut its send flow from 7 steps to 3.
+              </p>
+              <div className="flex flex-wrap items-center gap-4">
+                <Link to="/" className="text-sm text-[var(--text-300)] underline underline-offset-2 decoration-[var(--border-md)] hover:text-[var(--text)]">
+                  See my other work
+                </Link>
+                <button onClick={() => setContactOpen(true)} className="text-sm px-5 py-2.5 rounded-full bg-[var(--btn-bg)] text-[var(--btn-text)] font-medium">
+                  Get in touch
+                </button>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ── What is real and what is not ── */}
+        <section className="px-4 md:px-10 py-16 border-t border-[var(--border)]">
+          <Reveal className="max-w-3xl">
+            <h2 className="text-sm font-medium text-[var(--text-400)] mb-3">What is real and what is not</h2>
+            <p className="text-xs text-[var(--text-500)] leading-relaxed">
+              Every screen is my design. These come from Letly's public pages: the fee and how it falls, the Withdraw button, the shape of the balance card, the black, white and grey palette and the gradient on the main button. The balance card was read from the page's code, so how it looks here is my reading of it. Inter stands in for Letly's typeface. These are made up: the reminder on the second day, the phone call on the sixth, bank confirmation within two hours, the trace and the next check, a £0.00 charge and same-day withdrawals. All people, addresses, amounts and dates are made up.
+            </p>
+          </Reveal>
+        </section>
+
+      </main>
+      <Footer />
+      <ContactModal isOpen={contactOpen} onClose={() => setContactOpen(false)} />
+    </div>
+  );
+}

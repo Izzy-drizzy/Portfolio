@@ -19,4 +19,13 @@ export const OG_IMAGES: Record<string, string> = {
   '/for/corgi': '/og/corgi-contract-check.jpg',
   '/for/granola': '/og/granola-recording-status.jpg',
   '/for/duffel': '/og/duffel-assistant-record.jpg',
+  '/for/viber': '/og/viber-money-that-waits.jpg',
+  '/for/arva': '/og/arva-check-states.jpg',
+  '/for/monument': '/og/monument-how-far-it-can-fall.jpg',
+  '/for/letly': '/og/letly-where-the-rent-is.jpg',
+  '/for/fresha': '/og/fresha-check-this-fee.jpg',
+  '/for/asos': '/og/asos-outfit-in-your-size.jpg',
+  '/for/beam': '/og/beam-check-before-you-copy.jpg',
+  '/for/spruce': '/og/spruce-inputs-nobody-checked.jpg',
+  '/for/alphasense': '/og/alphasense-what-the-research-assumed.jpg',
 };
