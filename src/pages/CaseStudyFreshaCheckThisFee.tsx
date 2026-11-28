@@ -50,10 +50,10 @@ const gridCols = (n: number) =>
   n >= 6 ? 'md:grid-cols-3' : n === 4 ? 'md:grid-cols-4' : n === 3 ? 'md:grid-cols-3' : n === 2 ? 'md:grid-cols-2' : 'md:grid-cols-1';
 const gridWidth = (n: number) =>
   n >= 6 ? 'md:max-w-4xl' : n === 4 ? 'md:max-w-4xl' : n === 3 ? 'md:max-w-3xl' : n === 2 ? 'md:max-w-xl' : 'md:max-w-[17rem]';
-// Phone width: a swipeable strip inside its own box. md and up: a grid. The top and bottom padding leaves room for the lift and shadow.
+// Phone width: a swipeable strip inside its own box, with a spacer at each end so the first screen sits in the middle. md and up: a grid. The top and bottom padding leaves room for the lift and shadow.
 const stripClass = (n: number) =>
-  `flex gap-4 overflow-x-auto snap-x snap-mandatory pt-1 pb-3 md:overflow-visible md:grid ${gridCols(n)} ${gridWidth(n)}`;
-const stripItem = 'w-[62%] max-w-[16rem] shrink-0 snap-start md:w-auto md:max-w-none md:shrink';
+  `flex gap-4 overflow-x-auto snap-x snap-mandatory pt-1 pb-3 before:shrink-0 before:content-[''] before:basis-[calc(50%_-_min(31%,8rem)_-_1rem)] md:before:hidden after:shrink-0 after:content-[''] after:basis-[calc(50%_-_min(31%,8rem)_-_1rem)] md:after:hidden md:overflow-visible md:grid ${gridCols(n)} ${gridWidth(n)}`;
+const stripItem = 'w-[62%] max-w-[16rem] shrink-0 snap-center md:w-auto md:max-w-none md:shrink';
 
 const steps: { title: string; body: string; ids: string[] }[] = [
   { title: "The calendar.", body: "Appointments from new clients carry a mark. Daniel's haircut on Wednesday shows the fee, £9.00.", ids: ["s01"] },
@@ -186,7 +186,7 @@ export default function CaseStudyFreshaCheckThisFee() {
                 Fresha already shows where such a client came from. Its <ExtLink href="https://www.fresha.com/help-center/knowledge-base/billing-and-fees/101357-marketplace-new-client-fees">help article on new client fees</ExtLink> describes a New Fresha Client label on the appointment, a client source that opens the steps of the booking, and a line in the business wallet when the fee is charged. The same article says fees are non-refundable, and that a business which thinks a fee is wrong should check the client's journey and then contact Support for a review.
               </p>
               <figure className="m-0 pt-4">
-                <div className="max-w-[17rem]">
+                <div className="mx-auto max-w-[17rem] md:mx-0">
                   <Shown id="r01" />
                 </div>
                 <figcaption className="pt-3 text-xs text-[var(--text-500)] leading-relaxed">The calendar in Fresha's App Store images, rebuilt.</figcaption>

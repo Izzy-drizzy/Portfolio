@@ -54,13 +54,13 @@ const gridCols = (n: number) =>
   n >= 6 ? 'md:grid-cols-3' : n === 4 ? 'md:grid-cols-4' : n === 3 ? 'md:grid-cols-3' : n === 2 ? 'md:grid-cols-2' : 'md:grid-cols-1';
 const gridWidth = (n: number) =>
   n >= 6 ? 'md:max-w-4xl' : n === 4 ? 'md:max-w-4xl' : n === 3 ? 'md:max-w-3xl' : n === 2 ? 'md:max-w-xl' : 'md:max-w-[17rem]';
-// Phone width: a swipeable strip inside its own box. md and up: a grid. The top and bottom padding leaves room for the lift and shadow.
+// Phone width: a swipeable strip inside its own box, with a spacer at each end so the first screen sits in the middle. md and up: a grid. The top and bottom padding leaves room for the lift and shadow.
 const stripClass = (n: number) =>
-  `flex gap-4 overflow-x-auto snap-x snap-mandatory pt-1 pb-3 md:overflow-visible md:grid ${gridCols(n)} ${gridWidth(n)}`;
-const stripItem = 'w-[62%] max-w-[16rem] shrink-0 snap-start md:w-auto md:max-w-none md:shrink';
+  `flex gap-4 overflow-x-auto snap-x snap-mandatory pt-1 pb-3 before:shrink-0 before:content-[''] before:basis-[calc(50%_-_min(31%,8rem)_-_1rem)] md:before:hidden after:shrink-0 after:content-[''] after:basis-[calc(50%_-_min(31%,8rem)_-_1rem)] md:after:hidden md:overflow-visible md:grid ${gridCols(n)} ${gridWidth(n)}`;
+const stripItem = 'w-[62%] max-w-[16rem] shrink-0 snap-center md:w-auto md:max-w-none md:shrink';
 
 const steps: { title: string; body: string; ids: string[] }[] = [
-  { title: 'The payment in the chat.', body: 'Eleni sends Nikos €200.00. Nikos has received €40 of his €120 limit. In his chat the payment reads "€200.00 is waiting for you", with seven days left and one button.', ids: ['s01'] },
+  { title: 'The payment in the chat.', body: 'Eleni sends Nikos €200.00. Nikos has a new wallet and has received €40 of its €120 limit. In his chat the payment reads "€200.00 is waiting for you", with seven days left and one button.', ids: ['s01'] },
   { title: 'Why it is waiting.', body: 'A sheet puts the three figures on one bar: €40 received, this payment of €200, and the limit of €120. It says the money goes back to Eleni on Mon 14 Dec if he does not finish.', ids: ['s02'] },
   { title: 'What is left.', body: 'The four things Nikos did when he opened the wallet are ticked. Three are left: a photo of his ID, a selfie and a few details.', ids: ['s03'] },
   { title: 'A photo that is not accepted.', body: 'His first photo is too blurred to read. The screen gives one reason, two tips and a Retake button. The waiting €200.00 stays at the top of every step.', ids: ['s04', 's05'] },
@@ -196,7 +196,7 @@ export default function CaseStudyViberMoneyThatWaits() {
                 Money can be sent from a chat. If the person receiving it has no wallet yet, the payment waits. They see a bubble in the chat asking them to activate their wallet, they have seven days to do it, and the sender can cancel in that time (<ExtLink href="https://help.viber.com/hc/en-us/articles/9820168047645-Send-and-receive-money-on-Viber-Pay">Send and receive money on Viber Pay</ExtLink>).
               </p>
               <figure className="m-0 pt-4">
-                <div className="max-w-[17rem]">
+                <div className="mx-auto max-w-[17rem] md:mx-0">
                   <Shown id="r01" />
                 </div>
               </figure>
@@ -210,7 +210,10 @@ export default function CaseStudyViberMoneyThatWaits() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">The gap</h2></Reveal>
             <Reveal delay={0.08} className={bodyCol}>
               <p>
-                The help centre's list of reasons a payment fails includes the recipient having already reached their payment limit (<ExtLink href="https://help.viber.com/hc/en-us/articles/9755602605469-Viber-Pay-transaction-statuses">Viber Pay transaction statuses</ExtLink>). So a person with no wallet gets seven days to claim the money, and a person with a wallet at its limit gets a failed payment. The second person is the closer of the two to receiving it. They have one thing left to do, which is to finish verification.
+                The help centre's list of reasons a payment fails includes the recipient having already reached their payment limit (<ExtLink href="https://help.viber.com/hc/en-us/articles/9755602605469-Viber-Pay-transaction-statuses">Viber Pay transaction statuses</ExtLink>). So a person with no wallet gets seven days to claim the money, and a person with a new wallet at its €120 limit gets a failed payment. The second person is the closer of the two to receiving it. They have one thing left to do, which is to finish verification.
+              </p>
+              <p>
+                That limit does not clear with time. The help centre says no more transactions go through once it is reached, so finishing verification is the only way that person can receive the money.
               </p>
               <p>
                 Viber Pay is not offered in the UK, so I worked from the help centre's text. The page does not say what happens when a payment would take someone past a limit they have not yet reached. I have assumed it fails in the same way.
@@ -226,7 +229,15 @@ export default function CaseStudyViberMoneyThatWaits() {
             <div className="lg:col-span-7 lg:col-start-6">
               <Reveal delay={0.08}>
                 <p className="text-2xl md:text-3xl font-medium leading-snug tracking-tight text-[var(--text)]">
-                  A payment that would take the recipient over their limit waits for seven days. Both people are told why. The recipient finishes verification from the payment's own message in the chat, and the money arrives when the check passes.
+                  A payment that would take a new wallet past its €120 limit waits for the recipient. They finish verification from the payment's own message in the chat, and the money arrives as soon as the check passes. Both people are told why it is waiting.
+                </p>
+              </Reveal>
+              <Reveal delay={0.16} className="mt-8 max-w-2xl space-y-4 text-sm text-[var(--text-400)] leading-relaxed">
+                <p>
+                  Seven days is the longest the payment waits. The money moves as soon as the check passes, whichever day that is. If the recipient has not finished by the seventh day, it goes back to the sender. I chose seven days because Viber already gives that long to a person with no wallet.
+                </p>
+                <p>
+                  A fully verified wallet at its €4,500 limit is a different case, and this concept does not cover it. Verification is already done, and the help centre gives that limit per month. A payment over it should wait until the allowance resets and then arrive without the recipient doing anything. If the reset is the next day, the money arrives the next day. I have not designed those screens.
                 </p>
               </Reveal>
             </div>
@@ -342,7 +353,7 @@ export default function CaseStudyViberMoneyThatWaits() {
           <Reveal className="max-w-3xl">
             <h2 className="text-sm font-medium text-[var(--text-400)] mb-3">What is real and what is not</h2>
             <p className="text-xs text-[var(--text-500)] leading-relaxed">
-              The first screen is rebuilt from a Viber chat in the App Store images, as far as it could be read. Everything else is my design. No Viber Pay screen was used as a reference, so the Pay parts are built from the help centre's text and may look different from the real ones. The limits, the seven days and the reasons verification fails come from the help centre. These are my assumptions: that a payment over the limit fails today, that the payment provider would allow it to wait, that the sender could cancel it while it waits, and which details a new wallet has already collected. All people, amounts and dates are made up.
+              The first screen is rebuilt from a Viber chat in the App Store images, as far as it could be read. Everything else is my design. No Viber Pay screen was used as a reference, so the Pay parts are built from the help centre's text and may look different from the real ones. The limits, the seven days and the reasons verification fails come from the help centre. These are my assumptions: that a payment over the limit fails today, that the payment provider would allow it to wait, that the sender could cancel it while it waits, which details a new wallet has already collected, and that the €4,500 limit starts again each month. All people, amounts and dates are made up.
             </p>
           </Reveal>
         </section>
