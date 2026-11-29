@@ -62,7 +62,7 @@
   const act = (a, label, under) => (under ? '' : `data-act="${a}" role="button" tabindex="0"${label ? ` aria-label="${label}"` : ''}`);
 
   // ---------- parts ----------
-  const status = (t) => `<div class="sb" aria-hidden="true"><span>${t}</span><span class="r"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="bat"><i></i></span></span></div>`;
+  const status = (t) => `<div class="sb" aria-hidden="true"><span>${t}</span><span class="r"><span class="sig"><i></i><i></i><i></i><i></i></span><svg class="wifi" viewBox="0 0 17 12" width="17" height="12"><path d="M8.5 2.4c2.3 0 4.4.9 6 2.4l1.1-1.2A10.4 10.4 0 0 0 8.5.7 10.4 10.4 0 0 0 1.4 3.6l1.1 1.2a8.7 8.7 0 0 1 6-2.4zm0 3.6c1.4 0 2.6.5 3.6 1.4l1.1-1.2a7.1 7.1 0 0 0-9.4 0l1.1 1.2c1-.9 2.2-1.4 3.6-1.4zm0 3.5c.6 0 1.2.2 1.6.6L8.5 12 6.9 10.1c.4-.4 1-.6 1.6-.6z" fill="currentColor"/></svg><span class="bat"><i></i></span></span></div>`;
   const hdr = (name, backAct, under) => `<div class="hd"><div class="back" ${act(backAct, 'Back', under)}>${ic('back', 24, 2)}</div><div class="ttl"><div class="nm">${name}${ic('chev', 14, 2)}</div><div class="sub">Online</div></div><div class="acts"><div class="ctl" ${act('nowhere', 'Voice call', under)}>${ic('phone', 22, 1.8)}</div><div class="ctl" ${act('nowhere', 'Video call', under)}>${ic('video', 24, 1.8)}</div></div></div>`;
   const cmp = (under) => `<div class="cmp"><div class="in"><div class="ctl" ${act('nowhere', 'Add', under)}>${ic('plus', 22, 1.8)}</div><span class="ph" ${act('nowhere', '', under)}>Message</span><div class="ctl" ${act('nowhere', 'Emoji', under)}>${ic('smile', 22)}</div><div class="ctl" ${act('nowhere', 'Photos', under)}>${ic('img', 22)}</div><div class="ctl" ${act('nowhere', 'Camera', under)}>${ic('cam', 22)}</div><div class="send" ${act('nowhere', 'Voice message', under)}>${ic('mic', 18, 2)}</div></div></div><div class="home"></div>`;
   const day = (t) => `<div class="day">${t}</div>`;
@@ -172,7 +172,7 @@
   <div class="nav"><div class="sp"></div><div class="c">Verification</div><div class="sp"></div></div>
   ${wb(100, left0)}
   <div class="body" style="top:164px">
-   <div class="spin"><svg viewBox="0 0 84 84" width="84" height="84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="#e7e5f4" stroke-width="7"/><path class="arc" d="M42 8a34 34 0 0 1 34 34" fill="none" stroke="#665cac" stroke-width="7" stroke-linecap="round"/><g transform="translate(26 26)" fill="none" stroke="#665cac" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="22" height="15" rx="3"/><path d="M10 14h5M10 19h9"/></g></svg></div>
+   <div class="spin"><svg viewBox="0 0 84 84" width="84" height="84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="#e7e5f4" stroke-width="7"/><path class="arc" d="M42 8a34 34 0 0 1 34 34" fill="none" stroke="#7160f1" stroke-width="7" stroke-linecap="round"/><g transform="translate(26 26)" fill="none" stroke="#7160f1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="22" height="15" rx="3"/><path d="M10 14h5M10 19h9"/></g></svg></div>
    <h2 style="text-align:center;margin-top:18px">We are checking your details</h2>
    <p style="text-align:center">Your ${eur(D.payment)} is still waiting and ${D.sender.first} can see that.</p>
    <div class="nx">
@@ -189,9 +189,9 @@
     `${earlierRecv()}${day(dwm(D.sentAt))}
    ${inRow(D.sender.ini, `<div class="b pay in-first"><div class="lab">Pay</div><div class="amt">${eur(D.payment)}</div><div class="st"><span class="pill-wait s7w">${ic('clock', 15, 2.2)}is waiting for you</span><span class="pill-ok s7r">${ic('tick', 15, 2.6)}You received ${eur(D.payment)}</span></div><div class="tm2">${D.clock.s07}</div></div>`)}
    <div class="sysline">Your identity is verified</div>
-   <div class="walletcard"><div class="t">Your wallet</div><div class="v">${eur(total)}</div>
+   <div class="walletcard"><div class="gr"><div class="t">Your wallet</div><div class="v">${eur(total)}</div></div><div class="wc2">
     <div class="l"><span>Received this month</span><span>${eur(total, false)} of ${eur(D.limitFull, false)}</span></div><div class="mini"><i style="width:${recvPct}"></i></div>
-    <div class="l" style="margin-top:6px"><span>Your limit is now</span><span>${eur(D.limitFull, false)} a month</span></div><div class="lnk" ${act('nowhere')}>Open wallet</div></div>`);
+    <div class="l" style="margin-top:6px"><span>Your limit is now</span><span>${eur(D.limitFull, false)} a month</span></div><div class="lnk" ${act('nowhere')}>Open wallet</div></div></div>`);
 
   // s08 the sender's chat
   S.s08 = () => chatShell(D.recip.name, D.clock.s08,

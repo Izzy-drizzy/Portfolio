@@ -28,8 +28,8 @@ body { -webkit-font-smoothing: antialiased; }
 .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--soft); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font: 500 12px/1 var(--sans); }
 .back { width: 40px; height: 40px; margin-left: -8px; display: flex; align-items: center; justify-content: center; }
 .head { padding: var(--s2) 0 var(--s4); }
-.head .t20 { font-weight: 600; }
-.eyebrow { color: var(--mute); margin-bottom: var(--s1); }
+.head .t20 { font-weight: 400; letter-spacing: -.2px; }
+.eyebrow { color: var(--mute); margin-bottom: var(--s1); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; line-height: 20px; font-weight: 500; }
 
 /* balance card */
 .bal { background: var(--ink); color: #fff; border-radius: 12px; padding: var(--s5) var(--s4) var(--s5) var(--s5); display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s3); }
@@ -38,7 +38,7 @@ body { -webkit-font-smoothing: antialiased; }
 .btn { height: 44px; border-radius: 10px; padding: 0 var(--s4); display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); font: 500 14px/1 var(--sans); white-space: nowrap; }
 .btn.light { background: #fff; color: var(--ink); }
 .btn.off { background: rgba(255,255,255,.14); color: rgba(255,255,255,.55); }
-.btn.primary { background: var(--grad); color: #fff; height: 48px; font-size: 16px; width: 100%; }
+.btn.primary { background: var(--purple); color: #fff; height: 48px; font-size: 16px; width: 100%; }
 .btn.outline { background: #fff; color: var(--purple); border: 1px solid var(--purple); height: 48px; font-size: 16px; width: 100%; }
 
 /* cards */
@@ -85,7 +85,7 @@ body { -webkit-font-smoothing: antialiased; }
 /* three answers */
 .three .q { padding: var(--s3) var(--s4); border-top: 1px solid var(--line); }
 .three .q:first-child { border-top: 0; }
-.three .k { color: var(--mute); margin-bottom: var(--s1); }
+.three .k { color: var(--mute); margin-bottom: var(--s1); text-transform: uppercase; letter-spacing: .08em; font-weight: 500; }
 
 /* withdraw form. The amount box is drawn, not an input */
 .seg { display: flex; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 2px; }
