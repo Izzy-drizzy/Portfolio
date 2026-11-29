@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { RotateCcw } from 'lucide-react';
+import { Lightbulb, RotateCcw } from 'lucide-react';
 import Glow from './Glow';
 import SegmentedSwitch from './SegmentedSwitch';
 
@@ -7,6 +7,8 @@ import SegmentedSwitch from './SegmentedSwitch';
 //   { source: 'concept-proto', type: 'state', screen, brand, ... }
 // on every change and once when ready, and listens for
 //   { target: 'concept-proto', type: 'go' | 'brand' | 'restart', ... }.
+// With `hints`, the prototype loads public/prototypes/guide/guide.js, and the Hints switch sends
+//   { target: 'concept-proto', type: 'hints', on }.
 
 interface ProtoState {
   screen: string;
@@ -37,6 +39,8 @@ interface PrototypeFrameProps {
   /** Screen id whose caption shows before the prototype reports in. Defaults to the first caption. */
   initialScreen?: string;
   hint?: string;
+  /** Show the Hints switch. Only for prototypes wired to the guided hints (hints.js and guide.js). */
+  hints?: boolean;
   restartLabel?: string;
   /** Heading and paragraph, shown above the controls. */
   intro?: ReactNode;
@@ -51,10 +55,13 @@ const controlRing = 'focus-visible:outline focus-visible:outline-2 focus-visible
 
 export default function PrototypeFrame({
   src, title, width, height, frame = 'phone', brands, defaultBrand, brandsLabel = 'Look', jumps, jumpsLabel, captions = {},
-  initialScreen, hint, restartLabel, intro, layout = 'side', narrowHint, className = '',
+  initialScreen, hint, hints = false, restartLabel, intro, layout = 'side', narrowHint, className = '',
 }: PrototypeFrameProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [state, setState] = useState<ProtoState | null>(null);
+  const [hintsOn, setHintsOn] = useState(true);
+  const hintsOnRef = useRef(true);
+  const hintsSynced = useRef(false);
   const [brandIndex, setBrandIndex] = useState(() => Math.max(0, brands?.findIndex((b) => b.id === defaultBrand) ?? 0));
   const ready = state !== null;
 
@@ -67,10 +74,15 @@ export default function PrototypeFrame({
       setState(d as ProtoState);
       const i = brands?.findIndex((b) => b.id === d.brand) ?? -1;
       if (i >= 0) setBrandIndex(i);
+      // the first time the prototype reports in, tell it whether hints are on, so the two agree
+      if (hints && !hintsSynced.current) {
+        hintsSynced.current = true;
+        iframeRef.current.contentWindow?.postMessage({ target: 'concept-proto', type: 'hints', on: hintsOnRef.current }, window.location.origin);
+      }
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
-  }, [brands]);
+  }, [brands, hints]);
 
   const send = useCallback((msg: Record<string, unknown>) => {
     iframeRef.current?.contentWindow?.postMessage({ target: 'concept-proto', ...msg }, window.location.origin);
@@ -86,6 +98,7 @@ export default function PrototypeFrame({
       title={title}
       loading="lazy"
       referrerPolicy="no-referrer"
+      onLoad={() => { hintsSynced.current = false; }}
       className="block h-full w-full border-0"
     />
   );
@@ -136,6 +149,23 @@ export default function PrototypeFrame({
     </button>
   ) : null;
 
+  const hintsEl = hints ? (
+    <button
+      type="button"
+      aria-pressed={hintsOn}
+      onClick={() => {
+        const on = !hintsOn;
+        setHintsOn(on);
+        hintsOnRef.current = on;
+        send({ type: 'hints', on });
+      }}
+      className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 text-sm ${controlRing} ${hintsOn ? 'border-[#F45D01]/40 bg-[#F45D01]/5 text-[var(--text)]' : 'border-[var(--border-md)] bg-[var(--surface)] text-[var(--text-300)]'}`}
+    >
+      <Lightbulb size={14} aria-hidden="true" className={hintsOn ? 'text-[#F45D01]' : 'text-[var(--text-500)]'} />
+      Hints
+    </button>
+  ) : null;
+
   if (layout === 'stacked') {
     // The frame never gets shorter than a readable scale (860px wide), so below lg it scrolls sideways inside its own box.
     // From lg up its height is capped to the viewport. 34px is the browser bar and borders, 8rem the navigation and padding.
@@ -147,7 +177,7 @@ export default function PrototypeFrame({
         {/* The step buttons and Start again share one row, so the frame starts close to the heading. */}
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
           {jumpsEl}
-          {restartEl}
+          {hintsEl ? <div className="flex flex-wrap items-center gap-2">{hintsEl}{restartEl}</div> : restartEl}
         </div>
         <p aria-live="polite" className="h-[3.5rem] text-sm leading-relaxed text-[var(--text-400)] lg:h-6">{caption}</p>
         {narrowHint && <p className="-mt-3 text-xs text-[var(--text-600)] lg:hidden">{narrowHint}</p>}
@@ -210,9 +240,9 @@ export default function PrototypeFrame({
             </div>
           </div>
         )}
-        {restartLabel && (
-          <div className="order-7 lg:order-4">
-            <button
+        {(restartLabel || hintsEl) && (
+          <div className="order-7 flex flex-wrap items-center gap-2 lg:order-4">
+            {restartLabel && <button
               type="button"
               aria-disabled={!ready || undefined}
               onClick={() => { if (ready) send({ type: 'restart' }); }}
@@ -220,7 +250,8 @@ export default function PrototypeFrame({
             >
               <RotateCcw size={14} aria-hidden="true" />
               {restartLabel}
-            </button>
+            </button>}
+            {hintsEl}
           </div>
         )}
         <p aria-live="polite" className="order-4 h-[3.5rem] text-sm leading-relaxed text-[var(--text-400)] lg:order-5">{caption}</p>

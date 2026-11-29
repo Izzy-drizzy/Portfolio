@@ -1,0 +1,108 @@
+/* Guided hints for the concept prototypes. Used with guide.js and a per prototype hints.js.
+   Everything here is scoped to .gh-*, so a prototype without hints, or in static mode, is not touched.
+   Sizes are design pixels: the layer sits inside the element that is scaled with the screen. */
+.gh-layer {
+  --gh-accent: #F45D01;
+  --gh-halo: rgba(244, 93, 1, .45);
+  --gh-font: 13px;
+  --gh-line: 1.35;
+  --gh-maxw: 220px;
+  --gh-pill-maxw: 320px;
+  --gh-pad-y: 8px;
+  --gh-pad-x: 11px;
+  --gh-radius: 10px;
+  --gh-border: 1px;
+  --gh-arrow: 6px;
+  --gh-ring: 2px;
+  --gh-ring-gap: 4px;
+  --gh-halo-size: 8px;
+  --gh-margin: 8px;
+  --gh-edge: 12px;
+  --gh-icon: 14px;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: none;
+}
+/* desktop screens are drawn about 1440 wide and shown at roughly 0.6 to 0.85, so everything is 1.5 times the phone size */
+.gh-layer[data-size="desktop"] {
+  --gh-font: 20px;
+  --gh-maxw: 340px;
+  --gh-pill-maxw: 560px;
+  --gh-pad-y: 12px;
+  --gh-pad-x: 16px;
+  --gh-radius: 15px;
+  --gh-border: 1.5px;
+  --gh-arrow: 9px;
+  --gh-ring: 3px;
+  --gh-ring-gap: 6px;
+  --gh-halo-size: 12px;
+  --gh-margin: 12px;
+  --gh-edge: 18px;
+  --gh-icon: 20px;
+}
+.gh-layer.gh-on { opacity: 1; transition: opacity 200ms ease-out; }
+.gh-layer * { box-sizing: border-box; }
+
+.gh-ring, .gh-bubble, .gh-pill { position: absolute; left: 0; top: 0; display: none; }
+.gh-layer[data-mode="ring"] .gh-ring, .gh-layer[data-mode="ring"] .gh-bubble { display: block; }
+.gh-layer[data-mode="scroll-down"] .gh-pill, .gh-layer[data-mode="scroll-up"] .gh-pill, .gh-layer[data-mode="end"] .gh-pill { display: flex; }
+
+.gh-ring {
+  border: var(--gh-ring) solid var(--gh-accent);
+  box-shadow: 0 0 0 0 var(--gh-halo);
+  animation: gh-pulse 1.6s ease-out infinite;
+}
+/* a thin white line inside the ring, so it still stands out on an orange or dark target */
+.gh-ring::before { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9); }
+@keyframes gh-pulse {
+  0% { box-shadow: 0 0 0 0 var(--gh-halo); }
+  100% { box-shadow: 0 0 0 var(--gh-halo-size) rgba(244, 93, 1, 0); }
+}
+
+.gh-bubble, .gh-pill {
+  background: #141414;
+  color: #fff;
+  border: var(--gh-border) solid rgba(255, 255, 255, .16);
+  border-radius: var(--gh-radius);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .22), 0 1px 3px rgba(0, 0, 0, .2);
+  font: 500 var(--gh-font)/var(--gh-line) system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: 0;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+.gh-bubble { width: max-content; max-width: var(--gh-maxw); padding: var(--gh-pad-y) var(--gh-pad-x); }
+.gh-text { display: block; position: relative; text-wrap: balance; }
+.gh-pill span { text-wrap: balance; }
+.gh-arrow {
+  position: absolute;
+  left: 0;
+  width: calc(var(--gh-arrow) * 2);
+  height: calc(var(--gh-arrow) * 2);
+  margin-left: calc(var(--gh-arrow) * -1);
+  background: #141414;
+  border: var(--gh-border) solid rgba(255, 255, 255, .16);
+  transform: rotate(45deg);
+}
+.gh-bubble.gh-below .gh-arrow { top: calc(var(--gh-arrow) * -1); border-right: 0; border-bottom: 0; }
+.gh-bubble.gh-above .gh-arrow { bottom: calc(var(--gh-arrow) * -1); border-left: 0; border-top: 0; }
+
+.gh-pill {
+  align-items: center;
+  gap: calc(var(--gh-pad-x) * .6);
+  width: max-content;
+  max-width: var(--gh-pill-maxw);
+  padding: var(--gh-pad-y) calc(var(--gh-pad-x) * 1.3);
+  border-radius: 999px;
+}
+.gh-layer[data-mode="end"] .gh-pill { border-radius: var(--gh-radius); }
+.gh-pill svg { width: var(--gh-icon); height: var(--gh-icon); flex-shrink: 0; display: none; }
+.gh-layer[data-mode="scroll-down"] .gh-pill svg, .gh-layer[data-mode="scroll-up"] .gh-pill svg { display: block; }
+.gh-layer[data-mode="scroll-up"] .gh-pill svg { transform: rotate(180deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-ring { animation: none !important; box-shadow: 0 0 0 calc(var(--gh-halo-size) / 2) rgba(244, 93, 1, .18) !important; }
+  .gh-layer.gh-on { transition: none !important; }
+}
