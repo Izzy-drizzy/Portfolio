@@ -400,9 +400,10 @@
     el.textContent = gbp(from) + ' to ' + gbp(from);
     later(() => {
       const t0 = win.performance.now();
-      const frame = (now) => {
+      // Time is read here, not taken from the frame callback: inside an iframe that argument can be on another clock.
+      const frame = () => {
         raf = 0;
-        const t = Math.min(1, Math.max(0, (now - t0) / TM.count));
+        const t = Math.min(1, Math.max(0, (win.performance.now() - t0) / TM.count));
         const e = 1 - (1 - t) * (1 - t);
         el.textContent = gbp(from) + ' to ' + gbp(from + (to - from) * e);
         if (t < 1) raf = win.requestAnimationFrame(frame);

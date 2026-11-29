@@ -437,9 +437,10 @@
     el.textContent = f1(from) + ' kW';
     const start = win.performance.now() + 220, dur = 700;
     const id = ++tween;
-    const step = (now) => {
+    // Time is read here, not taken from the frame callback: inside an iframe that argument can be on another clock.
+    const step = () => {
       if (id !== tween || !el.isConnected) return;
-      const t = Math.min(1, Math.max(0, (now - start) / dur));
+      const t = Math.min(1, Math.max(0, (win.performance.now() - start) / dur));
       const e = 1 - Math.pow(1 - t, 3);
       el.textContent = f1(from + (to - from) * e) + ' kW';
       if (t < 1) win.requestAnimationFrame(step); else el.textContent = f1(to) + ' kW';

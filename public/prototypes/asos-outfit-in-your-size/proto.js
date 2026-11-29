@@ -316,15 +316,19 @@
     el.textContent = gbp(from);
     later(() => {
       const t0 = win.performance.now();
-      const step = (now) => {
+      // Time is read here, not taken from the frame callback: inside an iframe that argument can be on another clock.
+      const step = () => {
         rafs.clear();
-        const k = Math.min(1, (now - t0) / TM.count);
+        const k = Math.min(1, Math.max(0, (win.performance.now() - t0) / TM.count));
         const e = 1 - Math.pow(1 - k, 3);
         el.textContent = gbp(k >= 1 ? toVal : from + (toVal - from) * e);
         if (k < 1) rafs.add(win.requestAnimationFrame(step));
       };
       rafs.add(win.requestAnimationFrame(step));
     }, TM.countDelay);
+    // A browser can hold back animation frames in a frame it treats as hidden. The end figure is set on a timer as well,
+    // so the total never stays on the old figure.
+    later(() => { el.textContent = gbp(toVal); }, TM.countDelay + TM.count + 120);
   }
 
   // the price line on the size sheet fades from one size to the other

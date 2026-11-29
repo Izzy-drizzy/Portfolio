@@ -340,9 +340,10 @@
     if (!fill || !mbEl || !stUp || !stWr) return;
     const from = D.size.sent, to = D.size.total;
     const t0 = win.performance.now() + TM.uploadDelay;
-    const frame = (now) => {
+    // Time is read here, not taken from the frame callback: inside an iframe that argument can be on another clock.
+    const frame = () => {
       raf = 0;
-      const t = Math.min(1, Math.max(0, (now - t0) / TM.uploadFill));
+      const t = Math.min(1, Math.max(0, (win.performance.now() - t0) / TM.uploadFill));
       const e = 1 - (1 - t) * (1 - t);
       const v = from + (to - from) * e;
       if (t > 0) { fill.style.setProperty('--p', (v / to * 100).toFixed(2) + '%'); mbEl.textContent = mb(v) + " of " + mb(to) + " MB"; }
