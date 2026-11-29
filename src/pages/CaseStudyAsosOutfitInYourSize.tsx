@@ -9,7 +9,7 @@ import { Reveal, RevealGroup } from '../components/concept/Reveal';
 import PhoneShot from '../components/concept/PhoneShot';
 import Float from '../components/concept/Float';
 import Glow from '../components/concept/Glow';
-import StepRail from '../components/concept/StepRail';
+import StepRail, { RailAside } from '../components/concept/StepRail';
 import PrototypeFrame from '../components/concept/PrototypeFrame';
 import ReadingProgress from '../components/concept/ReadingProgress';
 import { FaintNumeral, NumberMarker } from '../components/concept/FaintNumeral';
@@ -232,24 +232,22 @@ export default function CaseStudyAsosOutfitInYourSize() {
             </p>
           </Reveal>
           <StepRail steps={railSteps} />
-          <div className={`${split} mt-16`}>
-            <div className="lg:col-span-7 lg:col-start-6 space-y-6">
-              <Reveal>
-                <p className="text-sm text-[var(--text-400)] leading-relaxed">
-                  Sometimes nothing similar is in stock. Then the Stylist says so and offers the outfit without that piece. It also offers to tell the shopper when their size is back. When it is, the message says what time the stock was checked.
-                </p>
-              </Reveal>
-              <RevealGroup>
-                <div className={stripClass(2)}>
-                  {['s07', 's08'].map((id, i) => (
-                    <div key={id} className={stripItem}>
-                      <Shown id={id} delay={i * STEP} />
-                    </div>
-                  ))}
+          <RailAside
+            className="mt-16"
+            text={(
+              <p className="text-sm text-[var(--text-400)] leading-relaxed">
+                Sometimes nothing similar is in stock. Then the Stylist says so and offers the outfit without that piece. It also offers to tell the shopper when their size is back. When it is, the message says what time the stock was checked.
+              </p>
+            )}
+          >
+            <div className={stripClass(2)}>
+              {['s07', 's08'].map((id, i) => (
+                <div key={id} className={stripItem}>
+                  <Shown id={id} delay={i * STEP} />
                 </div>
-              </RevealGroup>
+              ))}
             </div>
-          </div>
+          </RailAside>
         </section>
 
         {/* ── Three decisions ── */}

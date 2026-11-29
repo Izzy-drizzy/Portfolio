@@ -14,6 +14,19 @@ function reduced() {
 }
 
 /**
+ * A row that follows the steps and keeps their columns: text on the left under the step text, screens on the right.
+ * It has no number and the rail does not run through it.
+ */
+export function RailAside({ text, children, className = '' }: { text: ReactNode; children: ReactNode; className?: string }) {
+  return (
+    <div className={`grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-12 lg:pl-14 ${className}`}>
+      <Reveal className="self-start lg:sticky lg:top-28 lg:col-span-4">{text}</Reveal>
+      <RevealGroup className="min-w-0 lg:col-span-8">{children}</RevealGroup>
+    </div>
+  );
+}
+
+/**
  * Numbered steps down a thin rail. From the lg breakpoint the line fills as the reader scrolls, the marker of the step
  * in view is highlighted, and the text column stays in view while its screens scroll past. Below lg the rail is dropped
  * and the number sits inline with the text.

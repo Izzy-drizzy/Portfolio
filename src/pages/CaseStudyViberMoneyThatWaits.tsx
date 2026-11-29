@@ -9,7 +9,7 @@ import { Reveal, RevealGroup } from '../components/concept/Reveal';
 import PhoneShot from '../components/concept/PhoneShot';
 import Float from '../components/concept/Float';
 import Glow from '../components/concept/Glow';
-import StepRail from '../components/concept/StepRail';
+import StepRail, { RailAside } from '../components/concept/StepRail';
 import PrototypeFrame from '../components/concept/PrototypeFrame';
 import ReadingProgress from '../components/concept/ReadingProgress';
 import { FaintNumeral, NumberMarker } from '../components/concept/FaintNumeral';
@@ -253,24 +253,22 @@ export default function CaseStudyViberMoneyThatWaits() {
             </p>
           </Reveal>
           <StepRail steps={railSteps} />
-          <div className={`${split} mt-16`}>
-            <div className="lg:col-span-7 lg:col-start-6 space-y-6">
-              <Reveal>
-                <p className="text-sm text-[var(--text-400)] leading-relaxed">
-                  Eleni sees the same payment in her own chat. It says the payment is waiting for Nikos to verify his identity, and that it returns to her on Mon 14 Dec if he does not. She can also cancel it. If the seven days pass, each of them gets a message saying the money has gone back. If the check fails because his document has expired, the screen says the €200.00 is still waiting. It gives him two options: use another document, or let the payment return.
-                </p>
-              </Reveal>
-              <RevealGroup>
-                <div className={stripClass(4)}>
-                  {['s08', 's09a', 's09b', 's10'].map((id, i) => (
-                    <div key={id} className={stripItem}>
-                      <Shown id={id} delay={i * STEP} />
-                    </div>
-                  ))}
+          <RailAside
+            className="mt-16"
+            text={(
+              <p className="text-sm text-[var(--text-400)] leading-relaxed">
+                Eleni sees the same payment in her own chat. It says the payment is waiting for Nikos to verify his identity, and that it returns to her on Mon 14 Dec if he does not. She can also cancel it. If the seven days pass, each of them gets a message saying the money has gone back. If the check fails because his document has expired, the screen says the €200.00 is still waiting. It gives him two options: use another document, or let the payment return.
+              </p>
+            )}
+          >
+            <div className={stripClass(4)}>
+              {['s08', 's09a', 's09b', 's10'].map((id, i) => (
+                <div key={id} className={stripItem}>
+                  <Shown id={id} delay={i * STEP} />
                 </div>
-              </RevealGroup>
+              ))}
             </div>
-          </div>
+          </RailAside>
         </section>
 
         {/* ── Three decisions ── */}

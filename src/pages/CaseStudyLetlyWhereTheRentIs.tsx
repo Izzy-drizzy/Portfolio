@@ -9,7 +9,7 @@ import { Reveal, RevealGroup } from '../components/concept/Reveal';
 import PhoneShot from '../components/concept/PhoneShot';
 import Float from '../components/concept/Float';
 import Glow from '../components/concept/Glow';
-import StepRail from '../components/concept/StepRail';
+import StepRail, { RailAside } from '../components/concept/StepRail';
 import PrototypeFrame from '../components/concept/PrototypeFrame';
 import ReadingProgress from '../components/concept/ReadingProgress';
 import { FaintNumeral, NumberMarker } from '../components/concept/FaintNumeral';
@@ -230,21 +230,37 @@ export default function CaseStudyLetlyWhereTheRentIs() {
             </p>
           </Reveal>
           <StepRail steps={railSteps} />
-          <div className={`${split} mt-16`}>
-            <div className="lg:col-span-7 lg:col-start-6 space-y-6">
-              <Reveal>
-                <p className="text-sm text-[var(--text-400)] leading-relaxed">
-                  Before any rent has arrived, a new landlord sees a balance of £0.00, the date the first rent is due, and a preview of the steps that will appear.
-                </p>
-              </Reveal>
-              <RevealGroup>
-                <div className={stripClass(1)}>
-                  <div className={stripItem}>
-                    <Shown id="s08" />
-                  </div>
-                </div>
-              </RevealGroup>
+          <RailAside
+            className="mt-16"
+            text={(
+              <p className="text-sm text-[var(--text-400)] leading-relaxed">
+                Before any rent has arrived, a new landlord sees a balance of £0.00, the date the first rent is due, and a preview of the steps that will appear.
+              </p>
+            )}
+          >
+            <div className={stripClass(1)}>
+              <div className={stripItem}>
+                <Shown id="s08" />
+              </div>
             </div>
+          </RailAside>
+        </section>
+
+        {/* ── More than one tenancy ── */}
+        <section className={sectionClass}>
+          <div className={split}>
+            <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">More than one tenancy</h2></Reveal>
+            <Reveal delay={0.08} className={bodyCol}>
+              <p>
+                The example has one home and one tenant. A landlord may let several homes, and I do not know how Letly's account shows that today.
+              </p>
+              <p>
+                In this concept the home screen would still open with one available balance, the total across all the homes. Under it, each home would have its own card with this month's status, and a home with late rent would sit at the top.
+              </p>
+              <p>
+                Each tenancy would keep its own line of steps for every month. Letly's fee falls on each tenancy's anniversary, so two homes can be on different rates, and each line would show its own fee in pounds. The year screen would give the totals for all the homes and for each one. I have not drawn these screens.
+              </p>
+            </Reveal>
           </div>
         </section>
 

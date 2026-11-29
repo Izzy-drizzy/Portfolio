@@ -10,7 +10,7 @@ import PhoneShot from '../components/concept/PhoneShot';
 import BrowserShot from '../components/concept/BrowserShot';
 import Float from '../components/concept/Float';
 import Glow from '../components/concept/Glow';
-import StepRail from '../components/concept/StepRail';
+import StepRail, { RailAside } from '../components/concept/StepRail';
 import PrototypeFrame from '../components/concept/PrototypeFrame';
 import ReadingProgress from '../components/concept/ReadingProgress';
 import { FaintNumeral, NumberMarker } from '../components/concept/FaintNumeral';
@@ -232,14 +232,9 @@ export default function CaseStudyBeamCheckBeforeYouCopy() {
           <StepRail steps={railSteps} />
           <div className="mt-16 space-y-16">
             {closing.map((c) => (
-              <div key={c.id} className={split}>
-                <Reveal className="lg:col-span-5">
-                  <p className="text-sm text-[var(--text-400)] leading-relaxed">{c.text}</p>
-                </Reveal>
-                <div className="lg:col-span-7">
-                  <Screen id={c.id} />
-                </div>
-              </div>
+              <Fragment key={c.id}><RailAside text={<p className="text-sm text-[var(--text-400)] leading-relaxed">{c.text}</p>}>
+                <Screen id={c.id} />
+              </RailAside></Fragment>
             ))}
           </div>
         </section>

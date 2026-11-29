@@ -10,7 +10,7 @@ import PhoneShot from '../components/concept/PhoneShot';
 import BrowserShot from '../components/concept/BrowserShot';
 import Float from '../components/concept/Float';
 import Glow from '../components/concept/Glow';
-import StepRail from '../components/concept/StepRail';
+import StepRail, { RailAside } from '../components/concept/StepRail';
 import PrototypeFrame from '../components/concept/PrototypeFrame';
 import ReadingProgress from '../components/concept/ReadingProgress';
 import { FaintNumeral, NumberMarker } from '../components/concept/FaintNumeral';
@@ -237,16 +237,16 @@ export default function CaseStudyAlphaSenseWhatTheResearchAssumed() {
             </p>
           </Reveal>
           <StepRail steps={railSteps} />
-          <div className={`${split} mt-16`}>
-            <Reveal className="lg:col-span-5">
+          <RailAside
+            className="mt-16"
+            text={(
               <p className="text-sm text-[var(--text-400)] leading-relaxed">
                 If a question names the company, the call and the topic, the run has nothing to choose. The panel then says "Nothing assumed" in one line.
               </p>
-            </Reveal>
-            <div className="lg:col-span-7">
-              <Screen id="s09" />
-            </div>
-          </div>
+            )}
+          >
+            <Screen id="s09" />
+          </RailAside>
         </section>
 
         {/* ── Three decisions ── */}

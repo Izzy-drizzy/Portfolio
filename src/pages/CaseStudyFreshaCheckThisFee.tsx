@@ -9,7 +9,7 @@ import { Reveal, RevealGroup } from '../components/concept/Reveal';
 import PhoneShot from '../components/concept/PhoneShot';
 import Float from '../components/concept/Float';
 import Glow from '../components/concept/Glow';
-import StepRail from '../components/concept/StepRail';
+import StepRail, { RailAside } from '../components/concept/StepRail';
 import PrototypeFrame from '../components/concept/PrototypeFrame';
 import ReadingProgress from '../components/concept/ReadingProgress';
 import { FaintNumeral, NumberMarker } from '../components/concept/FaintNumeral';
@@ -236,22 +236,20 @@ export default function CaseStudyFreshaCheckThisFee() {
             </p>
           </Reveal>
           <StepRail steps={railSteps} />
-          <div className={`${split} mt-16`}>
-            <div className="lg:col-span-7 lg:col-start-6 space-y-6">
-              <Reveal>
-                <p className="text-sm text-[var(--text-400)] leading-relaxed">
-                  A month with no fees says so, and explains what will appear there.
-                </p>
-              </Reveal>
-              <RevealGroup>
-                <div className={stripClass(1)}>
-                  <div className={stripItem}>
-                    <Shown id="s08" />
-                  </div>
-                </div>
-              </RevealGroup>
+          <RailAside
+            className="mt-16"
+            text={(
+              <p className="text-sm text-[var(--text-400)] leading-relaxed">
+                A month with no fees says so, and explains what will appear there.
+              </p>
+            )}
+          >
+            <div className={stripClass(1)}>
+              <div className={stripItem}>
+                <Shown id="s08" />
+              </div>
             </div>
-          </div>
+          </RailAside>
         </section>
 
         {/* ── Three decisions ── */}
