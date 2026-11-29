@@ -38,7 +38,7 @@
     clock: { cal: '09:41', detail: '09:44', q: '11:18', sent: '11:21', ans: '09:42', list: '09:50' },
     avCol: { daniel: '#6cd7cc', omar: '#a8e0f6', ravi: '#b7afff', kofi: '#f8a2e6', priya: '#fdbd6f', hana: '#d9e58e' },
     // heights of the static pictures, in dp. Static mode draws a screen at its full height.
-    heights: { s01: 780, s02: 900, s02b: 900, s03: 740, s04: 860, s05: 920, s06a: 880, s06b: 1000, s07: 990, s08: 780 },
+    heights: { s01: 780, s02: 1117, s02b: 1117, s03: 982, s04: 929, s05: 1157, s06a: 1133, s06b: 1263, s07: 1201, s08: 780 },
   };
 
   // every fee worked out from the price, the percentage and the minimum
@@ -59,7 +59,12 @@
 
   // ---------- icons ----------
   const I = {
-    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', chev: '<path d="m6 9 6 6 6-6"/>', chevr: '<path d="m9 6 6 6-6 6"/>', back: '<path d="M14.5 5 7.5 12l7 7"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', chev: '<path d="m6 9 6 6 6-6"/>', chevr: '<path d="m9 6 6 6-6 6"/>', back: '<path d="M19.5 12h-15M10.5 6l-6 6 6 6"/>',
+    tag: '<path d="M3.5 12.4V4.6c0-.6.5-1.1 1.1-1.1h7.8l8.1 8.1c.5.5.5 1.2 0 1.7l-7.4 7.4c-.5.5-1.2.5-1.7 0z"/><circle cx="8.2" cy="8.2" r="1.2"/>',
+    smiley: '<circle cx="12" cy="12" r="8.6"/><path d="M8.4 13.8a4.6 4.6 0 0 0 7.2 0M9.3 9.6h.1M14.7 9.6h.1"/>',
+    grid: '<rect x="4" y="4" width="6.6" height="6.6" rx="1.6"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.6"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.6"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.6"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>', kebab: '<path d="M12 5.5h.1M12 12h.1M12 18.5h.1"/>',
+    cal: '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
     sliders: '<path d="M6 4v16M12 4v16M18 4v16M4 9h4M10 14h4M16 8h4"/>', bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"/>',
     x: '<path d="M6 6l12 12M18 6 6 18"/>', dots: '<path d="M5 12h.1M12 12h.1M19 12h.1"/>', tick: '<path d="m6 12.5 4 4 8-9"/>',
     search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>', user: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
@@ -71,10 +76,9 @@
 
   // ---------- parts. Everything a person can tap carries data-act ----------
   const nowhere = 'data-act="nowhere"';
-  const status = (t) => `<div class="sb" aria-hidden="true"><span>${t}</span><span class="r"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="bat"><i></i></span></span></div>`;
+  const status = (t, inv) => `<div class="sb${inv ? ' inv' : ''}" aria-hidden="true"><span>${t}</span><span class="r"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="bat"><i></i></span></span></div>`;
   const stick = (inner) => `<div class="stick">${inner}</div>`;
-  const cbtn = (icon, act, label, sw = 2, size = 18) => `<button type="button" class="cbtn" data-act="${act}" aria-label="${label}">${ic(icon, size, sw)}</button>`;
-  const more = () => cbtn('dots', 'nowhere', 'More options', 2.4);
+  const cbtn = (icon, act, label, sw = 2, size = 18) => `<button type="button" class="ib" data-act="${act}" aria-label="${label}">${ic(icon, size, sw)}</button>`;
   // a div that behaves as a button: Enter and Space work, see the key handler below
   const btnDiv = (cls, act, inner, extra = '') => `<div class="${cls}" role="button" tabindex="0" data-act="${act}"${extra}>${inner}</div>`;
   const COL = { teal: 'var(--teal)', blue: 'var(--blue)', lilac: 'var(--lilac)', pink: 'var(--pink)', orange: 'var(--orange)', lime: 'var(--lime)' };
@@ -83,7 +87,7 @@
   const GO_CARD = { daniel: 'daniel', ravi: 'ravi', omar: 'omar' };
   const calendar = () => {
     const hours = [];
-    for (let h = START; h < END; h++) hours.push(`<div class="hr" style="top:${(h - START) * HOUR}px"><span>${h}:00</span></div>`);
+    for (let h = START; h < END; h++) hours.push(`<div class="hr" style="top:${(h - START) * HOUR}px"><span>${h > 12 ? h - 12 : h}:00<br>${h >= 12 ? 'pm' : 'am'}</span></div><div class="hr half" style="top:${(h - START) * HOUR + HOUR / 2}px"></div>`);
     const colW = (360 - 40) / 3;
     const vls = [0, 1, 2].map((i) => `<i class="vl" style="left:${40 + i * colW}px"></i>`).join('');
     const aps = D.appts.map((a) => {
@@ -114,72 +118,92 @@
     <div class="src"><span>Client source</span><b>${T.source}</b></div>
     <div class="trail">${T.steps.map((s, i) => `<div class="stp"><span class="dot${i === 2 ? ' last' : ''}">${ic(i === 0 ? (nofee ? 'user' : 'search') : i === 1 ? (nofee ? 'link' : 'store') : 'tick', 12, 2.4)}</span><div><div class="w">${s[0]}</div><div class="when">${s[1]}</div></div></div>`).join('')}</div></div>`;
   };
-  // the appointment top: sticky part (status bar and bar with the buttons) and the part that scrolls
-  const apTop = (clk, left) => stick(`${status(clk)}<div class="top">${left}<span class="ttl">Appointment</span>${more()}</div>`);
+  // bottom tab bar. The calendar icon carries today's date (Mon 14 Dec). Tabs that are not prototyped show the toast.
+  // calAct: what the calendar tab does here. moreAct: what More does here.
+  const calTab = `<svg class="ic" viewBox="0 0 24 24" style="width:26px;height:26px" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I.cal}<text x="12" y="17.6" text-anchor="middle" font-size="7.4" font-weight="700" font-family="Hanken Grotesk, sans-serif" fill="currentColor" stroke="none">14</text></svg>`;
+  const tabbar = (on, calAct, moreAct) => `<nav class="tabbar" aria-label="Main">`
+    + `<button type="button" class="tb${on === 'cal' ? ' on' : ''}" data-act="${calAct}" aria-label="Calendar"${on === 'cal' ? ' aria-current="page"' : ''}>${calTab}</button>`
+    + `<button type="button" class="tb" ${nowhere} aria-label="Sales">${ic('tag', 26, 1.6)}</button>`
+    + `<button type="button" class="plus" ${nowhere} aria-label="Add">${ic('plus', 24, 2)}</button>`
+    + `<button type="button" class="tb" ${nowhere} aria-label="Clients">${ic('smiley', 26, 1.6)}</button>`
+    + `<button type="button" class="tb${on === 'more' ? ' on' : ''}" data-act="${moreAct}" aria-label="More"${on === 'more' ? ' aria-current="page"' : ''}>${ic('grid', 26, 1.6)}</button></nav>`;
+  // the appointment top: the coloured status band (sticky) with the date at left, the status pill at right and X at the top right
+  const apTop = (clk) => stick(`<div class="band">${status(clk, true)}<div class="bx"><button type="button" class="xb" data-act="close" aria-label="Close">${ic('x', 24, 1.8)}</button></div>
+  <div class="brow"><button type="button" class="bd" ${nowhere}>${D.day}${ic('chev', 18, 2.2)}</button><button type="button" class="bst" ${nowhere}>Confirmed${ic('chev', 15, 2)}</button></div></div>`);
   const apBody = (k) => {
     const a = A[k];
-    return `<div class="banner"><div><div class="d">${D.day}</div><div class="tm">${a.start} - ${endTime(a)} · ${a.mins} min</div></div><span class="st">Confirmed</span></div>
-  <div class="rowi"><div class="ini" style="background:${D.avCol[k]}">${a.who[0]}</div><div class="a"><div class="tt">${a.who}${k === 'ravi' ? '<span class="chipn none">New client</span>' : '<span class="chipn">New Fresha client</span>'}</div><div class="mt">First booking with you</div></div></div>
-  <div class="rowi"><div class="a svc" style="border-color:${COL[a.c]}"><div class="tt">${a.svc}</div><div class="mt">with ${D.team[a.col].n} · ${a.mins} min</div></div><div class="rt">${gbp(a.price)}</div></div>`;
+    return `<div class="card cli"><div class="a"><div class="tt">${a.who}</div><div class="mt">First booking with you</div><div>${k === 'ravi' ? '<span class="chipn none">New client</span>' : '<span class="chipn">New Fresha client</span>'}</div></div><div class="ini" style="background:${D.avCol[k]}">${a.who[0]}</div></div>
+  <div class="card dt"><span>${ic('cal', 20, 1.6)}${D.day}</span><span>${ic('clock', 20, 1.6)}${a.start} - ${endTime(a)}</span></div>
+  <h2 class="svch">Services</h2>
+  <div class="svcrow"><div class="a svc" style="border-color:${COL[a.c]}"><div class="tt">${a.svc}</div><div class="mt">${a.start} · ${a.mins} min · ${D.team[a.col].n}</div></div><div class="rt">${gbp(a.price)}</div></div>`;
   };
+  // bottom action bar: total, then kebab (the old More options control), Checkout and Save, all outside the prototype
+  const abar = (k) => `<div class="abar"><div class="atot"><span>Total</span><span>${gbp(A[k].price)}</span></div><div class="abtns">${btnDiv('btn out kb', 'nowhere', ic('kebab', 22, 3), ' aria-label="More options"')}${btnDiv('btn out', 'nowhere', 'Checkout')}${btnDiv('btn', 'nowhere', 'Save')}</div></div>`;
+  // form and list page header: back arrow at left, X at right when the page has one
+  const formTop = (clk, closeAct) => stick(`${status(clk)}<div class="fbar">${cbtn('back', 'back', 'Back', 1.8, 24)}${closeAct ? cbtn('x', closeAct, 'Close', 1.8, 24) : ''}</div>`);
   const lnkRow = (act, title, small) => btnDiv('lnk', act, `<div class="tx"><span>${title}</span>${small ? `<small>${small}</small>` : ''}</div>${ic('chevr', 18, 2)}`);
 
   const S = {};
 
   // s01: the day view, new clients marked
-  S.s01 = () => `${calHead()}${calendar()}`;
+  S.s01 = () => `${calHead()}${calendar()}${tabbar('cal', 'keep', 'nowhere')}`;
 
   // s02 and s02b: an appointment with its fee still open. Daniel's row shows the toast, Omar's goes to s04.
-  const openFeeScreen = (k, askAct) => `${apTop(D.clock.detail, cbtn('x', 'close', 'Close'))}${apBody(k)}
+  const openFeeScreen = (k, askAct) => `${apTop(D.clock.detail)}${apBody(k)}
   <div class="card fee"><div class="feehd"><h3>New client fee</h3><span class="amt">${gbp(F[k].fee)}</span></div>
     <div class="sum">${D.fee.pct}% of ${gbp(A[k].price)}, charged once. Their next visits are free.</div>
     <div class="sum small">Charged to your business wallet on ${D.day}, when the appointment is completed.</div>
     ${lnkRow(askAct, 'This client was already mine', 'Ask for this fee to be checked')}</div>
   ${trailBlock(k)}
-  <div class="foot">Fees are only charged when a new client books through the marketplace. Returning clients are always free.</div>`;
+  <div class="foot">Fees are only charged when a new client books through the marketplace. Returning clients are always free.</div>
+  ${abar(k)}`;
   S.s02 = () => openFeeScreen('daniel', 'nowhere');
   S.s02b = () => openFeeScreen('omar', 'ask');
 
   // s03: a new client with no fee
-  S.s03 = () => `${apTop(D.clock.detail, cbtn('x', 'close', 'Close'))}${apBody('ravi')}
+  S.s03 = () => `${apTop(D.clock.detail)}${apBody('ravi')}
   <div class="card"><div class="feehd"><h3>New client fee</h3><span class="pillst nofee">${ic('tick', 12, 2.8)}No fee</span></div>
     <div class="sum">They booked through your link, so there is no marketplace fee.</div></div>
   ${trailBlock('ravi', true)}
-  <div class="foot">Bookings that come from your own link, your Instagram or your website do not carry a new client fee.</div>`;
+  <div class="foot">Bookings that come from your own link, your Instagram or your website do not carry a new client fee.</div>
+  ${abar('ravi')}`;
 
   // s04: this client was already mine. The reasons and the note are drawn, not inputs.
   const reasons = D.q.reasons.map((r, i) => `<div class="reason${i === D.q.pick ? ' on' : ''}" role="radio" aria-checked="${i === D.q.pick ? 'true' : 'false'}" tabindex="0" data-act="${i === D.q.pick ? 'keep' : 'nowhere'}"><span class="radio"></span>${r}</div>`).join('');
-  S.s04 = () => stick(`${status(D.clock.q)}<div class="top">${cbtn('back', 'back', 'Back', 2.2)}<span class="ttl">Check this fee</span><span style="width:36px"></span></div>`) + `
-  <div class="rowi" style="border-top:1px solid var(--line)"><div class="ini" style="background:${D.avCol.omar}">O</div><div class="a"><div class="tt">Omar · ${A.omar.svc}</div><div class="mt">${D.day}, ${A.omar.start} · ${gbp(A.omar.price)}</div></div><div class="rt">${gbp(F.omar.fee)}</div></div>
-  <div class="sect" style="padding-top:16px;color:var(--ink);font-size:20px">This client was already mine</div>
+  // the X does the same job as Cancel, so it uses the cancel action
+  S.s04 = () => formTop(D.clock.q, 'cancel') + `<h1 class="fttl">Check this fee</h1>
+  <div class="card pick"><div class="ini" style="background:${D.avCol.omar}">O</div><div class="a"><div class="tt">Omar · ${A.omar.svc}</div><div class="mt">${D.day}, ${A.omar.start} · ${gbp(A.omar.price)}</div></div><div class="rt">${gbp(F.omar.fee)}</div></div>
+  <div class="sect big">This client was already mine</div>
   <div style="padding:2px 20px 0" role="radiogroup" aria-label="Reason">${reasons}</div>
-  <div class="sect" style="padding-top:8px">Add a note (optional)</div>
+  <div class="flabel">Add a note (optional)</div>
   <div style="padding:0 20px"><div class="field" role="button" tabindex="0" data-act="nowhere" aria-label="Add a note">${D.q.note}</div></div>
-  <div class="card" style="background:var(--ground);border:0"><h3>What happens next</h3><div class="next">
+  <div class="card soft"><h3>What happens next</h3><div class="next">
     <div class="it"><span class="n">1</span><span>Your fee of ${gbp(F.omar.fee)} is put on hold now. You will not be charged for it while we look.</span></div>
     <div class="it"><span class="n">2</span><span>We check how Omar found you and reply by ${D.q.by}.</span></div>
     <div class="it"><span class="n">3</span><span>You see the answer on the appointment, with the reason.</span></div></div></div>
-  <div class="btnrow" style="margin-top:18px">${btnDiv('btn', 'send', 'Send for checking')}${btnDiv('btn out', 'cancel', 'Cancel')}</div>`;
+  <div class="btnrow">${btnDiv('btn', 'send', 'Send for checking')}${btnDiv('btn out', 'cancel', 'Cancel')}</div>`;
 
   // s05: being checked. The pill and the hold line arrive just after the screen.
   const omarTrailCard = () => trailBlock('omar');
-  S.s05 = () => `${apTop(D.clock.sent, cbtn('x', 'close', 'Close'))}${apBody('omar')}
+  S.s05 = () => `${apTop(D.clock.sent)}${apBody('omar')}
   <div class="card fee"><div class="feehd"><h3>New client fee</h3><span class="amt">${gbp(F.omar.fee)}</span></div>
     <div style="margin-top:8px"><span class="pillst wait arrive-1">${ic('clock', 13, 2.2)}Being checked</span></div>
     <div class="sum arrive-2">You will not be charged for this while we look.</div>
     <div class="sumbox"><div class="r"><span>Sent</span><span>${D.q.sent}</span></div><div class="r"><span>You will hear by</span><span>${D.q.by}</span></div><div class="r"><span>Your reason</span><span style="text-align:right;max-width:170px">${D.q.reasons[D.q.pick]}</span></div></div>
     ${lnkRow('answer', 'See the answer', 'Expected by ' + D.q.by)}</div>
-  ${omarTrailCard()}`;
+  ${omarTrailCard()}
+  ${abar('omar')}`;
 
   // s06a: fee removed. s06b: the fee stays.
-  S.s06a = () => `${apTop(D.clock.ans, cbtn('x', 'close', 'Close'))}${apBody('omar')}
+  S.s06a = () => `${apTop(D.clock.ans)}${apBody('omar')}
   <div class="card fee"><div class="feehd"><h3>New client fee</h3><span class="amt"><s>${gbp(F.omar.fee)}</s> <span class="zero">${gbp(0)}</span></span></div>
     <div style="margin-top:8px"><span class="pillst ok">${ic('tick', 13, 2.6)}Fee removed</span></div>
     <div class="sum">We removed this fee. Your note and your records show Omar was your client before you joined Fresha.</div>
     <div class="sumbox"><div class="r"><span>Decided</span><span>${D.q.decided}</span></div><div class="r"><span>Your fees for December</span><span data-count>${gbp(TOTAL_OPEN)} to ${gbp(TOTAL_REMOVED)}</span></div></div>
     ${lnkRow('fees', 'See fees this month')}</div>
-  ${omarTrailCard()}`;
-  S.s06b = () => `${apTop(D.clock.ans, cbtn('x', 'close', 'Close'))}${apBody('omar')}
+  ${omarTrailCard()}
+  ${abar('omar')}`;
+  S.s06b = () => `${apTop(D.clock.ans)}${apBody('omar')}
   <div class="card fee"><div class="feehd"><h3>New client fee</h3><span class="amt">${gbp(F.omar.fee)}</span></div>
     <div style="margin-top:8px"><span class="pillst stay">The fee stays</span></div>
     <div class="sum">We checked and the fee stays. Omar found you on the marketplace and he was not in your client list when he booked.</div>
@@ -189,7 +213,8 @@
       <div class="r"><span>In your client list at booking</span><span>No</span></div></div>
     <div class="sum small">${gbp(F.omar.fee)} is charged to your business wallet on ${D.day}, when the appointment is completed. Decided ${D.q.decided}.</div>
     ${lnkRow('nowhere', 'Talk to Fresha Support', 'If you still disagree')}</div>
-  ${omarTrailCard()}`;
+  ${omarTrailCard()}
+  ${abar('omar')}`;
 
   // s07: fees this month. Omar's row follows the flag. Totals are worked out from the data.
   const avc = (k, ini) => `<div class="ini" style="background:${D.avCol[k]}">${ini}</div>`;
@@ -210,29 +235,31 @@
   S.s07 = (omar) => {
     const o = OMAR.indexOf(omar) >= 0 ? omar : 'open';
     const n = countFor(o);
-    return stick(`${status(D.clock.list)}<div class="top">${cbtn('back', 'back', 'Back', 2.2)}<span class="ttl"></span><span style="width:36px"></span></div>`) + `
+    return formTop(D.clock.list) + `
   <div class="pgh"><h1>New client fees</h1><button type="button" class="month" data-act="month">${D.month}${ic('chev', 14, 2.4)}</button></div>
   <div class="hero"><div class="k">${D.month}</div><div class="v">${gbp(totalFor(o))}</div>
     <div class="d">${n} new client ${n === 1 ? 'fee' : 'fees'}, all due on ${D.day}. ${D.fee.pct}% of the price, minimum ${gbp(D.fee.min)}.</div>
-    <div class="split"><div><b>${gbp(F.priya.fee)}</b>expected from later bookings</div></div></div>
+    <div class="split"><div><b>${gbp(F.priya.fee)}</b> expected from later bookings</div></div></div>
   <div class="sect">Fees</div>
-  ${frow('daniel', 'daniel', 'D', `Daniel · ${A.daniel.svc}`, `${D.day} · ${gbp(A.daniel.price)} · ${D.fee.pct}% of ${gbp(A.daniel.price)}`, D.trail.daniel.source, `<b>${gbp(F.daniel.fee)}</b>`)}
+  <div class="lcard">${frow('daniel', 'daniel', 'D', `Daniel · ${A.daniel.svc}`, `${D.day} · ${gbp(A.daniel.price)} · ${D.fee.pct}% of ${gbp(A.daniel.price)}`, D.trail.daniel.source, `<b>${gbp(F.daniel.fee)}</b>`)}
   ${omarRow(o)}
-  ${frow('nowhere', 'kofi', 'K', `Kofi · ${A.kofi.svc}`, `${D.day} · ${gbp(A.kofi.price)} · ${D.fee.pct}% is ${gbp(F.kofi.raw)}, minimum ${gbp(D.fee.min)}`, 'Fresha marketplace', `<b>${gbp(F.kofi.fee)}</b>`)}
+  ${frow('nowhere', 'kofi', 'K', `Kofi · ${A.kofi.svc}`, `${D.day} · ${gbp(A.kofi.price)} · ${D.fee.pct}% is ${gbp(F.kofi.raw)}, minimum ${gbp(D.fee.min)}`, 'Fresha marketplace', `<b>${gbp(F.kofi.fee)}</b>`)}</div>
   <div class="sect">Still to come</div>
-  ${frow('nowhere', 'priya', 'P', `${D.extra.priya.who} · ${D.extra.priya.svc}`, `${D.extra.priya.when} · ${gbp(D.extra.priya.price)} · ${D.fee.pct}% of ${gbp(D.extra.priya.price)}`, 'Fresha marketplace', `<b>${gbp(F.priya.fee)}</b><span>expected</span>`)}
+  <div class="lcard">${frow('nowhere', 'priya', 'P', `${D.extra.priya.who} · ${D.extra.priya.svc}`, `${D.extra.priya.when} · ${gbp(D.extra.priya.price)} · ${D.fee.pct}% of ${gbp(D.extra.priya.price)}`, 'Fresha marketplace', `<b>${gbp(F.priya.fee)}</b><span>expected</span>`)}</div>
   <div class="sect">New clients with no fee</div>
-  ${frow('ravi', 'ravi', 'R', `Ravi · ${A.ravi.svc}`, `${D.day} · ${gbp(A.ravi.price)}`, D.trail.ravi.source, `<b>${gbp(0)}</b><span>No fee</span>`)}
-  ${frow('nowhere', 'hana', 'H', `${D.extra.hana.who} · ${D.extra.hana.svc}`, `${D.extra.hana.when} · ${gbp(D.extra.hana.price)}`, D.extra.hana.source, `<b>${gbp(0)}</b><span>No fee</span>`)}`;
+  <div class="lcard">${frow('ravi', 'ravi', 'R', `Ravi · ${A.ravi.svc}`, `${D.day} · ${gbp(A.ravi.price)}`, D.trail.ravi.source, `<b>${gbp(0)}</b><span>No fee</span>`)}
+  ${frow('nowhere', 'hana', 'H', `${D.extra.hana.who} · ${D.extra.hana.svc}`, `${D.extra.hana.when} · ${gbp(D.extra.hana.price)}`, D.extra.hana.source, `<b>${gbp(0)}</b><span>No fee</span>`)}</div>
+  ${tabbar('more', 'back', 'keep')}`;
   };
 
   // s08: no fees yet
-  S.s08 = () => stick(`${status(D.clock.list)}<div class="top">${cbtn('back', 'back', 'Back', 2.2)}<span class="ttl"></span><span style="width:36px"></span></div>`) + `
-  <div class="pgh"><h1>New client fees</h1><button type="button" class="month" data-act="month">${D.emptyMonth}${ic('chev', 14, 2.4)}</button></div>
+  S.s08 = () => formTop(D.clock.list) + `
+  <div class="fill8"><div class="pgh"><h1>New client fees</h1><button type="button" class="month" data-act="month">${D.emptyMonth}${ic('chev', 14, 2.4)}</button></div>
   <div class="empty"><div class="blob" style="font:700 40px var(--sans)" aria-hidden="true">£</div><h2>No new client fees in ${D.emptyMonth.split(' ')[0]}</h2>
     <p>When a new client books through the marketplace, the fee shows here before the appointment, with how they found you.</p>
     <p>New clients who book through your own link show here too, with no fee.</p>
-    <div style="margin-top:26px;display:flex;justify-content:center">${btnDiv('btn out sm', 'december', 'See ' + D.month.split(' ')[0])}</div></div>`;
+    <div style="margin-top:26px;display:flex;justify-content:center">${btnDiv('btn out sm', 'december', 'See ' + D.month.split(' ')[0])}</div></div></div>
+  ${tabbar('more', 'back', 'keep')}`;
 
   // ---------- state machine (pure) ----------
   const SCREENS = ['s01', 's02', 's02b', 's03', 's04', 's05', 's06a', 's06b', 's07', 's08'];
@@ -383,6 +410,12 @@
       };
       raf = win.requestAnimationFrame(frame);
     }, TM.countAfter);
+    // A browser can hold back animation frames in a frame it treats as hidden. The end figure is set on a timer as well,
+    // so the line never stays on the old total.
+    later(() => {
+      if (raf) { win.cancelAnimationFrame(raf); raf = 0; }
+      el.textContent = gbp(from) + ' to ' + gbp(to);
+    }, TM.countAfter + TM.count + 250);
   }
 
   function startMotion(layer) {

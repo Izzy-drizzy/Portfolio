@@ -242,7 +242,7 @@ def card_fresha():
     d.text((70, 390), 'An unsolicited concept for', font=sub, fill='#9A9A9A')
     d.text((70, 426), 'the Fresha business app', font=sub, fill='#9A9A9A')
     im = Image.open('public/images/fresha-check-this-fee/screens/s02.webp').convert('RGB')
-    crop = im.crop((40, 915, 1040, 1580)).resize((460, 306), Image.LANCZOS)  # the fee card only
+    crop = im.crop((40, 1385, 1040, 2050)).resize((460, 306), Image.LANCZOS)  # the fee card only
     x, y = 660, 162
     mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
     bg.paste(crop, (x, y), mask)

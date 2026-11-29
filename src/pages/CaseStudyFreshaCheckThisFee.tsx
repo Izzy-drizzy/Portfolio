@@ -18,7 +18,7 @@ import { FaintNumeral, NumberMarker } from '../components/concept/FaintNumeral';
 const IMG = '/images/fresha-check-this-fee/screens';
 const W = 1080;
 // Each screen keeps its own height, so no image is stretched or cropped.
-const HEIGHTS: Record<string, number> = {"r01": 2340, "s01": 2340, "s02": 2700, "s03": 2220, "s04": 2580, "s05": 2760, "s06a": 2640, "s06b": 3000, "s07": 2970, "s08": 2340};
+const HEIGHTS: Record<string, number> = {"r01": 2340, "s01": 2340, "s02": 3351, "s03": 2946, "s04": 2787, "s05": 3471, "s06a": 3399, "s06b": 3789, "s07": 3603, "s08": 2340};
 const STEP = 0.07; // seconds between screens in a row
 
 const linkClass = 'underline underline-offset-2 decoration-[var(--border-md)] hover:text-[var(--text)] hover:decoration-[#F45D01]';
@@ -28,15 +28,15 @@ function ExtLink({ href, children }: { href: string; children: ReactNode }) {
 }
 
 const alts: Record<string, string> = {
-  r01: "A calendar rebuilt from the Fresha App Store images, with a day of appointments in columns",
+  r01: "A calendar rebuilt from the Fresha App Store images, with a day of appointments in columns and the tab bar along the bottom",
   s01: "The calendar with a mark on appointments from new clients, including Daniel's haircut on Wednesday with a fee of £9.00",
-  s02: "An appointment with a fee card showing £9.00 as 20% of £45.00, when it will be charged, and the steps the client took from search to booking",
+  s02: "An appointment under a purple Confirmed band, with a fee card showing £9.00 as 20% of £45.00, when it will be charged, and the steps the client took from search to booking",
   s03: "An appointment from a new client with a card saying No fee and the route the client came by, from Instagram to the shop's own booking link",
   s04: "A screen to ask for a check on a £7.00 fee, with a list of reasons, a note field, three steps for what happens next and the date a reply is due",
   s05: "The appointment with a message that the fee is on hold and will not be charged while it is checked",
   s06a: "The answer when the fee is removed, with the £7.00 struck through and the month total changed from £20.00 to £13.00",
   s06b: "The answer when the fee stays, with what the decision rested on and a way to reach Support",
-  s07: "A list of December fees with each sum, the fee expected from a later booking and the new clients who cost nothing",
+  s07: "A list of December fees under a purple summary card, with each sum, the fee expected from a later booking and the new clients who cost nothing",
   s08: "A month with no fees, with a note saying what will appear here",
 };
 
