@@ -215,7 +215,7 @@ def card_letly():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, "Showing a landlord where each month's rent is, from due to paid out", ['An unsolicited concept for', 'the landlord account'], 550)
+    text_block(d, "Showing a landlord where each month's rent is, from due date to their account", ['An unsolicited concept for', 'the landlord account'], 550)
     im = Image.open('public/images/letly-where-the-rent-is/screens/s02.webp').convert('RGB')
     crop = im.crop((40, 450, 1040, 1360)).resize((460, 419), Image.LANCZOS)  # the four steps only
     x, y = 660, 105

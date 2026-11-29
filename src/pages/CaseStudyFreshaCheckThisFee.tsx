@@ -29,7 +29,7 @@ function ExtLink({ href, children }: { href: string; children: ReactNode }) {
 
 const alts: Record<string, string> = {
   r01: "A calendar rebuilt from the Fresha App Store images, with a day of appointments in columns and the tab bar along the bottom",
-  s01: "The calendar with a mark on appointments from new clients, including Daniel's haircut on Wednesday with a fee of £9.00",
+  s01: "The calendar with a New client tag on appointments from new clients, including Daniel's haircut on Wednesday with a fee of £9.00",
   s02: "An appointment under a purple Confirmed band, with a fee card showing £9.00 as 20% of £45.00, when it will be charged, and the steps the client took from search to booking",
   s03: "An appointment from a new client with a card saying No fee and the route the client came by, from Instagram to the shop's own booking link",
   s04: "A screen to ask for a check on a £7.00 fee, with a list of reasons, a note field, three steps for what happens next and the date a reply is due",
@@ -56,24 +56,24 @@ const stripClass = (n: number) =>
 const stripItem = 'w-[62%] max-w-[16rem] shrink-0 snap-center md:w-auto md:max-w-none md:shrink';
 
 const steps: { title: string; body: string; ids: string[] }[] = [
-  { title: "The calendar.", body: "Appointments from new clients carry a mark. Daniel's haircut on Wednesday shows the fee, £9.00.", ids: ["s01"] },
-  { title: "An appointment with a fee.", body: "The fee card gives the sum, 20% of £45.00, and says when it will be charged. Under it are the steps Daniel took: he searched the marketplace, opened the profile and booked.", ids: ["s02"] },
-  { title: "A new client with no fee.", body: "Ravi came from the shop's Instagram and its own booking link. The card says \"No fee\" and shows that route.", ids: ["s03"] },
-  { title: "This client was already mine.", body: "Marcus picks a reason for Omar's £7.00 fee and adds a note. The screen says what happens next in three steps and gives the date he will hear by.", ids: ["s04"] },
-  { title: "Being checked.", body: "The appointment says the fee is on hold and will not be charged while Fresha looks.", ids: ["s05"] },
-  { title: "The answer.", body: "If the fee is removed, the £7.00 is struck through and December's total goes from £20.00 to £13.00. If it stays, the screen says what the decision rested on and points to Fresha Support.", ids: ["s06a", "s06b"] },
-  { title: "The month.", body: "One list of December's fees with each sum, including Kofi's £15.00 line-up where the £4.00 minimum applies, the fee expected from a later booking, and the new clients who cost nothing.", ids: ["s07"] },
+  { title: "The calendar.", body: "On the calendar, appointments from new clients carry a \"New client\" tag. Daniel's haircut on Wednesday also shows his fee, £9.00.", ids: ["s01"] },
+  { title: "An appointment with a fee.", body: "Opening Daniel's appointment shows a card for the new client fee. It gives the fee, £9.00, as 20% of £45.00, and says when it will be charged. Under it are the steps Daniel took to book: he searched the marketplace, opened the shop's profile and booked.", ids: ["s02"] },
+  { title: "A new client with no fee.", body: "Ravi is also a new client. He found the shop through its Instagram and booked through its own booking link. So his card says \"No fee\" and shows that route.", ids: ["s03"] },
+  { title: "This client was already mine.", body: "Omar's first booking on Fresha carries a £7.00 fee, but Marcus says Omar was already his client before the shop joined Fresha. Marcus taps \"This client was already mine\", picks that reason and adds a note. The screen says what happens next in three steps and gives the date he will hear by.", ids: ["s04"] },
+  { title: "Being checked.", body: "Back on the appointment, a message says the fee is on hold. Marcus will not be charged while Fresha looks into it.", ids: ["s05"] },
+  { title: "The answer.", body: "There are two possible answers. If Fresha removes the fee, the £7.00 is struck through and December's fee total goes from £20.00 to £13.00. If the fee stays, the screen says what the decision rested on and points to Fresha Support.", ids: ["s06a", "s06b"] },
+  { title: "The month.", body: "One list shows all of December's new client fees, each with how it is worked out. Kofi's line-up cost £15.00, so the £4.00 minimum applies. The list also shows the fee expected from a later booking, and the new clients who cost nothing.", ids: ["s07"] },
 ];
 
 const decisions = [
-  "The fee is on the appointment before the day. The owner sees it while there is still time to ask.",
-  "New clients with no fee are marked too. Seeing which ones came through the shop's own link is what makes the others believable.",
-  "A fee that stays comes with the facts behind the decision, and the route to Support is still there.",
+  "The fee is on the appointment before the day, so the owner sees it while there is still time to ask.",
+  "New clients with no fee are marked too. When the owner can see which clients came through the shop's own link, the fees on the others are easier to believe.",
+  "When a fee stays, the screen gives the facts behind the decision, and the route to Support is still there.",
 ];
 
 const tests = [
-  "Does seeing the fee before the appointment reduce the surprise? Compare what owners say about fees with and without it.",
-  "How many checks would be asked for, and how many are right? Run it with a small group of businesses and count both.",
+  "Does seeing the fee before the appointment make it less of a surprise? Compare what owners say about fees with and without it.",
+  "How many checks would owners ask for, and how many of them would be right? Run it with a small group of businesses and count both.",
   "Is a hold workable for Fresha's billing? That is a question for finance and support before any design goes further.",
 ];
 
@@ -97,14 +97,14 @@ const railSteps = steps.map((s) => ({
 
 const protoCaptions: Record<string, string> = {
   s01: "The calendar. New clients carry a mark. Open Omar's appointment, or Daniel's.",
-  s02: "The fee, its sum and the steps the client took.",
+  s02: "The fee, how it is worked out, and the steps the client took.",
   s02b: "Omar's appointment. The fee is £7.00. Tap This client was already mine.",
   s03: "A new client with no fee, and the route they came by.",
   s04: "This client was already mine. Pick a reason and tap Send for checking.",
   s05: "Being checked. The fee is on hold. Tap See the answer.",
   s06a: "The answer: the fee is removed, and the month's total changes. Tap See fees this month.",
   s06b: "The answer: the fee stays, with what the decision rested on.",
-  s07: "The month. Every fee with its sum, and the new clients who cost nothing.",
+  s07: "The month. Every fee and how it is worked out, and the new clients who cost nothing.",
   s08: "A month with no fees.",
 };
 
@@ -139,7 +139,7 @@ export default function CaseStudyFreshaCheckThisFee() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SEO title="Check this fee" description="An unsolicited concept for the Fresha business app. Not affiliated with Fresha." path="/for/fresha" noindex />
+      <SEO title="Asking Fresha to check a new client fee when the client was already yours" description="An unsolicited concept for the Fresha business app. Not affiliated with Fresha." path="/for/fresha" noindex />
       <Navigation onOpenContact={() => setContactOpen(true)} />
       <ReadingProgress />
       <main>
@@ -147,7 +147,7 @@ export default function CaseStudyFreshaCheckThisFee() {
         {/* ── Hero ── */}
         <section className="pt-28 pb-16 px-7 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center overflow-hidden">
           <div className="lg:col-span-6 flex flex-col gap-6">
-            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Check this fee</h1></Reveal>
+            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Asking Fresha to check a new client fee when the client was already yours</h1></Reveal>
             <Reveal delay={0.08}>
               <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
                 An unsolicited concept for the Fresha business app. Not affiliated with Fresha.
@@ -180,10 +180,10 @@ export default function CaseStudyFreshaCheckThisFee() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">What the product does today</h2></Reveal>
             <Reveal delay={0.08} className={bodyCol}>
 <p>
-                A business on Fresha pays a one-time fee for each new client who finds it through the marketplace. On the <ExtLink href="https://www.fresha.com/pricing">UK pricing page</ExtLink> that is 20% of the first appointment, with a minimum of £4, and returning clients are free.
+                Clients can find and book businesses through Fresha's marketplace. A business on Fresha pays a one-time fee for each new client who finds it there. On the <ExtLink href="https://www.fresha.com/pricing">UK pricing page</ExtLink> that fee is 20% of the first appointment, with a minimum of £4. Returning clients are free.
               </p>
               <p>
-                Fresha already shows where such a client came from. Its <ExtLink href="https://www.fresha.com/help-center/knowledge-base/billing-and-fees/101357-marketplace-new-client-fees">help article on new client fees</ExtLink> describes a New Fresha Client label on the appointment, a client source that opens the steps of the booking, and a line in the business wallet when the fee is charged. The same article says fees are non-refundable, and that a business which thinks a fee is wrong should check the client's journey and then contact Support for a review.
+                Fresha already shows where such a client came from. Its <ExtLink href="https://www.fresha.com/help-center/knowledge-base/billing-and-fees/101357-marketplace-new-client-fees">help article on new client fees</ExtLink> describes a "New Fresha Client" label on the appointment. It also describes a "client source" that opens the steps of the booking, and a line in the business wallet when the fee is charged. The same article says fees are non-refundable. A business that thinks a fee is wrong should check the client's journey and then contact Support for a review.
               </p>
               <figure className="m-0 pt-4">
                 <div className="mx-auto max-w-[17rem] md:mx-0">
@@ -204,7 +204,10 @@ export default function CaseStudyFreshaCheckThisFee() {
                 Twelve reviews of the business app in the App Store between July and November 2026 say a new client fee was charged for a client the owner believes was already theirs, or that the charge was not expected. Six are in the UK store and six in the US store. The app is rated 4.82, so they are a small minority.
               </p>
               <p>
-                The evidence for each fee exists. What I could not find in public is the fee itself on the appointment before the day, with its sum, or a way to ask for a check from the same screen and see where the request stands. I have not seen the logged-in app, so some of this may already be there. The article also says that until 31 December 2026 the fee can apply when a client finds the business on the marketplace and then books through its own link, and that from 1 January 2027 the fee will depend only on where the client books. That should remove one cause of these reviews.
+                Fresha already keeps the evidence for each fee. What I could not find in public is the fee itself on the appointment before the day, with how it is worked out. I also could not find a way to ask for a check from that screen and see where the request stands. I have not seen the logged-in app, so some of this may already be there.
+              </p>
+              <p>
+                The article also describes a rule change. Until 31 December 2026, the fee can apply when a client finds the business on the marketplace and then books through the business's own link. From 1 January 2027, the fee will depend only on where the client books. That should remove one cause of these reviews.
               </p>
             </Reveal>
           </div>
@@ -217,7 +220,7 @@ export default function CaseStudyFreshaCheckThisFee() {
             <div className="lg:col-span-7 lg:col-start-6">
               <Reveal delay={0.08}>
                 <p className="text-2xl md:text-3xl font-medium leading-snug tracking-tight text-[var(--text)]">
-                  Each new client fee is on the appointment before it happens, in pounds, with its sum and the steps the client took. The owner can say "this client was already mine" from that screen. The fee is held while Fresha checks, and the answer comes back on the appointment with the reason.
+                  Each new client fee is shown on the appointment before it happens, in pounds, with how it is worked out and the steps the client took to book. From that screen the owner can say "This client was already mine". Fresha holds the fee while it checks, and the answer comes back on the appointment with the reason.
                 </p>
               </Reveal>
             </div>
@@ -226,13 +229,18 @@ export default function CaseStudyFreshaCheckThisFee() {
 
         {/* ── How it works ── */}
         <section className={sectionClass}>
-          <Reveal><h2 className="text-2xl font-medium mb-12">How it works</h2></Reveal>
+          <Reveal><h2 className="text-2xl font-medium mb-4">How it works</h2></Reveal>
+          <Reveal delay={0.08}>
+            <p className="mb-12 max-w-2xl text-sm text-[var(--text-400)] leading-relaxed">
+              The example is a barbershop owned by Marcus. He is looking at his appointments for Wednesday 16 December. Three of them are first bookings from new clients: Daniel, Ravi and Omar.
+            </p>
+          </Reveal>
           <StepRail steps={railSteps} />
           <div className={`${split} mt-16`}>
             <div className="lg:col-span-7 lg:col-start-6 space-y-6">
               <Reveal>
                 <p className="text-sm text-[var(--text-400)] leading-relaxed">
-                  A month with no fees says so and explains what will appear.
+                  A month with no fees says so, and explains what will appear there.
                 </p>
               </Reveal>
               <RevealGroup>

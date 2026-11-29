@@ -57,24 +57,24 @@ const stripClass = (n: number) =>
 const stripItem = 'w-[62%] max-w-[16rem] shrink-0 snap-center md:w-auto md:max-w-none md:shrink';
 
 const steps: { title: string; body: string; ids: string[] }[] = [
-  { title: "The outfit.", body: "The request is something smart for a friend's birthday dinner. The reply is an outfit of four pieces, each with a photo. Each has its price in the shopper's size and a line under it: in your size, 2 left in your size, or out of stock in your size. The total counts only what can be bought, £125.00 for three pieces.", ids: ["s01"] },
-  { title: "The pieces.", body: "A sheet lists each piece with the size already chosen. A line at the top says the sizes come from orders the shopper kept and that any of them can be changed. The out-of-stock trousers offer Swap.", ids: ["s02"] },
-  { title: "Swap.", body: "Three similar trousers that are in stock in W32 L32, each with its price and the outfit total it would give.", ids: ["s03"] },
-  { title: "Why this size.", body: "Tapping the size on the polo shows where M came from: kept in four orders, with L sent back once. Choosing S shows £32.00 against £28.00 for M before anything is added.", ids: ["s04", "s04b"] },
-  { title: "After the swap.", body: "All four pieces are in the shopper's size, the total is £165.00, and one button adds the outfit to the bag.", ids: ["s05"] },
-  { title: "The bag.", body: "The four pieces sit under the outfit's name, and each can be removed by itself.", ids: ["s06"] },
+  { title: "The outfit.", body: "The Stylist replies with an outfit of four pieces, each with a photo. Each piece shows its price in the shopper's size, and a line under it: \"In your size\", \"2 left in your size\" or \"Out of stock in your size\". Here the tailored trousers are out of stock in W32 L32. The total counts only the pieces that can be bought: £125.00 for three.", ids: ["s01"] },
+  { title: "The pieces.", body: "The shopper taps \"See the pieces\". A sheet lists each piece with its size already chosen. A line at the top says the sizes come from orders the shopper kept, and that any of them can be changed. The out-of-stock trousers have a Swap button.", ids: ["s02"] },
+  { title: "Swap.", body: "Swap shows three similar trousers that are in stock in W32 L32. Each one shows its price and what the outfit would cost in total with it.", ids: ["s03"] },
+  { title: "Why this size.", body: "Tapping the size on the polo opens a sheet that explains it. The shopper kept M in four orders, and sent L back once. If they choose S instead, the sheet shows that S costs £32.00, against £28.00 for M. It shows this before anything is added to the bag.", ids: ["s04", "s04b"] },
+  { title: "After the swap.", body: "Now all four pieces are in the shopper's size. The total is £165.00, and one button adds the whole outfit to the bag.", ids: ["s05"] },
+  { title: "The bag.", body: "In the bag, the four pieces sit under the outfit's name. Each one can be removed by itself.", ids: ["s06"] },
 ];
 
 const decisions = [
-  "A piece is never shown in an outfit without saying whether it can be bought in this shopper's size.",
-  "The price on the card is the price for the size chosen. A size that costs more says so before it is added.",
-  "The shopper can see where each size came from and change it.",
+  "An outfit never shows a piece without saying whether the shopper can buy it in their size.",
+  "The price on each piece is the price in the chosen size. If another size costs more, the screen says so before it is added.",
+  "The shopper can see where each size came from, and change it.",
 ];
 
 const tests = [
-  "Do shoppers trust sizes taken from their orders? Watch how often they open \"why this size\" and how often they change it.",
-  "Does an outfit checked for size get returned less? Compare return rates for outfits bought this way with pieces bought one by one.",
-  "How fresh does the stock check need to be? Find out how often a piece sells out between the reply and the bag.",
+  "Do shoppers trust sizes taken from their orders? Watch how often they open the sheet that explains a size, and how often they change it.",
+  "Do outfits checked for size get returned less? Compare return rates for outfits bought this way with pieces bought one by one.",
+  "How recent does the stock check need to be? Find out how often a piece sells out between the Stylist's reply and the bag.",
 ];
 
 const railSteps = steps.map((s) => ({
@@ -137,7 +137,7 @@ export default function CaseStudyAsosOutfitInYourSize() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SEO title="An outfit in your size" description="An unsolicited concept for the ASOS Stylist. Not affiliated with ASOS." path="/for/asos" noindex />
+      <SEO title="Stylist outfits that are checked in your size before you see them" description="An unsolicited concept for the ASOS Stylist. Not affiliated with ASOS." path="/for/asos" noindex />
       <Navigation onOpenContact={() => setContactOpen(true)} />
       <ReadingProgress />
       <main>
@@ -145,7 +145,7 @@ export default function CaseStudyAsosOutfitInYourSize() {
         {/* ── Hero ── */}
         <section className="pt-28 pb-16 px-7 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center overflow-hidden">
           <div className="lg:col-span-6 flex flex-col gap-6">
-            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">An outfit in your size</h1></Reveal>
+            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Stylist outfits that are checked in your size before you see them</h1></Reveal>
             <Reveal delay={0.08}>
               <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
                 An unsolicited concept for the ASOS Stylist. Not affiliated with ASOS.
@@ -178,10 +178,10 @@ export default function CaseStudyAsosOutfitInYourSize() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">What the product does today</h2></Reveal>
             <Reveal delay={0.08} className={bodyCol}>
 <p>
-                The ASOS app has an AI Stylist. An image on the <ExtLink href="https://apps.apple.com/gb/app/asos/id457876088">App Store page</ExtLink> shows its chat: a request, a reply, a product card and a Try on button. In May 2026 ASOS also <ExtLink href="https://www.asosplc.com/news-and-media/latest-news/asos-launches-asos-stylist-app-in-chatgpt/">launched the Stylist inside ChatGPT</ExtLink>, where shoppers browse complete looks by category, occasion or trend and go to ASOS to buy. ASOS has a separate Fit Assistant that recommends a size on some products.
+                The ASOS app has an AI Stylist. An image on the <ExtLink href="https://apps.apple.com/gb/app/asos/id457876088">App Store page</ExtLink> shows its chat: a request, a reply, a product card and a Try on button. In May 2026 ASOS also <ExtLink href="https://www.asosplc.com/news-and-media/latest-news/asos-launches-asos-stylist-app-in-chatgpt/">launched the Stylist inside ChatGPT</ExtLink>. There, shoppers browse complete looks by category, occasion or trend, and go to ASOS to buy. ASOS has a separate Fit Assistant that recommends a size on some products.
               </p>
               <p>
-                The posting for this role centres on outfit-based shopping that feels like working with a personal stylist.
+                The job posting for this role centres on shopping for whole outfits, in a way that feels like working with a personal stylist.
               </p>
               <figure className="m-0 pt-4">
                 <div className="grid grid-cols-2 gap-4 max-w-md">
@@ -200,10 +200,10 @@ export default function CaseStudyAsosOutfitInYourSize() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">The gap</h2></Reveal>
             <Reveal delay={0.08} className={bodyCol}>
 <p>
-                An outfit is only useful if you can buy it. In recent App Store reviews, one UK shopper describes filtering by size, seeing one price, and then seeing a higher one after choosing the size. Two say a back-in-stock alert arrived for something that was not available. Returns are the most common complaint in low ratings since June, and since January 2026 ASOS shows each customer their own return rate. These are a handful of reviews among a very large number.
+                An outfit is only useful if you can buy it. In recent App Store reviews, one UK shopper describes filtering by size and seeing one price, then seeing a higher price after choosing the size. Two reviewers say a back-in-stock alert arrived for something that was not available. Returns are the most common complaint in low ratings since June. Since January 2026, ASOS has also shown each customer their own return rate. These are a handful of reviews among a very large number.
               </p>
               <p>
-                I found no public sign that the Stylist checks its suggestions against the shopper's own size before it shows them. I worked from the App Store images and did not open the logged-in app for this, so it may already do so.
+                I found no public sign that the Stylist checks its suggestions against the shopper's own size before it shows them. I worked from the App Store images and did not open the logged-in app for this, so the Stylist may already do this.
               </p>
             </Reveal>
           </div>
@@ -216,7 +216,7 @@ export default function CaseStudyAsosOutfitInYourSize() {
             <div className="lg:col-span-7 lg:col-start-6">
               <Reveal delay={0.08}>
                 <p className="text-2xl md:text-3xl font-medium leading-snug tracking-tight text-[var(--text)]">
-                  When the Stylist suggests an outfit, every piece is already checked in the shopper's size, with the price for that size and whether it is in stock. A piece that is sold out can be swapped for one that is, and the whole outfit goes to the bag in one step.
+                  When the Stylist suggests an outfit, it has already checked every piece in the shopper's size. Each piece shows the price for that size and whether it is in stock. A piece that is sold out can be swapped for one that is in stock, and the whole outfit goes to the bag in one step.
                 </p>
               </Reveal>
             </div>
@@ -225,13 +225,18 @@ export default function CaseStudyAsosOutfitInYourSize() {
 
         {/* ── How it works ── */}
         <section className={sectionClass}>
-          <Reveal><h2 className="text-2xl font-medium mb-12">How it works</h2></Reveal>
+          <Reveal><h2 className="text-2xl font-medium mb-4">How it works</h2></Reveal>
+          <Reveal delay={0.08}>
+            <p className="mb-12 max-w-2xl text-sm text-[var(--text-400)] leading-relaxed">
+              The example follows one shopper. They ask the Stylist for something smart for a friend's birthday dinner on Saturday, not a suit. The orders they kept give their sizes: M in tops, W32 L32 in trousers and UK 8 in shoes.
+            </p>
+          </Reveal>
           <StepRail steps={railSteps} />
           <div className={`${split} mt-16`}>
             <div className="lg:col-span-7 lg:col-start-6 space-y-6">
               <Reveal>
                 <p className="text-sm text-[var(--text-400)] leading-relaxed">
-                  If nothing similar is in stock, the Stylist says so, offers the outfit without that piece, and offers to say when the size is back. When it is, the message gives the time stock was checked.
+                  Sometimes nothing similar is in stock. Then the Stylist says so and offers the outfit without that piece. It also offers to tell the shopper when their size is back. When it is, the message says what time the stock was checked.
                 </p>
               </Reveal>
               <RevealGroup>

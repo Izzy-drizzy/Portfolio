@@ -57,23 +57,23 @@ const stripClass = (n: number) =>
 const stripItem = 'w-[62%] max-w-[16rem] shrink-0 snap-center md:w-auto md:max-w-none md:shrink';
 
 const steps: { title: string; body: string; ids: string[] }[] = [
-  { title: "Home.", body: "The balance is £2,112.00 and the card under it says December's rent is in the account and nothing is needed. Earlier months sit below.", ids: ["s01"] },
-  { title: "A month as a line.", body: "December has four steps: rent due, tenant paid, Letly's fee of £288.00 and £2,112.00 in the account, each with its date. A note says the fee falls to 8.4% on 1 February 2027.", ids: ["s02"] },
-  { title: "Rent is late.", body: "On 3 January the home screen says January's rent is late. The month stops at \"Tenant has not paid yet\" and the later steps are greyed, with the amounts they will show once the rent arrives. Three short blocks say what happened, what Letly is doing and what the landlord needs to do, which is nothing.", ids: ["s01b", "s03"] },
-  { title: "Recovered.", body: "The tenant pays on 6 January. The line completes and keeps the reminder in the record. The balance is £4,224.00.", ids: ["s04"] },
-  { title: "Withdraw.", body: "All £4,224.00, to the account ending 4417, with when it should arrive and the charge.", ids: ["s05"] },
-  { title: "On its way, or delayed.", body: "The withdrawal has its own line of steps. If the bank has not confirmed in time, the screen says the money has left the balance once, that it will not be sent twice, and when Letly will check again. Home shows £0.00 with the payment on its way.", ids: ["s06a", "s06b", "s01c"] },
-  { title: "The year.", body: "Rent collected, fees and the amount paid to the landlord for the tenancy year, with the next fee change in pounds.", ids: ["s07"] },
+  { title: "Home.", body: "The landlord's balance is £2,112.00. The card under it says December's rent is in the account and nothing is needed. Earlier months are listed below.", ids: ["s01"] },
+  { title: "A month as a line.", body: "Opening December shows the month as four steps in a line, each with its date: rent due, tenant paid, Letly's fee of £288.00, and £2,112.00 in the account. The fee step says this is 12.0% of the rent, including VAT. A note says the fee falls to 8.4% on 1 February 2027.", ids: ["s02"] },
+  { title: "Rent is late.", body: "On 3 January the rent has not come in, and the home screen says January's rent is late. In January's line, the steps stop at \"Tenant has not paid yet\". The later steps are greyed out, and show the amounts they will have once the rent arrives. Below the line, three short blocks say what happened, what Letly is doing and what the landlord needs to do, which is nothing.", ids: ["s01b", "s03"] },
+  { title: "Recovered.", body: "The tenant pays on 6 January. January's line is now complete, and the reminder Letly sent stays in the record. The balance is £4,224.00, which is December's rent and January's together.", ids: ["s04"] },
+  { title: "Withdraw.", body: "The landlord withdraws all £4,224.00 to their bank account ending 4417. Before confirming, they see when it should arrive and the charge.", ids: ["s05"] },
+  { title: "On its way, or delayed.", body: "The withdrawal gets its own line of steps. If the bank has not confirmed in time, the screen says the money has left the balance once and will not be sent twice. It also says when Letly will check again. Meanwhile the home screen shows £0.00, with the payment on its way.", ids: ["s06a", "s06b", "s01c"] },
+  { title: "The year.", body: "This screen shows the rent collected, the fees and the amount paid to the landlord over the tenancy year. It also gives the next fee change in pounds.", ids: ["s07"] },
 ];
 
 const decisions = [
-  "Every fee is in pounds beside its percentage, on the month and across the year.",
-  "A late step always answers the same questions in the same order, for rent and for withdrawals.",
-  "The balance counts only money that has arrived. Letly's public card says \"Current Balance\". Mine says \"Available balance\", so rent that is on its way is never shown as money to withdraw.",
+  "Every fee is shown in pounds beside its percentage, both for the month and for the year.",
+  "When a step is late, for rent or for a withdrawal, the screen answers the same questions in the same order.",
+  "The balance counts only money that has arrived. Letly's public card says \"Current Balance\". Mine says \"Available balance\", so rent that is still on its way is never shown as money the landlord can withdraw.",
 ];
 
 const tests = [
-  "Can a landlord tell from the home screen whether they need to do anything? Show it for five seconds and ask.",
+  "Can a landlord tell from the home screen whether they need to do anything? Show it to them for five seconds and ask.",
   "How does \"You do not need to do anything\" read on the fifth day of late rent? Test the wording with landlords who have had a late payment.",
   "Do landlords think about fees by the month or by the year? See which screen they go to when asked what Letly cost them.",
 ];
@@ -142,7 +142,7 @@ export default function CaseStudyLetlyWhereTheRentIs() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SEO title="Where the rent is" description="An unsolicited concept for the Letly landlord account. Not affiliated with Letly or Aravis." path="/for/letly" noindex />
+      <SEO title="Showing a landlord where each month's rent is, from due date to their account" description="An unsolicited concept for the Letly landlord account. Not affiliated with Letly or Aravis." path="/for/letly" noindex />
       <Navigation onOpenContact={() => setContactOpen(true)} />
       <ReadingProgress />
       <main>
@@ -150,7 +150,7 @@ export default function CaseStudyLetlyWhereTheRentIs() {
         {/* ── Hero ── */}
         <section className="pt-28 pb-16 px-7 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center overflow-hidden">
           <div className="lg:col-span-6 flex flex-col gap-6">
-            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Where the rent is</h1></Reveal>
+            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Showing a landlord where each month's rent is, from due date to their account</h1></Reveal>
             <Reveal delay={0.08}>
               <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
                 An unsolicited concept for the Letly landlord account. Not affiliated with Letly or Aravis.
@@ -183,10 +183,10 @@ export default function CaseStudyLetlyWhereTheRentIs() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">What the product does today</h2></Reveal>
             <Reveal delay={0.08} className={bodyCol}>
 <p>
-                Letly lets and manages homes for London landlords. On the <ExtLink href="https://letly.ai/service/managed">Managed service</ExtLink>, rent flows through the landlord's account, and Letly chases the tenant when rent is late. The fee is 10% of the monthly rent plus VAT, and the <ExtLink href="https://letly.ai/pricing">pricing page</ExtLink> says it falls by 30% on every tenancy anniversary. The <ExtLink href="https://letly.ai/service/secured">Secured page</ExtLink> carries the one piece of the account that is public: a balance with a Withdraw button.
+                Letly lets and manages homes for London landlords. On the <ExtLink href="https://letly.ai/service/managed">Managed service</ExtLink>, the rent flows through an account the landlord has with Letly, and Letly chases the tenant when rent is late. The fee is 10% of the monthly rent plus VAT. The <ExtLink href="https://letly.ai/pricing">pricing page</ExtLink> says it falls by 30% on every tenancy anniversary. The <ExtLink href="https://letly.ai/service/secured">Secured page</ExtLink> shows the one part of the account that is public: a balance with a Withdraw button.
               </p>
               <p>
-                The posting is for Aravis, the financial product Letly is building. It lists accounts and payments among its areas, and asks for costs and product states that people can understand, including errors, delays and recovery.
+                The job posting is for Aravis, the financial product Letly is building. It lists accounts and payments among its areas. It asks for costs that people can understand, and for product states they can understand too, including errors, delays and recovery.
               </p>
             </Reveal>
           </div>
@@ -198,10 +198,10 @@ export default function CaseStudyLetlyWhereTheRentIs() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">The gap</h2></Reveal>
             <Reveal delay={0.08} className={bodyCol}>
 <p>
-                No page shows what a landlord sees in the account. A landlord opens it with one thing in mind: has the rent come, and when can I have it. The harder moments are the ones the posting names. The rent is late, or a withdrawal has not reached the bank.
+                No public page shows what a landlord sees inside the account. A landlord opens it with one question in mind: has the rent come in, and when can I have it? The harder moments are the ones the posting names: the rent is late, or a withdrawal has not reached the landlord's bank.
               </p>
               <p>
-                Since no screen of the account is public, nothing here is a rebuild. Letly may well have designed all of this already.
+                No screen of the account is public, so nothing here is rebuilt from Letly's own screens. Letly may well have designed all of this already.
               </p>
             </Reveal>
           </div>
@@ -214,7 +214,7 @@ export default function CaseStudyLetlyWhereTheRentIs() {
             <div className="lg:col-span-7 lg:col-start-6">
               <Reveal delay={0.08}>
                 <p className="text-2xl md:text-3xl font-medium leading-snug tracking-tight text-[var(--text)]">
-                  Each month's rent is one line of steps, from due to paid out, with the fee in pounds. When a step is late, the screen says what happened, what Letly is doing and whether the landlord needs to do anything.
+                  Each month's rent is shown as one line of steps, from the day it is due to the day it is paid to the landlord. The fee is on that line in pounds. When a step is late, the screen says what happened, what Letly is doing and whether the landlord needs to do anything.
                 </p>
               </Reveal>
             </div>
@@ -223,13 +223,18 @@ export default function CaseStudyLetlyWhereTheRentIs() {
 
         {/* ── How it works ── */}
         <section className={sectionClass}>
-          <Reveal><h2 className="text-2xl font-medium mb-12">How it works</h2></Reveal>
+          <Reveal><h2 className="text-2xl font-medium mb-4">How it works</h2></Reveal>
+          <Reveal delay={0.08}>
+            <p className="mb-12 max-w-2xl text-sm text-[var(--text-400)] leading-relaxed">
+              The example follows one landlord. Each month, £2,112.00 of rent reaches their account after Letly's fee of £288.00. December is a normal month. In January the rent is late, and after it arrives the landlord withdraws the money.
+            </p>
+          </Reveal>
           <StepRail steps={railSteps} />
           <div className={`${split} mt-16`}>
             <div className="lg:col-span-7 lg:col-start-6 space-y-6">
               <Reveal>
                 <p className="text-sm text-[var(--text-400)] leading-relaxed">
-                  A new landlord sees £0.00, the date the first rent is due, and a preview of the steps that will appear.
+                  Before any rent has arrived, a new landlord sees a balance of £0.00, the date the first rent is due, and a preview of the steps that will appear.
                 </p>
               </Reveal>
               <RevealGroup>

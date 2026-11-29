@@ -41,7 +41,7 @@ const alts: Record<string, string> = {
   s08: "Eleni's side, with her payment shown as waiting for Nikos to verify, the date it returns to her and a way to cancel",
   s09a: "Nikos's chat after seven days, with a message saying the money went back",
   s09b: "Eleni's chat after seven days, with a message saying the money is back with her",
-  s10: 'A screen saying the check did not pass, that the €200.00 is still waiting, with two ways on',
+  s10: 'A screen saying the check did not pass and the €200.00 is still waiting, with two buttons: Use another document and Let the payment return',
 };
 
 const src = (id: string) => `${IMG}/${id}.webp`;
@@ -60,24 +60,24 @@ const stripClass = (n: number) =>
 const stripItem = 'w-[62%] max-w-[16rem] shrink-0 snap-center md:w-auto md:max-w-none md:shrink';
 
 const steps: { title: string; body: string; ids: string[] }[] = [
-  { title: 'The payment in the chat.', body: 'Eleni sends Nikos €200.00. Nikos has a new wallet and has received €40 of its €120 limit. In his chat the payment reads "€200.00 is waiting for you", with seven days left and one button.', ids: ['s01'] },
-  { title: 'Why it is waiting.', body: 'A sheet puts the three figures on one bar: €40 received, this payment of €200, and the limit of €120. It says the money goes back to Eleni on Mon 14 Dec if he does not finish.', ids: ['s02'] },
-  { title: 'What is left.', body: 'The four things Nikos did when he opened the wallet are ticked. Three are left: a photo of his ID, a selfie and a few details.', ids: ['s03'] },
-  { title: 'A photo that is not accepted.', body: 'His first photo is too blurred to read. The screen gives one reason, two tips and a Retake button. The waiting €200.00 stays at the top of every step.', ids: ['s04', 's05'] },
-  { title: 'The rest of the steps.', body: 'The second photo is accepted and the list drops to two. He takes the selfie and confirms his details.', ids: ['s03b', 's05b', 's05c'] },
-  { title: 'Checking.', body: 'The screen says his details are being checked, that the €200.00 is still waiting, and that Eleni can see that.', ids: ['s06'] },
-  { title: 'Received.', body: 'The payment in the chat changes to "You received €200.00". His wallet shows €240.00 and the new limit of €4,500 a month.', ids: ['s07'] },
+  { title: 'The payment in the chat.', body: 'In Nikos\'s chat, the payment reads "€200.00 is waiting for you". Under it he sees that he has 7 days left, and one button, "Finish verification".', ids: ['s01'] },
+  { title: 'Why it is waiting.', body: 'The button opens a sheet. A bar puts three figures side by side: the €40 he has received, this payment of €200, and his limit of €120. The sheet also says the money goes back to Eleni on Mon 14 Dec if he does not finish.', ids: ['s02'] },
+  { title: 'What is left.', body: 'The next screen lists the verification steps. The four that Nikos did when he opened the wallet are already ticked. Three are left: a photo of his ID, a selfie and a few details about him.', ids: ['s03'] },
+  { title: 'A photo that is not accepted.', body: 'His first photo of his ID is too blurred to read. The screen gives one reason, two tips and a Retake button. On every step, the waiting €200.00 stays at the top of the screen.', ids: ['s04', 's05'] },
+  { title: 'The rest of the steps.', body: 'His second photo is accepted, and the list drops to two steps. He takes the selfie, then checks his details and sends them for checking.', ids: ['s03b', 's05b', 's05c'] },
+  { title: 'Checking.', body: 'The screen says his details are being checked. It also says the €200.00 is still waiting, and that Eleni can see that.', ids: ['s06'] },
+  { title: 'Received.', body: 'When the check passes, the payment in the chat changes to "You received €200.00". His wallet shows €240.00 and his new limit of €4,500 a month.', ids: ['s07'] },
 ];
 
 const decisions = [
-  'The waiting payment stays in view through every verification step. It is the reason Nikos is there.',
+  'The waiting payment stays in view through every verification step, because it is the reason Nikos is there.',
   'Each person is told what the other can see.',
-  'A failure gives one reason and one next step, and says what it means for the money.',
+  'When something fails, the screen gives one reason and one next step. It also says what the failure means for the money.',
 ];
 
 const tests = [
-  'Does a waiting payment bring more people through full verification than a failed one does? Compare how many finish in each case.',
-  "Do senders trust a payment that waits? Test the wording on Eleni's side with people who send money often, and whether seven days is the right length.",
+  'Does a waiting payment bring more people through full verification than a failed one does? Compare how many finish verification in each case.',
+  "Do senders trust a payment that waits? Test the wording on Eleni's side with people who send money often. Also test whether seven days is the right length.",
   'Where do people leave verification when money is waiting? Watch each step and see whether the ID photo is still the hardest one.',
 ];
 
@@ -114,7 +114,7 @@ const protoCaptions: Record<string, string> = {
   s08: "Eleni's side. She can see why it is waiting and when it comes back.",
   s09a: 'Seven days passed. Nikos is told the money went back.',
   s09b: 'Seven days passed. Eleni has the money back.',
-  s10: 'The check did not pass. The payment is still waiting and there are two ways on.',
+  s10: 'The check did not pass. The payment is still waiting, and Nikos has two options.',
 };
 
 const protoJumps = [
@@ -149,7 +149,7 @@ export default function CaseStudyViberMoneyThatWaits() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SEO title="Money that waits" description="An unsolicited concept for Viber Pay. Not affiliated with Rakuten Viber." path="/for/viber" noindex />
+      <SEO title="A payment over a new wallet's limit waits while the recipient verifies" description="An unsolicited concept for Viber Pay. Not affiliated with Rakuten Viber." path="/for/viber" noindex />
       <Navigation onOpenContact={() => setContactOpen(true)} />
       <ReadingProgress />
       <main>
@@ -157,7 +157,7 @@ export default function CaseStudyViberMoneyThatWaits() {
         {/* ── Hero ── */}
         <section className="pt-28 pb-16 px-7 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center overflow-hidden">
           <div className="lg:col-span-6 flex flex-col gap-6">
-            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Money that waits</h1></Reveal>
+            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">A payment over a new wallet's limit waits while the recipient verifies</h1></Reveal>
             <Reveal delay={0.08}>
               <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
                 An unsolicited concept for Viber Pay. Not affiliated with Rakuten Viber.
@@ -190,10 +190,10 @@ export default function CaseStudyViberMoneyThatWaits() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">What the product does today</h2></Reveal>
             <Reveal delay={0.08} className={bodyCol}>
               <p>
-                Viber Pay is a wallet inside Viber. A new wallet starts with a short verification and a limit of €120 received and €120 spent, for up to 30 days. Full verification raises each limit to €4,500 a month (<ExtLink href="https://help.viber.com/hc/en-us/articles/9820267499421-Payment-limits-on-Viber-Pay">Payment limits on Viber Pay</ExtLink>).
+                Viber Pay is a wallet inside Viber. A new wallet starts with a short verification. It can then receive up to €120 and spend up to €120, for up to 30 days. Full verification raises each limit to €4,500 a month (<ExtLink href="https://help.viber.com/hc/en-us/articles/9820267499421-Payment-limits-on-Viber-Pay">Payment limits on Viber Pay</ExtLink>).
               </p>
               <p>
-                Money can be sent from a chat. If the person receiving it has no wallet yet, the payment waits. They see a bubble in the chat asking them to activate their wallet, they have seven days to do it, and the sender can cancel in that time (<ExtLink href="https://help.viber.com/hc/en-us/articles/9820168047645-Send-and-receive-money-on-Viber-Pay">Send and receive money on Viber Pay</ExtLink>).
+                Money can be sent from a chat. If the person receiving it has no wallet yet, the payment waits. They see a message in the chat asking them to activate their wallet. They have seven days to do it, and the sender can cancel the payment in that time (<ExtLink href="https://help.viber.com/hc/en-us/articles/9820168047645-Send-and-receive-money-on-Viber-Pay">Send and receive money on Viber Pay</ExtLink>).
               </p>
               <figure className="m-0 pt-4">
                 <div className="mx-auto max-w-[17rem] md:mx-0">
@@ -210,13 +210,13 @@ export default function CaseStudyViberMoneyThatWaits() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">The gap</h2></Reveal>
             <Reveal delay={0.08} className={bodyCol}>
               <p>
-                The help centre's list of reasons a payment fails includes the recipient having already reached their payment limit (<ExtLink href="https://help.viber.com/hc/en-us/articles/9755602605469-Viber-Pay-transaction-statuses">Viber Pay transaction statuses</ExtLink>). So a person with no wallet gets seven days to claim the money, and a person with a new wallet at its €120 limit gets a failed payment. The second person is the closer of the two to receiving it. They have one thing left to do, which is to finish verification.
+                The help centre lists the reasons a payment can fail. One of them is that the recipient has already reached their payment limit (<ExtLink href="https://help.viber.com/hc/en-us/articles/9755602605469-Viber-Pay-transaction-statuses">Viber Pay transaction statuses</ExtLink>). A person with no wallet gets seven days to claim the money. A person with a new wallet at its €120 limit gets a failed payment. The second person is the closer of the two to receiving it, because they have one thing left to do: finish verification.
               </p>
               <p>
-                That limit does not clear with time. The help centre says no more transactions go through once it is reached, so finishing verification is the only way that person can receive the money.
+                That limit does not clear with time. The help centre says no more transactions go through once it is reached. So finishing verification is the only way that person can receive the money.
               </p>
               <p>
-                Viber Pay is not offered in the UK, so I worked from the help centre's text. The page does not say what happens when a payment would take someone past a limit they have not yet reached. I have assumed it fails in the same way.
+                Viber Pay is not offered in the UK, so I worked from the help centre's text. It does not say what happens when a payment would take someone past a limit they have not yet reached. I have assumed that payment fails in the same way.
               </p>
             </Reveal>
           </div>
@@ -234,10 +234,10 @@ export default function CaseStudyViberMoneyThatWaits() {
               </Reveal>
               <Reveal delay={0.16} className="mt-8 max-w-2xl space-y-4 text-sm text-[var(--text-400)] leading-relaxed">
                 <p>
-                  Seven days is the longest the payment waits. The money moves as soon as the check passes, whichever day that is. If the recipient has not finished by the seventh day, it goes back to the sender. I chose seven days because Viber already gives that long to a person with no wallet.
+                  Seven days is the longest the payment waits. The money moves as soon as the check passes, whichever day that is. If the recipient has not finished by the seventh day, the money goes back to the sender. I chose seven days because Viber already gives that long to a person with no wallet.
                 </p>
                 <p>
-                  A fully verified wallet at its €4,500 limit is a different case, and this concept does not cover it. Verification is already done, and the help centre gives that limit per month. A payment over it should wait until the allowance resets and then arrive without the recipient doing anything. If the reset is the next day, the money arrives the next day. I have not designed those screens.
+                  A fully verified wallet at its €4,500 limit is a different case, and this concept does not cover it. That person has already finished verification. The help centre gives their limit per month. A payment over it should wait until the allowance resets and then arrive without the recipient doing anything. If the reset is the next day, the money arrives the next day. I have not designed those screens.
                 </p>
               </Reveal>
             </div>
@@ -246,13 +246,18 @@ export default function CaseStudyViberMoneyThatWaits() {
 
         {/* ── How it works ── */}
         <section className={sectionClass}>
-          <Reveal><h2 className="text-2xl font-medium mb-12">How it works</h2></Reveal>
+          <Reveal><h2 className="text-2xl font-medium mb-4">How it works</h2></Reveal>
+          <Reveal delay={0.08}>
+            <p className="mb-12 max-w-2xl text-sm text-[var(--text-400)] leading-relaxed">
+              The example follows two people. Eleni sends Nikos €200.00. Nikos has a new wallet with a limit of €120, and he has already received €40 of it. So this payment would take him past his limit.
+            </p>
+          </Reveal>
           <StepRail steps={railSteps} />
           <div className={`${split} mt-16`}>
             <div className="lg:col-span-7 lg:col-start-6 space-y-6">
               <Reveal>
                 <p className="text-sm text-[var(--text-400)] leading-relaxed">
-                  Eleni sees the same payment from her side: it is waiting for Nikos to verify his identity, it returns to her on Mon 14 Dec if he does not, and she can cancel it. If the seven days pass, each of them is told the money has gone back. If the check fails because his document has expired, the screen says the €200.00 is still waiting and gives him two ways on.
+                  Eleni sees the same payment in her own chat. It says the payment is waiting for Nikos to verify his identity, and that it returns to her on Mon 14 Dec if he does not. She can also cancel it. If the seven days pass, each of them gets a message saying the money has gone back. If the check fails because his document has expired, the screen says the €200.00 is still waiting. It gives him two options: use another document, or let the payment return.
                 </p>
               </Reveal>
               <RevealGroup>
