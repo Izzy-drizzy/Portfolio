@@ -62,12 +62,12 @@ function Screen({ id, delay, loading }: { id: string; delay?: number; loading?: 
 }
 
 const railSteps = [
-  { title: 'The Assistant tab.', body: 'Hannah, support lead at the made-up Northgate Travel, sees three conversations: one done by the Assistant, one waiting for her and one with Duffel support.', ids: ['s01'] },
-  { title: 'The record.', body: 'She opens a finished cancellation. On the left is the chat as the traveller saw it. On the right are five steps, each with its time and what it was based on, down to the fare condition and the refund sum.', ids: ['s02'] },
-  { title: 'Waiting for you.', body: "A second traveller's refund of £642.30 is over Northgate's £250.00 limit, so the Assistant stopped. The record says why, what it will do if approved, and what the traveller has been told meanwhile.", ids: ['s03'] },
-  { title: 'After approval.', body: 'Hannah approves. The record carries on with her name and the time, the order is cancelled and the traveller is told.', ids: ['s04'] },
-  { title: 'Rules.', body: 'One row per kind of action, each set to Do it, Ask us first or Hand to Duffel support, with a limit on the rows that move money.', ids: ['s05'] },
-  { title: 'Mark as wrong.', body: 'On the first record Hannah marks the cancellation as wrong, because that traveller was on a client booking. She ticks "Fix it for this traveller", which sends the record to Duffel\'s travel support, and "Ask us first next time", which changes the rule.', ids: ['s06', 's07', 's05b'] },
+  { title: 'The Assistant tab.', body: 'Hannah sees three conversations, each with a state. One was "Done by the Assistant", one is "Waiting for you" and one is "With Duffel support".', ids: ['s01'] },
+  { title: 'The record.', body: 'She opens the finished one, a cancellation for Daniel Okoye. On the left is the chat as the traveller saw it. On the right are the five steps the Assistant took. Each step has its time and what it was based on, down to the airline\'s fare conditions and how the refund was worked out.', ids: ['s02'] },
+  { title: 'Waiting for you.', body: "A second traveller, Amara Lewis, wants to cancel. Her refund would be £642.30, which is over Northgate's £250.00 limit, so the Assistant stopped and asked Hannah. The record says why it stopped and what it will do if she approves. It also shows what the traveller has been told meanwhile.", ids: ['s03'] },
+  { title: 'After approval.', body: 'Hannah approves. The record carries on with her name and the time. Then the order is cancelled and the traveller is told.', ids: ['s04'] },
+  { title: 'Rules.', body: 'The Rules tab has one row for each kind of action. Each row is set to "Do it", "Ask us first" or "Hand to Duffel support". The rows that move money also have a limit.', ids: ['s05'] },
+  { title: 'Mark as wrong.', body: 'Back on Daniel\'s record, Hannah marks step 5, the cancellation, as wrong. Daniel was travelling on a client booking, and Northgate checks with the client before any cancellation. She ticks two options. "Fix it for this traveller" sends the record to Duffel support. "Ask us first next time" changes the rule for cancelling a refundable flight.', ids: ['s06', 's07', 's05b'] },
 ].map((s) => ({
   key: s.title,
   text: (
@@ -86,14 +86,14 @@ const railSteps = [
 
 const decisions = [
   'Every step says what it was based on. A seller cannot trust or correct an action without the reason.',
-  "The seller's own rules decide when the Assistant stops, and the traveller is told plainly that a person is checking.",
+  "The seller's own rules decide when the Assistant stops. When it stops, the traveller is told plainly that a person is checking.",
   "A correction does two jobs. It gets the traveller's case to a person, and it changes what happens next time.",
 ];
 
 const tests = [
-  'Which actions do sellers want to approve? Interview support leads at sellers of different sizes about where they would set each rule, and whether five rows is the right list.',
+  'Which actions do sellers want to approve themselves? Interview support leads at sellers of different sizes. Ask where they would set each rule, and whether five rows is the right list.',
   'Can a seller follow the record? Give support leads a finished record with one planted mistake and see whether they find the step and mark it.',
-  'What does waiting cost the traveller? Measure how long approvals take in a pilot, and test what the traveller should be told while they wait.',
+  'What does waiting cost the traveller? In a pilot, measure how long approvals take. Then test what the traveller should be told while they wait.',
 ];
 
 const protoCaptions: Record<string, string> = {
@@ -137,7 +137,7 @@ export default function CaseStudyDuffelAssistantRecord() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SEO title="What the Assistant did" description="An unsolicited concept for Duffel's dashboard and the Duffel Assistant. Not affiliated with Duffel." path="/for/duffel" noindex />
+      <SEO title="A record of every step the Duffel Assistant took, and why" description="An unsolicited concept for Duffel's dashboard and the Duffel Assistant. Not affiliated with Duffel." path="/for/duffel" noindex />
       <Navigation onOpenContact={() => setContactOpen(true)} />
       <ReadingProgress />
       <main>
@@ -145,7 +145,7 @@ export default function CaseStudyDuffelAssistantRecord() {
         {/* ── Hero ── */}
         <section className="pt-28 pb-16 px-7 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center overflow-hidden">
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">What the Assistant did</h1></Reveal>
+            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">A record of every step the Duffel Assistant took, and why</h1></Reveal>
             <Reveal delay={0.08}>
               <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
                 An unsolicited concept for Duffel's dashboard and the Duffel Assistant. Not affiliated with Duffel.
@@ -180,7 +180,10 @@ export default function CaseStudyDuffelAssistantRecord() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">What the product does today</h2></Reveal>
             <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6 space-y-4 text-sm text-[var(--text-400)] leading-relaxed">
               <p>
-                The Duffel Assistant is a component a travel seller embeds in its own site or app. It shows travellers their trips and lets them manage flights and stays. "Where an automation is not available they can connect to our team of travel support specialists" (<ExtLink href="https://duffel.com/docs/guides/integrating-the-duffel-assistant">Integrating the Duffel Assistant</ExtLink>). In the guide's own picture, an automated reply quotes a refund and offers Cancel flight, Keep flight, and I want to speak with someone. The seller gets a webhook when a new message is sent, and can pass a summary and an issue type for handover.
+                The Duffel Assistant is a component that a travel seller puts inside its own site or app. It shows travellers their trips and lets them manage their flights and stays. When it cannot do something itself, the guide says: "Where an automation is not available they can connect to our team of travel support specialists" (<ExtLink href="https://duffel.com/docs/guides/integrating-the-duffel-assistant">Integrating the Duffel Assistant</ExtLink>).
+              </p>
+              <p>
+                In the guide's own picture, an automated reply quotes a refund and offers three buttons: "Cancel flight", "Keep flight" and "I want to speak with someone". When a traveller sends a new message, the seller gets a webhook, an automatic notice sent to its own system. The seller can also pass a summary and an issue type when a conversation is handed over.
               </p>
             </Reveal>
           </div>
@@ -198,10 +201,10 @@ export default function CaseStudyDuffelAssistantRecord() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">The gap</h2></Reveal>
             <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6 space-y-4 text-sm text-[var(--text-400)] leading-relaxed">
               <p>
-                The guide describes no place where the seller can read what the Assistant said or did for one of its travellers. The webhook carries a user id and a resource id. A seller answers to its travellers for a cancellation or a refund, and from what is public it cannot see how that decision was made.
+                The guide describes no place where the seller can read what the Assistant said or did for one of its travellers. The webhook carries a user id and a resource id. Yet travellers hold the seller to account for a cancellation or a refund. From what is public, the seller cannot see how that decision was made.
               </p>
               <p>
-                Duffel's posting for this role describes the same need: patterns for when the support agent acts, asks, escalates or defers, and tools for businesses to review and correct what it does for them. So Duffel has very likely started on this. What follows is one way it could work.
+                Duffel's posting for this role describes the same need. It asks for patterns for when the support agent acts, asks, escalates or defers. It also asks for tools that let businesses review and correct what the agent does for them. So Duffel has very likely started on this. What follows is one way it could work.
               </p>
             </Reveal>
           </div>
@@ -214,7 +217,7 @@ export default function CaseStudyDuffelAssistantRecord() {
             <div className="lg:col-span-7 lg:col-start-6">
               <Reveal delay={0.08}>
                 <p className="text-2xl md:text-3xl font-medium leading-snug tracking-tight text-[var(--text)]">
-                  A new Assistant tab in the dashboard. It lists every conversation the Assistant handled and shows each one step by step, with the reason for each step. It stops for the seller's approval where the seller's own rules say so, and it lets the seller mark a step as wrong.
+                  A new Assistant tab in the seller's Duffel dashboard. It lists every conversation the Assistant handled and shows each one step by step, with the reason for each step. Where the seller's own rules say so, the Assistant stops and waits for the seller's approval. The seller can also mark any step as wrong.
                 </p>
               </Reveal>
             </div>
@@ -223,12 +226,17 @@ export default function CaseStudyDuffelAssistantRecord() {
 
         {/* ── How it works ── */}
         <section className={sectionClass}>
-          <Reveal><h2 className="text-2xl font-medium mb-12">How it works</h2></Reveal>
+          <Reveal><h2 className="text-2xl font-medium mb-4">How it works</h2></Reveal>
+          <Reveal delay={0.08}>
+            <p className="mb-12 max-w-2xl text-sm text-[var(--text-400)] leading-relaxed">
+              The example follows Hannah, support lead at Northgate Travel, a made-up travel seller that uses the Assistant. Northgate's rules let the Assistant cancel a refundable flight on its own when the refund is up to £250.00.
+            </p>
+          </Reveal>
           <StepRail steps={railSteps} />
           <div className={`${split} mt-16`}>
             <Reveal className="lg:col-span-5">
               <p className="text-sm text-[var(--text-400)] leading-relaxed">
-                A team with no conversations yet sees an empty state that links to the rules.
+                A team with no conversations yet sees the message "Nothing to review yet", with a link to the rules.
               </p>
             </Reveal>
             <div className="lg:col-span-7">

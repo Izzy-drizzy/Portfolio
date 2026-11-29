@@ -47,12 +47,12 @@ function Screen({ id, delay, loading }: { id: string; delay?: number; loading?: 
 }
 
 const railSteps = [
-  { key: 'Offer a sample.', title: 'Offer a sample.', body: 'With the role filtered to Poor fit, a banner offers "Check a sample".', ids: ['s01'] },
-  { key: 'Judge without the reasons.', title: 'Judge without the reasons.', body: 'Metaview picks ten at random. The recruiter answers Progress, Reject or Not sure. The reasons stay hidden and the Application Review tab is greyed out.', ids: ['s02'] },
-  { key: 'Compare.', title: 'Compare.', body: 'The reasons then appear. If the recruiter disagrees, they can add a note on what Metaview missed.', ids: ['s03'] },
-  { key: 'See the result.', title: 'See the result.', body: 'It shows how many matched, the disagreements and the notes, with a plain warning that ten is a small sample.', ids: ['s04'] },
-  { key: 'Confirm the changes.', title: 'Confirm the changes.', body: 'The notes arrive in the existing ICP modal as suggestions. Nothing changes until the recruiter confirms. The role is then re-evaluated and the screen says what moved.', ids: ['s05', 's06'] },
-  { key: 'Too few to sample.', title: 'Too few to sample.', body: 'If fewer than ten applicants are Poor fit, the screen says so and asks the recruiter to open each one.', ids: ['s07'] },
+  { key: 'Offer a sample.', title: 'Offer a sample.', body: 'The recruiter filters the role to Poor fit. A banner above the table offers "Check a sample" before they reject anyone.', ids: ['s01'] },
+  { key: 'Judge without the reasons.', title: 'Judge without the reasons.', body: 'Metaview picks ten of the 188 at random and shows them one at a time. For each one, the recruiter sees the applicant\'s career and education and answers "Progress", "Reject" or "Not sure". Metaview\'s reasons stay hidden until they answer, and the Application Review tab is greyed out.', ids: ['s02'] },
+  { key: 'Compare.', title: 'Compare.', body: 'After each answer, Metaview\'s reasons appear next to the recruiter\'s answer. If the recruiter disagrees, they can add a note on what Metaview missed. The note goes to the profile as a suggestion.', ids: ['s03'] },
+  { key: 'See the result.', title: 'See the result.', body: 'After the tenth applicant, the result shows how often the recruiter agreed with Metaview. Here it is 8 of 10. It lists the two disagreements with their notes, and warns in plain words that ten is a small sample.', ids: ['s04'] },
+  { key: 'Confirm the changes.', title: 'Confirm the changes.', body: 'The notes arrive as suggestions in the Ideal Candidate Profile window Metaview already has. Nothing changes until the recruiter confirms. Metaview then rates the role\'s applicants again ("re-evaluates" the role), and the screen says what moved. Here 17 applicants moved out of Poor fit.', ids: ['s05', 's06'] },
+  { key: 'Too few to sample.', title: 'Too few to sample.', body: 'If fewer than ten applicants are Poor fit, the screen says that is too few to sample. It asks the recruiter to open each one.', ids: ['s07'] },
 ].map((s) => ({
   key: s.key,
   text: (
@@ -70,15 +70,15 @@ const railSteps = [
 }));
 
 const decisions = [
-  'The reasons are hidden and the rating stays. The sample is filtered to Poor fit, so the rating is already visible, and the reasons are what could sway a judgement.',
-  'The spot check reuses the ICP suggestions flow, so the recruiter confirms a change in the place they already know.',
-  'The result makes no claim about the whole group. It says "8 of 10" and warns that ten is small. Rejecting everyone is still possible, and the screen does not block it.',
+  'Only the reasons are hidden. The rating stays on screen, because every applicant in the sample is Poor fit and the recruiter already knows that. The reasons are what could sway their judgement.',
+  'The spot check reuses the profile suggestions Metaview already has. The recruiter confirms a change in a place they already know.',
+  'The result makes no claim about the whole group. It says "8 of 10" and warns that ten is small. The recruiter can still reject everyone, and the screen does not block it.',
 ];
 
 const tests = [
-  'Do recruiters judge differently when the reasons are hidden? Show half of them the reasons first, then compare how often they disagree.',
-  'Does a result from ten make people look again? Watch recruiters work through a real role, and note whether they open more applicants or sample again.',
-  'Do the notes become confirmed suggestions, or get ignored? Run five recruiters through the flow and record what they confirm, edit or remove.',
+  'Do recruiters judge differently when the reasons are hidden? Show half of them the reasons first, then compare how often each half disagrees with Metaview.',
+  'Does a result from ten applicants make people look again? Watch recruiters work through a real role, and note whether they open more applicants or check another sample.',
+  'Do the notes turn into confirmed suggestions, or get ignored? Run five recruiters through the flow and record which suggestions they confirm, edit or remove.',
 ];
 
 const protoCaptions: Record<string, string> = {
@@ -86,7 +86,7 @@ const protoCaptions: Record<string, string> = {
   s02: 'Judge without the reasons. The prototype starts at the third applicant of ten. Answer Progress, Reject or Not sure.',
   s03: "Compare. Metaview's reasons appear after your answer.",
   s04: 'See the result. The other nine answers are filled in for this prototype.',
-  s05: 'Confirm the changes. The notes arrive in the ICP modal as suggestions.',
+  s05: 'Confirm the changes. The notes arrive in the Ideal Candidate Profile as suggestions.',
   s06: 'The role is re-evaluated and the screen says what moved. End of the concept.',
   s07: 'Too few to sample. The screen asks the recruiter to open each one.',
 };
@@ -118,7 +118,7 @@ export default function CaseStudyMetaviewSpotCheck() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SEO title="Spot check" description="An unsolicited concept for Metaview's Application Review. Not affiliated with Metaview." path="/for/metaview" noindex />
+      <SEO title="A blind spot check on the applicants Metaview rated a poor fit" description="An unsolicited concept for Metaview's Application Review. Not affiliated with Metaview." path="/for/metaview" noindex />
       <Navigation onOpenContact={() => setContactOpen(true)} />
       <ReadingProgress />
       <main>
@@ -126,7 +126,7 @@ export default function CaseStudyMetaviewSpotCheck() {
         {/* ── Hero ── */}
         <section className="pt-28 pb-16 px-7 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center overflow-hidden">
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Spot check</h1></Reveal>
+            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">A blind spot check on the applicants Metaview rated a poor fit</h1></Reveal>
             <Reveal delay={0.08}>
               <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
                 An unsolicited concept for Metaview's Application Review. Not affiliated with Metaview.
@@ -161,7 +161,10 @@ export default function CaseStudyMetaviewSpotCheck() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">What the product does today</h2></Reveal>
             <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6 space-y-4 text-sm text-[var(--text-400)] leading-relaxed">
               <p>
-                Application Review rates each applicant Great, Good, Okay or Poor fit and shows the reason on hover. When a recruiter rejects or progresses someone, they can leave one line of feedback, and that feedback becomes ICP suggestions they confirm (<ExtLink href="https://www.youtube.com/watch?v=kYlhnG-l7zg">Metaview's tutorial</ExtLink>). The product page says "AI informs. You decide" and that nothing is auto-rejected (<ExtLink href="https://www.metaview.ai/application-review">Application Review</ExtLink>).
+                Metaview's Application Review is for recruiters sorting the people who apply for a role. It rates each applicant against the role's Ideal Candidate Profile (ICP): a summary of the role with its must-haves, nice-to-haves and red flags. Each applicant is rated Great, Good, Okay or "Poor fit", and hovering over a rating shows the reason for it.
+              </p>
+              <p>
+                The recruiter then rejects each applicant or moves them on, which the product calls "progress". When they do, they can leave one line of feedback. That feedback becomes suggested changes to the ICP, and the recruiter confirms them (<ExtLink href="https://www.youtube.com/watch?v=kYlhnG-l7zg">Metaview's tutorial</ExtLink>). The product page says "AI informs. You decide" and that nothing is auto-rejected (<ExtLink href="https://www.metaview.ai/application-review">Application Review</ExtLink>).
               </p>
             </Reveal>
           </div>
@@ -180,7 +183,7 @@ export default function CaseStudyMetaviewSpotCheck() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">The gap</h2></Reveal>
             <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6 space-y-4 text-sm text-[var(--text-400)] leading-relaxed">
               <p>
-                I could not find a way to test the Poor fit group itself. Feedback comes from applicants a recruiter chooses to open, and those are usually the top-ranked ones. In a group of 188, a recruiter may reject people without opening them, so a wrong criterion could go unseen. This is my own inference from the public pages. I found no user complaint.
+                Feedback comes from the applicants a recruiter chooses to open, and those are usually the top-ranked ones. I could not find a way to test the Poor fit group itself. When 188 applicants are rated Poor fit, a recruiter may reject them without opening them. If one criterion in the profile is wrong, nobody would see it. This is my own inference from the public pages. I found no user complaint.
               </p>
             </Reveal>
           </div>
@@ -193,7 +196,7 @@ export default function CaseStudyMetaviewSpotCheck() {
             <div className="lg:col-span-7 lg:col-start-6">
               <Reveal delay={0.08}>
                 <p className="text-2xl md:text-3xl font-medium leading-snug tracking-tight text-[var(--text)]">
-                  A random sample of ten from the Poor fit applicants still in review. The recruiter judges each one before Metaview's reasons are shown, and their notes feed the ICP suggestions Metaview already has.
+                  Before rejecting the Poor fit applicants still in review, the recruiter checks a random sample of ten. They judge each one before Metaview's reasons are shown. Their notes feed the profile suggestions Metaview already has.
                 </p>
               </Reveal>
               <RevealGroup className="mt-8 flex flex-wrap gap-3">
@@ -207,7 +210,12 @@ export default function CaseStudyMetaviewSpotCheck() {
 
         {/* ── How it works ── */}
         <section className={sectionClass}>
-          <Reveal><h2 className="text-2xl font-medium mb-12">How it works</h2></Reveal>
+          <Reveal><h2 className="text-2xl font-medium mb-4">How it works</h2></Reveal>
+          <Reveal delay={0.08}>
+            <p className="mb-12 max-w-2xl text-sm text-[var(--text-400)] leading-relaxed">
+              The example follows one role, Account Executive, Mid-Market. It has 412 applicants in review, and Metaview rates 188 of them Poor fit.
+            </p>
+          </Reveal>
           <StepRail steps={railSteps} />
         </section>
 
@@ -298,7 +306,7 @@ export default function CaseStudyMetaviewSpotCheck() {
           <Reveal className="max-w-3xl">
             <h2 className="text-sm font-medium text-[var(--text-400)] mb-3">What is real and what is not</h2>
             <p className="text-xs text-[var(--text-500)] leading-relaxed">
-              The screens are rebuilt from Metaview's public tutorial video and marketing images. I have not seen the logged-in app. The table, panel and ICP modal follow those sources. Colours, the type scale, the font (Inter), icons, the panel footer buttons, the reject-with-feedback dialog and the look of an applied filter chip are guesses. Everything on the spot check itself is my design. "Reject all 188 anyway" is an assumed bulk action, because I could not see one in the product. All names, employers, schools and numbers are made up. The interface text is US English, as the product's is.
+              The screens are rebuilt from Metaview's public tutorial video and marketing images. I have not seen the logged-in app. The table, panel and Ideal Candidate Profile window follow those sources. Colours, the type scale, the font (Inter), icons, the panel footer buttons, the reject-with-feedback dialog and the look of an applied filter chip are guesses. Everything on the spot check itself is my design. "Reject all 188 anyway" is an assumed bulk action, because I could not see one in the product. All names, employers, schools and numbers are made up. The interface text is US English, as the product's is.
             </p>
           </Reveal>
         </section>

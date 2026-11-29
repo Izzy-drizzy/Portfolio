@@ -56,23 +56,23 @@ const stripClass = (n: number) =>
 const stripItem = 'w-[62%] max-w-[16rem] shrink-0 snap-center md:w-auto md:max-w-none md:shrink';
 
 const steps: { title: string; body: string; ids: string[] }[] = [
-  { title: 'Recording.', body: 'Someone records an in-person meeting at the made-up Harbor Dental. The line shows the elapsed time and a live level meter, so they can see the phone is hearing the room.', ids: ['s01'] },
-  { title: 'Nothing heard.', body: 'After two minutes of silence the line turns into a warning and suggests checking the microphone. Recording carries on.', ids: ['s02'] },
-  { title: 'Paused by a phone call.', body: 'The line says the recording paused while the phone was on a call and how much was missed. It adds that Granola records only calls placed from its own dialer.', ids: ['s03'] },
-  { title: 'Uploading.', body: 'When the meeting ends the line opens into four stages: Saved on this phone, Uploading, Writing notes, Ready. Uploading shows 21.7 of 38.4 MB and a bar, so slow and stuck look different.', ids: ['s04'] },
-  { title: 'When a stage stops.', body: 'With no connection the line says so, says the recording is kept on the phone and offers "Try now". If the notes cannot be written it offers "Try again" and "Report a bug".', ids: ['s05', 's06'] },
-  { title: 'Ready.', body: 'The line reads "Ready" and "On all your devices", then folds away to a small tick. The notes list carries the same status on each note.', ids: ['s07', 's07b', 's08'] },
+  { title: 'Recording.', body: 'Someone records an in-person meeting with Harbor Dental. The status line shows how long the recording has run and a live level meter. The meter moves with the sound, so they can see that the phone is hearing the room.', ids: ['s01'] },
+  { title: 'Nothing heard.', body: 'If the phone hears nothing for two minutes, the line turns into a warning: "Nothing heard for 2 min". It suggests checking that the microphone is not covered. Recording carries on.', ids: ['s02'] },
+  { title: 'Paused by a phone call.', body: 'While the phone is on a call, the recording pauses. Afterwards the line says when the call was and how much of the meeting was not recorded. It adds that Granola records only calls placed from its own dialer.', ids: ['s03'] },
+  { title: 'Uploading.', body: 'When the meeting ends, the line opens into four stages: "Saved on this phone", "Uploading", "Writing notes" and "Ready". Each stage gets a tick when it is done. The upload stage shows how much has gone up, 21.7 of 38.4 MB, with a bar. Because the amount moves, a slow upload looks different from a stuck one.', ids: ['s04'] },
+  { title: 'When a stage stops.', body: 'These two screens show a stage that has stopped. With no connection, the line says "Waiting for a connection". It says the recording is kept on the phone and offers "Try now". If the notes cannot be written, the line says so and offers "Try again" and "Report a bug".', ids: ['s05', 's06'] },
+  { title: 'Ready.', body: 'When the notes are done, the line reads "Ready" and "On all your devices". It then folds away to a small tick beside the date. The notes list shows the same status under each note.', ids: ['s07', 's07b', 's08'] },
 ];
 
 const decisions = [
-  'The line always shows an amount that moves. "Uploading" alone looks the same whether it is working or stalled.',
-  'Every stopped state gives one reason and one main action, so nobody has to force close the app to find out what happened.',
-  'The recording is kept on the phone until the notes exist. The engineering would have to keep that promise, and I do not know whether the app can today. One review describes a failed upload that could not be recovered.',
+  'The line always shows an amount that moves, such as the megabytes uploaded so far. The word "Uploading" on its own looks the same whether the upload is working or stalled.',
+  'Every stopped state gives one reason and one main action. Nobody has to force close the app to find out what happened.',
+  'The recording is kept on the phone until the notes exist. The engineering would have to keep that promise, and I do not know whether the app can do that today. One review describes a failed upload that could not be recovered.',
 ];
 
 const tests = [
-  'Does the app know enough to tell the truth? Check with engineering which of these states it can detect today: silence, an interrupting call, a stalled upload, a failed summary.',
-  'Can people tell slow from stuck? Show the upload stage with and without the amount on a throttled connection, and ask people what they think is happening.',
+  'Does the app know enough to tell the truth? Check with engineering which of these states it can detect today: silence, an interrupting call, a stalled upload and notes that could not be written.',
+  'Can people tell slow from stuck? On a deliberately slowed ("throttled") connection, show the upload stage with and without the amount, and ask people what they think is happening.',
   'Does the warning help or distract? Try the "Nothing heard" state in real in-person meetings and watch whether people notice it and what they do.',
 ];
 
@@ -137,7 +137,7 @@ export default function CaseStudyGranolaRecordingStatus() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SEO title="Where is my recording?" description="An unsolicited concept for Granola on iPhone. Not affiliated with Granola." path="/for/granola" noindex />
+      <SEO title="One status line that says where your iPhone recording is" description="An unsolicited concept for Granola on iPhone. Not affiliated with Granola." path="/for/granola" noindex />
       <Navigation onOpenContact={() => setContactOpen(true)} />
       <ReadingProgress />
       <main>
@@ -145,7 +145,7 @@ export default function CaseStudyGranolaRecordingStatus() {
         {/* ── Hero ── */}
         <section className="pt-28 pb-16 px-7 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center overflow-hidden">
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Where is my recording?</h1></Reveal>
+            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">One status line that says where your iPhone recording is</h1></Reveal>
             <Reveal delay={0.08}>
               <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
                 An unsolicited concept for Granola on iPhone. Not affiliated with Granola.
@@ -186,7 +186,7 @@ export default function CaseStudyGranolaRecordingStatus() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">What the product does today</h2></Reveal>
             <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6 space-y-4 text-sm text-[var(--text-400)] leading-relaxed">
               <p>
-                On iPhone, Granola takes notes during in-person meetings and outbound calls placed from its own dialer (<ExtLink href="https://docs.granola.ai/help-center/ios/getting-started">Getting started on iOS</ExtLink>). When a recording ends, the help pages name two states for the note, "Uploading" and "Generating notes". They say that until processing finishes "the note only exists on your phone" (<ExtLink href="https://docs.granola.ai/help-center/ios/syncing-with-desktop">Syncing with desktop</ExtLink>).
+                On iPhone, Granola takes notes during in-person meetings. It also takes notes during outbound calls placed from its own dialer (<ExtLink href="https://docs.granola.ai/help-center/ios/getting-started">Getting started on iOS</ExtLink>). When a recording ends, the note goes through two states, which the help pages call "Uploading" and "Generating notes". Until that processing finishes, the help pages say, "the note only exists on your phone" (<ExtLink href="https://docs.granola.ai/help-center/ios/syncing-with-desktop">Syncing with desktop</ExtLink>).
               </p>
               <figure className="m-0 pt-4">
                 <RevealGroup className="grid grid-cols-2 gap-4 max-w-xl">
@@ -204,10 +204,10 @@ export default function CaseStudyGranolaRecordingStatus() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">The gap</h2></Reveal>
             <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6 space-y-4 text-sm text-[var(--text-400)] leading-relaxed">
               <p>
-                The help pages describe no progress and no error for those two states. If a note seems stuck, the advice is to wait a few minutes, force close the app, tap End again, then contact support (<ExtLink href="https://docs.granola.ai/help-center/ios/notes-not-generating">Notes not uploading or generating</ExtLink>).
+                The help pages describe no progress and no error for those two states. So while a person waits, they cannot see how far the note has got or whether something has gone wrong. If a note seems stuck, the help pages say to wait a few minutes, force close the app and tap End again. If that fails, they say to contact support (<ExtLink href="https://docs.granola.ai/help-center/ios/notes-not-generating">Notes not uploading or generating</ExtLink>).
               </p>
               <p>
-                The app is rated 4.9 on the App Store, so this touches a small share of people. Among the 50 most recent US reviews on 26 November 2026, 8 describe a recording that failed, an upload that hung or notes that never appeared. One of them asks for a status bar, because the writer could not tell stuck from slow. These are meetings that cannot be held again, which is why the uncertainty matters.
+                The app is rated 4.9 on the App Store, so this touches a small share of people. Of the 50 most recent US reviews on 26 November 2026, eight describe a recording that failed, an upload that hung or notes that never appeared. One asks for a status bar, because the writer could not tell whether the upload was stuck or only slow. The uncertainty matters because these meetings cannot be held again.
               </p>
             </Reveal>
           </div>
@@ -220,7 +220,7 @@ export default function CaseStudyGranolaRecordingStatus() {
             <div className="lg:col-span-7 lg:col-start-6">
               <Reveal delay={0.08}>
                 <p className="text-2xl md:text-3xl font-medium leading-snug tracking-tight text-[var(--text)]">
-                  Every note on iPhone carries one status line. It says in plain words where the recording is, from the moment it starts until the notes are on all devices. When a stage stops, the line gives the reason and one action.
+                  Every note on iPhone carries one status line, under its title. The line says in plain words where the recording is, from the moment it starts until the notes are on all your devices. When a stage stops, the line gives the reason and one thing to do about it.
                 </p>
               </Reveal>
             </div>
@@ -229,7 +229,12 @@ export default function CaseStudyGranolaRecordingStatus() {
 
         {/* ── How it works ── */}
         <section className={sectionClass}>
-          <Reveal><h2 className="text-2xl font-medium mb-12">How it works</h2></Reveal>
+          <Reveal><h2 className="text-2xl font-medium mb-4">How it works</h2></Reveal>
+          <Reveal delay={0.08}>
+            <p className="mb-12 max-w-2xl text-sm text-[var(--text-400)] leading-relaxed">
+              The example follows one in-person meeting with Harbor Dental, a made-up company. The recording is 42 minutes long and 38.4 MB in size.
+            </p>
+          </Reveal>
           <StepRail steps={railSteps} />
         </section>
 

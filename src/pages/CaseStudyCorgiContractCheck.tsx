@@ -62,12 +62,12 @@ function Screen({ id, delay, loading }: { id: string; delay?: number; loading?: 
 }
 
 const railSteps = [
-  { title: 'Add the clause.', body: 'Dana, head of operations at the made-up Fieldnote Software, pastes section 14 of a vendor agreement from Harbor Ridge Health, a made-up hospital group, and names who needs the certificate.', ids: ['s02'] },
-  { title: 'The checklist.', body: 'Seven requirements appear, each with the contract sentence it was read from and the policy value beside it. Five are met, the cyber limit is not, and one needs a person. Every row has "This is wrong".', ids: ['s03'] },
-  { title: 'Fix what can be fixed.', body: 'The cyber row opens. The contract needs $2,000,000 and the policy has $1,000,000. Raising the limit adds $142 a month from Nov 27, and the screen says so before she agrees.', ids: ['s04'] },
-  { title: 'With a person.', body: 'The wording on primary and non-contributory cover goes to Rosa Delgado in operations, by name. Dana can already download a certificate for the six settled rows, marked as leaving one out.', ids: ['s05'] },
-  { title: "The reviewer's screen.", body: 'Rosa sees the same seven rows, with the contract sentence highlighted and the policy wording beside it. She can choose Wording matches, Needs an endorsement or Ask the customer.', ids: ['s07'] },
-  { title: 'Certificate ready.', body: 'All seven are met. Dana downloads the certificate or copies a link for her client, with a record of who confirmed each row.', ids: ['s06'] },
+  { title: 'Add the clause.', body: 'Dana pastes section 14 into the "Check a contract" screen. She also names who needs the certificate: Harbor Ridge Health, with its address.', ids: ['s02'] },
+  { title: 'The checklist.', body: 'Corgi lists seven requirements. Each row shows the sentence in the contract it was read from, and what Dana\'s policy has. Five are met. The cyber liability limit is not met, and one row needs a person to read it. If Corgi has misread a sentence, Dana can say so with the "This is wrong" link on every row.', ids: ['s03'] },
+  { title: 'Fix what can be fixed.', body: 'Dana opens the cyber liability row. The contract needs $2,000,000 for each claim and her policy has $1,000,000. Raising the limit adds $142 a month from Nov 27. The screen shows that price before she agrees.', ids: ['s04'] },
+  { title: 'With a person.', body: 'One requirement is that her policy is "primary and non-contributory". This means it pays first and does not ask the hospital group\'s insurance to share a loss. Whether the policy wording meets this needs a person to judge, and the screen names that person: Rosa Delgado in the operations team. Meanwhile Dana can download a certificate for the six settled rows. It says that it leaves requirement 6 out.', ids: ['s05'] },
+  { title: "The reviewer's screen.", body: 'This is the screen Rosa uses in operations. She sees the same seven rows. The contract sentence is highlighted, with the policy wording beside it. She can choose "Wording matches", "Needs an endorsement" or "Ask the customer".', ids: ['s07'] },
+  { title: 'Certificate ready.', body: 'Once Rosa confirms the wording, all seven requirements are met. Dana can download the certificate or copy a link for her client. The screen also keeps a record of who confirmed each row.', ids: ['s06'] },
 ].map((s) => ({
   key: s.title,
   text: (
@@ -85,21 +85,21 @@ const railSteps = [
 }));
 
 const decisions = [
-  'Every requirement shows the sentence it came from, so the customer or the reviewer can catch a misread before a certificate goes out.',
-  "A row is marked Met only when the policy shows it. Anything unsure goes to a person, and the customer sees that person's name. The screen gives no turnaround time, because Corgi's real times are not public.",
-  'The customer and the reviewer work from one checklist, so nobody retypes requirements into an email.',
+  'Every requirement shows the sentence it came from. That way the customer or the reviewer can catch a misread before a certificate goes out.',
+  "A row is marked \"Met\" only when the policy shows it. Anything unsure goes to a person, and the customer sees that person's name. The screen gives no turnaround time, because Corgi's real times are not public.",
+  'The customer and the reviewer work from one checklist, so nobody has to retype requirements into an email.',
 ];
 
 const tests = [
-  'How often is a clause read correctly? Take insurance clauses from contracts that customers agree to share, mark the requirements by hand, and compare with what the system reads.',
+  'How often does the system read a clause correctly? Take insurance clauses from contracts that customers agree to share. Mark the requirements by hand, and compare them with what the system reads.',
   'Do customers correct a wrong row? Give policyholders a checklist with one planted misread and see whether they use "This is wrong".',
-  "Does the reviewer's screen save time? Have operations staff settle the same wording question from an email thread and from this screen, and time both.",
+  "Does the reviewer's screen save time? Have operations staff settle the same wording question twice, once from an email thread and once from this screen, and time both.",
 ];
 
 const protoCaptions: Record<string, string> = {
   s01: 'Home. Three policies and no certificates yet. Click Check a contract.',
   s02: 'Add the clause. The sample clause is already pasted. Click Check requirements.',
-  s03: 'The checklist. Five met, one not met, one needs a person. Click the cyber row.',
+  s03: 'The checklist. Five met, one not met, one needs a person. Click Fix this on the cyber row.',
   s04: 'Fix what can be fixed. The price change shows before anything is agreed.',
   s05: 'With a person. Rosa has the wording row. The strip at the bottom stands in for her.',
   s07: "The reviewer's screen. The same seven rows, with the contract sentence highlighted.",
@@ -136,7 +136,7 @@ export default function CaseStudyCorgiContractCheck() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SEO title="Checking a policy against a contract" description="An unsolicited concept for Corgi's policyholder platform and the operations tool behind it. Not affiliated with Corgi." path="/for/corgi" noindex />
+      <SEO title="Checking an insurance policy against a client contract's requirements" description="An unsolicited concept for Corgi's policyholder platform and the operations tool behind it. Not affiliated with Corgi." path="/for/corgi" noindex />
       <Navigation onOpenContact={() => setContactOpen(true)} />
       <ReadingProgress />
       <main>
@@ -144,7 +144,7 @@ export default function CaseStudyCorgiContractCheck() {
         {/* ── Hero ── */}
         <section className="pt-28 pb-16 px-7 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center overflow-hidden">
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Checking a policy against a contract</h1></Reveal>
+            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Checking an insurance policy against a client contract's requirements</h1></Reveal>
             <Reveal delay={0.08}>
               <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
                 An unsolicited concept for Corgi's policyholder platform and the operations tool behind it. Not affiliated with Corgi.
@@ -179,7 +179,10 @@ export default function CaseStudyCorgiContractCheck() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">What the product does today</h2></Reveal>
             <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6 space-y-4 text-sm text-[var(--text-400)] leading-relaxed">
               <p>
-                Corgi sells startup insurance, and its site speaks directly to contract requirements. The startup insurance page mentions "enterprise vendor contracts" and "exact contract requirements" (<ExtLink href="https://www.corgi.insure/startup-insurance">Startup insurance</ExtLink>). Corgi's own guide to meeting a vendor contract starts with the founder: "review your enterprise contract clauses to identify the specific required limits". The founder then sets the limits to match, binds the cover and downloads the certificate (<ExtLink href="https://www.corgi.insure/blog/how-startups-can-instantly-meet-soc-2-and-enterprise-vendor-contract-requirements">Corgi blog</ExtLink>, 26 June 2026).
+                Corgi sells insurance to startups. Its site talks directly about the insurance a client's contract can ask for. The startup insurance page mentions "enterprise vendor contracts" and "exact contract requirements" (<ExtLink href="https://www.corgi.insure/startup-insurance">Startup insurance</ExtLink>).
+              </p>
+              <p>
+                Corgi's own guide to meeting a vendor contract gives the first step to the founder: "review your enterprise contract clauses to identify the specific required limits". A limit is the most a policy will pay. The founder then sets the limits to match, binds the cover (puts it in force) and downloads the certificate. The certificate is the document that shows the client what the policy covers (<ExtLink href="https://www.corgi.insure/blog/how-startups-can-instantly-meet-soc-2-and-enterprise-vendor-contract-requirements">Corgi blog</ExtLink>, 26 June 2026).
               </p>
             </Reveal>
           </div>
@@ -197,7 +200,7 @@ export default function CaseStudyCorgiContractCheck() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">The gap</h2></Reveal>
             <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6 space-y-4 text-sm text-[var(--text-400)] leading-relaxed">
               <p>
-                Quoting, binding and the certificate are fast. The step before them is left to the founder: reading an insurance clause and working out whether the policy meets it. A missed endorsement or a limit that is too low there can hold up the contract. I could not find a public page that shows Corgi doing this comparison with the customer.
+                Quoting, binding and the certificate are fast. The step before them is left to the founder. They have to read the insurance clause in the client's contract and work out whether their policy meets it. If they miss an endorsement (an addition to the policy wording) or keep a limit that is too low, the contract can be held up. I could not find a public page that shows Corgi doing this comparison with the customer.
               </p>
             </Reveal>
           </div>
@@ -210,7 +213,7 @@ export default function CaseStudyCorgiContractCheck() {
             <div className="lg:col-span-7 lg:col-start-6">
               <Reveal delay={0.08}>
                 <p className="text-2xl md:text-3xl font-medium leading-snug tracking-tight text-[var(--text)]">
-                  A customer pastes the insurance clause from a client's contract. Corgi lists each requirement beside the sentence it came from and says whether the policy meets it. What can be fixed is fixed on the spot, and the rest goes to a named person in operations who sees the same checklist.
+                  A customer pastes the insurance clause from a client's contract. Corgi lists each requirement beside the sentence it came from and says whether the policy meets it. The customer can fix some gaps on the spot. The rest go to a named person in Corgi's operations team, who sees the same checklist.
                 </p>
               </Reveal>
             </div>
@@ -219,12 +222,17 @@ export default function CaseStudyCorgiContractCheck() {
 
         {/* ── How it works ── */}
         <section className={sectionClass}>
-          <Reveal><h2 className="text-2xl font-medium mb-12">How it works</h2></Reveal>
+          <Reveal><h2 className="text-2xl font-medium mb-4">How it works</h2></Reveal>
+          <Reveal delay={0.08}>
+            <p className="mb-12 max-w-2xl text-sm text-[var(--text-400)] leading-relaxed">
+              The example follows Dana, head of operations at Fieldnote Software, a made-up company with three Corgi policies. Harbor Ridge Health, a made-up hospital group, has sent Fieldnote a vendor agreement. Section 14 of it lists the insurance Fieldnote must hold.
+            </p>
+          </Reveal>
           <StepRail steps={railSteps} />
           <div className={`${split} mt-16`}>
             <Reveal className="lg:col-span-5">
               <p className="text-sm text-[var(--text-400)] leading-relaxed">
-                If a document cannot be read, the screen says so and offers pasting the text or picking the requirements from a list.
+                Sometimes Corgi cannot read the document, for example a scanned PDF. The screen then says so and offers two other ways: paste the text, or pick the requirements from a list.
               </p>
             </Reveal>
             <div className="lg:col-span-7">

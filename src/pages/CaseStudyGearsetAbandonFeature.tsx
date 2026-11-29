@@ -36,7 +36,7 @@ const alts: Record<string, string> = {
   s04: 'The Abandon feature screen at step 3: a comment ready to post on the pull request and the ticket, an editable text box, and a Create removal button',
   s05: 'The Open features list with a strip above it showing the feature removed in INT, still in UAT and not reached in Prod, and a Promote changes button in the side panel',
   s06: 'The finished screen: where the feature is now in each environment, and a list of four jobs left for a person, each with a tick box',
-  s07: 'The pipeline overview with a banner saying one removal is part-way, and a marker on the INT and UAT cards showing one has removed the feature and one still holds it',
+  s07: 'The pipeline overview with a banner saying one removal is part-way. A marker on the INT card says the feature is removed, and a marker on the UAT card says UAT still holds it',
   s08: 'The Abandon feature screen for a feature that was never promoted, saying that closing the pull request is enough, with a Close the PR button',
   s09: 'The Abandon feature screen for a feature inside a release, saying it has to come out of the release first, with a button to open the release',
 };
@@ -48,14 +48,14 @@ function Screen({ id, delay, loading }: { id: string; delay?: number; loading?: 
 }
 
 const railSteps = [
-  { title: 'Start from the feature.', body: 'In Open features, the feature\'s menu has a new item, "Abandon feature".', ids: ['s01'] },
-  { title: 'See where it is.', body: 'The screen lists each environment and says whether the feature is in it. It also says that closing the pull request would leave the changes in INT and UAT.', ids: ['s02'] },
-  { title: 'Review what will be removed.', body: 'The removal handles 13 of the feature\'s 14 components. The record type is listed as a job for a person, with the orgs named, because Salesforce does not delete record types through a deployment.', ids: ['s03'] },
-  { title: 'Tell the team and start.', body: 'A comment goes on the pull request and the linked ticket, and the text can be edited first.', ids: ['s04'] },
-  { title: 'Follow it through.', body: 'The removal is a pull request with the usual checks, and the user promotes it into each environment. A strip above the list says where the feature has been removed and where it still is.', ids: ['s05'] },
-  { title: 'Finish, with what is left.', body: 'The original pull request is deleted with its branch. Four jobs remain for a person, and the screen lists them with tick boxes.', ids: ['s06'] },
-  { title: 'A removal left part-way.', body: 'The pipeline overview carries a banner and a marker on each environment card, so the whole team can see that a feature is out of INT and still in UAT.', ids: ['s07'] },
-  { title: 'Two other routes.', body: 'A feature that was never promoted only needs its pull request closed. A feature inside a release has to come out of the release first.', ids: ['s08', 's09'] },
+  { title: 'Start from the feature.', body: 'In the "Open features" list, each feature has a menu. The menu has a new item, "Abandon feature".', ids: ['s01'] },
+  { title: 'See where it is.', body: 'The first screen lists INT, UAT and Prod and says whether the feature is in each one. Here it is in INT and UAT. The screen also warns that closing the pull request would leave the changes in INT and UAT.', ids: ['s02'] },
+  { title: 'Review what will be removed.', body: 'The next screen lists the feature\'s 14 components. The removal handles 13 of them. The last one is a record type, and Salesforce does not delete record types through a deployment. So the screen lists it as a job for a person and names the orgs it has to be removed from.', ids: ['s03'] },
+  { title: 'Tell the team and start.', body: 'Before the removal starts, Gearset offers to post a comment on the pull request and on the linked ticket. The comment asks people not to promote the feature while it is being removed. The text can be edited first.', ids: ['s04'] },
+  { title: 'Follow it through.', body: 'The removal is a pull request with the usual checks. The user promotes it into each environment in turn. A strip above the list says where the feature has been removed and where it still is.', ids: ['s05'] },
+  { title: 'Finish, with what is left.', body: 'Once the removal has reached INT and UAT, Gearset deletes the original pull request and its branch. Four jobs remain for a person, and the screen lists them with tick boxes.', ids: ['s06'] },
+  { title: 'A removal left part-way.', body: 'If a removal stops part-way, the pipeline overview shows it. A banner sits at the top, and the environment cards carry markers. The whole team can see that a feature is out of INT and still in UAT.', ids: ['s07'] },
+  { title: 'Two other routes.', body: 'Some features need no removal pull request. A feature that was never promoted only needs its pull request closed. A feature inside a release has to come out of the release first.', ids: ['s08', 's09'] },
 ].map((s) => ({
   key: s.title,
   text: (
@@ -73,15 +73,15 @@ const railSteps = [
 }));
 
 const decisions = [
-  'The removal goes through the checks Gearset already has. It is a pull request that is validated and promoted like any other, and it never touches Prod because the feature never got there.',
-  'Gearset picks the way to undo the changes. The help article offers Roll back, Compare and commit, or deleting in the sandbox. The right one depends on facts Gearset already holds, such as how many commits the feature has and where they were made.',
-  'What Gearset cannot do is shown as a named job for a person. The finished screen lists the record type in each org, the sandbox and the ticket, so nothing is left for someone to remember.',
+  'The removal goes through the checks Gearset already has. It is a pull request that is validated and promoted like any other. It never touches Prod, because the feature never got there.',
+  'Gearset picks the way to undo the changes. Today the help article leaves the user to choose between "Roll back", "Compare and commit" and deleting in the sandbox. The right one depends on facts Gearset already holds, such as how many commits the feature has and where they were made.',
+  'Some jobs Gearset cannot do itself. Each one appears as a named job for a person. The finished screen lists the record type in each org, the sandbox and the ticket, so nobody has to remember them.',
 ];
 
 const tests: ReactNode[] = [
-  'Does the strip stop removals being left half done? Watch release managers run a removal that takes two days, and see whether they come back to it without a reminder.',
+  'Does the strip above the list stop removals being left half done? Watch release managers run a removal that takes two days, and see whether they come back to it without a reminder.',
   <>Should the first screen offer a fix before a removal? Gearset's <ExtLink href="https://docs.gearset.com/en/articles/6752096-rollback-with-gearset-pipelines">rollback guidance</ExtLink> recommends fixing a feature in progress over removing it. Test whether people who open "Abandon feature" wanted that route.</>,
-  'Can Gearset undo the changes by itself often enough? Look at real pipelines for features with commits made outside Gearset, then design what the screen does when it has to hand one back to a person.',
+  'Can Gearset undo the changes by itself often enough? In this concept it can undo a feature\'s commits only when they were made in Gearset. Look at real pipelines for features with commits made outside Gearset, then design what the screen does when it has to hand one back to a person.',
 ];
 
 const protoCaptions: Record<string, string> = {
@@ -125,7 +125,7 @@ export default function CaseStudyGearsetAbandonFeature() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SEO title="Abandoning a feature" description="An unsolicited concept for Gearset Pipelines. Not affiliated with Gearset." path="/for/gearset" noindex />
+      <SEO title="Removing a feature from every environment it has already been promoted to" description="An unsolicited concept for Gearset Pipelines. Not affiliated with Gearset." path="/for/gearset" noindex />
       <Navigation onOpenContact={() => setContactOpen(true)} />
       <ReadingProgress />
       <main>
@@ -133,7 +133,7 @@ export default function CaseStudyGearsetAbandonFeature() {
         {/* ── Hero ── */}
         <section className="pt-28 pb-16 px-7 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center overflow-hidden">
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Abandoning a feature</h1></Reveal>
+            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Removing a feature from every environment it has already been promoted to</h1></Reveal>
             <Reveal delay={0.08}>
               <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
                 An unsolicited concept for Gearset Pipelines. Not affiliated with Gearset.
@@ -168,7 +168,10 @@ export default function CaseStudyGearsetAbandonFeature() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">What the product does today</h2></Reveal>
             <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6 space-y-4 text-sm text-[var(--text-400)] leading-relaxed">
               <p>
-                In Gearset Pipelines a feature moves through a team's environments as pull requests, and Gearset validates and promotes each one (<ExtLink href="https://docs.gearset.com/en/articles/6619159-promoting-a-change-through-your-pipeline">Promoting a change through your pipeline</ExtLink>). When a feature that has already been promoted is no longer needed, the team follows a help article, <ExtLink href="https://docs.gearset.com/en/articles/18436334-abandoning-a-feature-in-gearset-pipelines-expanded-branching-model">Abandoning a feature in Gearset Pipelines (expanded branching model)</ExtLink>. It lists 12 numbered actions. The user finds where the feature is, chooses a way to undo its changes, raises a fix pull request, promotes it through each environment, then deletes the original pull request and its branch.
+                Gearset Pipelines moves a Salesforce team's changes through a row of environments, here INT, then UAT, then Prod. A feature is one piece of work, and it travels as a pull request. Gearset checks each pull request ("validates" it) and moves it into the next environment ("promotes" it) (<ExtLink href="https://docs.gearset.com/en/articles/6619159-promoting-a-change-through-your-pipeline">Promoting a change through your pipeline</ExtLink>).
+              </p>
+              <p>
+                Sometimes a feature that has already been promoted is no longer needed. To take it back out, the team follows a help article, <ExtLink href="https://docs.gearset.com/en/articles/18436334-abandoning-a-feature-in-gearset-pipelines-expanded-branching-model">Abandoning a feature in Gearset Pipelines (expanded branching model)</ExtLink>. It lists 12 numbered actions. The user finds where the feature is and chooses a way to undo its changes. They raise a fix pull request and promote it through each environment. Then they delete the original pull request and its branch.
               </p>
             </Reveal>
           </div>
@@ -186,7 +189,7 @@ export default function CaseStudyGearsetAbandonFeature() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">The gap</h2></Reveal>
             <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6 space-y-4 text-sm text-[var(--text-400)] leading-relaxed">
               <p>
-                The steps live in a help article, so the person doing them has to keep track of where they are. The article warns that closing the pull request alone leaves the promoted changes behind. It also warns that a removal stopped part-way leaves the feature in some environments and out of others, while the original pull request stays blocked. In its own words, abandoning a feature "takes time and carries some risk".
+                The steps live in a help article, so the person doing them has to keep track of where they are. The article gives two warnings. Closing the pull request alone leaves the promoted changes behind in the environments. A removal stopped part-way leaves the feature in some environments and out of others, and the original pull request stays blocked. In the article's own words, abandoning a feature "takes time and carries some risk".
               </p>
               <p>
                 Gearset's public roadmap lists "Removing features from a release" under Q4 2026 with the status Researching (<ExtLink href="https://gearset.com/roadmap">roadmap</ExtLink>), so the team may already have this in hand. I found no user complaint. Everything here is read from Gearset's own documentation.
@@ -202,7 +205,7 @@ export default function CaseStudyGearsetAbandonFeature() {
             <div className="lg:col-span-7 lg:col-start-6">
               <Reveal delay={0.08}>
                 <p className="text-2xl md:text-3xl font-medium leading-snug tracking-tight text-[var(--text)]">
-                  An "Abandon feature" action on a feature in the pipeline. Gearset works out where the feature is and prepares the removal as an ordinary pull request. Until the feature is gone, the pipeline shows the team which environments still hold it.
+                  Each feature in the pipeline gets an "Abandon feature" action. Gearset works out which environments the feature has reached and prepares its removal as an ordinary pull request. Until the feature is gone, the pipeline shows the team which environments still hold it.
                 </p>
               </Reveal>
             </div>
@@ -211,7 +214,12 @@ export default function CaseStudyGearsetAbandonFeature() {
 
         {/* ── How it works ── */}
         <section className={sectionClass}>
-          <Reveal><h2 className="text-2xl font-medium mb-12">How it works</h2></Reveal>
+          <Reveal><h2 className="text-2xl font-medium mb-4">How it works</h2></Reveal>
+          <Reveal delay={0.08}>
+            <p className="mb-12 max-w-2xl text-sm text-[var(--text-400)] leading-relaxed">
+              The example follows one feature, "Loyalty tier on Account", that the team no longer needs. It has been promoted into INT and UAT and has not reached Prod. It has 14 components: the fields, classes, pages and other parts it added or changed.
+            </p>
+          </Reveal>
           <StepRail steps={railSteps} />
         </section>
 

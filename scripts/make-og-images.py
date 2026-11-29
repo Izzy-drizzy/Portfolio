@@ -81,7 +81,7 @@ def card_metaview():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, 'A blind spot check on the applicants the AI rated a poor fit', ['An unsolicited concept for', "Metaview's Application Review"], 480)
+    text_block(d, 'A blind spot check on the applicants Metaview rated a poor fit', ['An unsolicited concept for', "Metaview's Application Review"], 480)
     im = Image.open('public/images/metaview-spot-check/screens/s02.webp').convert('RGB')
     crop = im.crop((1464, 0, 2880, 1487)).resize((560, 588), Image.LANCZOS)  # the right-hand panel only
     x, y = 590, 42
@@ -97,7 +97,7 @@ def card_gearset():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, 'Removing a feature that has already been promoted through the pipeline', ['An unsolicited concept for', 'Gearset Pipelines'], 530)
+    text_block(d, 'Removing a feature from every environment it has already been promoted to', ['An unsolicited concept for', 'Gearset Pipelines'], 530)
     im = Image.open('public/images/gearset-abandon-feature/screens/s03.webp').convert('RGB')
     crop = im.crop((1795, 500, 2800, 1330)).resize((520, 430), Image.LANCZOS)  # the Needs a person panel only
     x, y = 640, 100

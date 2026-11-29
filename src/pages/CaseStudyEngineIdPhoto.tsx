@@ -82,34 +82,34 @@ const stripClass = (n: number) =>
 const stripItem = 'w-[62%] max-w-[16rem] shrink-0 snap-center md:w-auto md:max-w-none md:shrink';
 
 const steps: { title: string; body: string; ids: string[] }[] = [
-  { title: 'Before the camera.', body: 'The customer picks a document and reads one tip.', ids: ['s01', 's02'] },
+  { title: 'Before the camera.', body: 'The customer chooses which document to photograph, an ID card or a passport, and reads one tip on taking the photo. Then the camera opens.', ids: ['s01', 's02'] },
   {
     title: 'A failure with a name.',
-    body: 'Glare, blur, a card that isn\'t recognised on the second try and a camera that stopped responding each get their own screen and their own tip. Every one says "Your details from steps 1 and 2 are saved."',
+    body: 'If the photo fails, the screen says why. Four causes each get their own screen and their own tip: glare, a blurred photo, a card that isn\'t recognised on the second try, and a camera that stopped responding. Every one of them says "Your details from steps 1 and 2 are saved."',
     ids: ['s03', 's04', 's05', 's06'],
   },
-  { title: 'Another document.', body: '"Use a different document" opens a sheet, with the passport offered as the quickest.', ids: ['s07', 's07b', 's08'] },
-  { title: 'Finish later.', body: 'Progress is saved, and the screen shows the date it is kept until and where the reminder will go.', ids: ['s09'] },
-  { title: 'Welcome back.', body: 'The five steps are listed, and the ID step says the photo didn\'t work last time.', ids: ['s10'] },
+  { title: 'Another document.', body: 'If the customer taps "Use a different document", a sheet opens with the documents they can use instead. The passport is offered as usually the quickest. The sheet also has "I don\'t have one with me", which saves their progress for later.', ids: ['s07', 's07b', 's08'] },
+  { title: 'Finish later.', body: 'If the customer taps "Finish later", their progress is saved. The screen shows the date it is kept until and where the reminder will be sent.', ids: ['s09'] },
+  { title: 'Welcome back.', body: 'When the customer comes back, the screen lists the five steps. The ID document step says the photo didn\'t work last time.', ids: ['s10'] },
 ];
 
 const secondBank = {
   title: 'A second bank.',
-  body: 'The same parts in the look of an invented client, Moonmeadow Bank. Only the brand settings change: colours, typefaces, corners and the list of documents.',
+  body: 'These are the same screens in the look of an invented client bank, Moonmeadow Bank. Only the brand settings change: colours, typefaces, corners and the list of documents.',
   // Salt look first, Moonmeadow Bank second, the same moment in each.
   pairs: [['s01', 's15'], ['s03', 's11'], ['s07', 's12'], ['s08', 's16'], ['s09', 's13'], ['s10', 's14']],
 };
 
 const decisions = [
-  'Each failure gets its own screen, because "try again" helps little when the cause is a worn card or a frozen camera. After two failed card photos the passport becomes the main button.',
-  'The screen for a camera that stopped responding says the fault is on the app\'s side and that nothing entered was lost.',
-  'There is no error red. The problem badges use the button black, so the screens stay in Salt\'s look and a second bank can change the colours without redrawing anything.',
+  'Each failure gets its own screen. A plain "try again" helps little when the cause is a worn card or a frozen camera. After two failed card photos, the passport becomes the main button.',
+  'When the camera stops responding, the screen says the fault is on the app\'s side. It also says that nothing the customer entered was lost.',
+  'There is no error red. The badges that mark a problem use the same black as the buttons. That keeps the screens in Salt\'s look, and a second bank can change the colours without redrawing anything.',
 ];
 
 const tests = [
-  'Does each tip lead to a good second photo? Give people a real phone and a worn card, cause each failure on purpose and watch the second attempt.',
+  'Does each tip lead to a good second photo? Give people a real phone and a worn card. Cause each failure on purpose and watch the second attempt.',
   'Does offering the passport after two tries feel helpful or pushy? Run both versions with a small group and ask afterwards.',
-  'Do people come back, and when? Check the bank\'s own return data before settling how long progress is kept and when the reminder goes.',
+  'Do people come back, and when? Check the bank\'s own data on returning customers before settling how long progress is kept and when the reminder goes.',
 ];
 
 const railSteps = [
@@ -196,7 +196,7 @@ export default function CaseStudyEngineIdPhoto() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SEO title="When the ID photo fails" description="An unsolicited concept for the onboarding journey in Engine by Starling's mobile SDKs. Not affiliated with Engine by Starling or Starling Bank." path="/for/engine" noindex />
+      <SEO title="When an ID photo fails: the reason, one tip and three ways to carry on" description="An unsolicited concept for the onboarding journey in Engine by Starling's mobile SDKs. Not affiliated with Engine by Starling or Starling Bank." path="/for/engine" noindex />
       <Navigation onOpenContact={() => setContactOpen(true)} />
       <ReadingProgress />
       <main>
@@ -204,7 +204,7 @@ export default function CaseStudyEngineIdPhoto() {
         {/* ── Hero ── */}
         <section className="pt-28 pb-16 px-7 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center overflow-hidden">
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">When the ID photo fails</h1></Reveal>
+            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">When an ID photo fails: the reason, one tip and three ways to carry on</h1></Reveal>
             <Reveal delay={0.08}>
               <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
                 An unsolicited concept for the onboarding journey in Engine by Starling's mobile SDKs. Not affiliated with Engine by Starling or Starling Bank.
@@ -245,7 +245,7 @@ export default function CaseStudyEngineIdPhoto() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">What the product does today</h2></Reveal>
             <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6 space-y-4 text-sm text-[var(--text-400)] leading-relaxed">
               <p>
-                Engine is Starling's banking platform, sold to other banks. Its mobile SDKs "include all UI, UX and customer journeys", with "branding overrides for colours, fonts and images" (<ExtLink href="https://enginebystarling.com/mobile-sdks/">Mobile SDKs</ExtLink>). Onboarding is one of those journeys, and Salt in Romania is one of the banks that runs on it (<ExtLink href="https://enginebystarling.com/case-studies/salt/">Salt case study</ExtLink>).
+                Engine is Starling's banking platform, which Starling sells to other banks. Its mobile SDKs are ready-made app parts that a bank builds into its own app. Engine says they "include all UI, UX and customer journeys", with "branding overrides for colours, fonts and images" (<ExtLink href="https://enginebystarling.com/mobile-sdks/">Mobile SDKs</ExtLink>). Onboarding, the sign-up a new customer goes through to open an account, is one of those journeys. Salt in Romania is one of the banks that runs on Engine (<ExtLink href="https://enginebystarling.com/case-studies/salt/">Salt case study</ExtLink>).
               </p>
               <figure className="m-0 pt-4">
                 <RevealGroup className="grid grid-cols-2 gap-4 max-w-xl">
@@ -264,7 +264,7 @@ export default function CaseStudyEngineIdPhoto() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">The gap</h2></Reveal>
             <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6 space-y-4 text-sm text-[var(--text-400)] leading-relaxed">
               <p>
-                The ID photo step is not public, so I can't show how it handles a failed photo today. The one dated report I found is from Mobilissimo on 8 April 2024. It said sign-up in the Salt Bank app stalled at the ID card photo and that customers were told to use a passport (<ExtLink href="https://mobilissimo.ro/stiri-diverse/ti-se-blocheaza-aplicatia-salt-bank-in-momentul-in-care-incerci-sa-te-inregistrezi-iata-cum-poti-ocoli-blocajul-in-cazul-trimiterii-fotografiei-cu-ci-ul">article, in Romanian</ExtLink>). A failed photo is the point where a new customer either finds another way through or gives up, and the same step ships to every bank on the platform.
+                The ID photo step is not public, so I can't show how it handles a failed photo today. The one dated report I found is from Mobilissimo on 8 April 2024. It said sign-up in the Salt Bank app stalled at the ID card photo, and that customers were told to use a passport (<ExtLink href="https://mobilissimo.ro/stiri-diverse/ti-se-blocheaza-aplicatia-salt-bank-in-momentul-in-care-incerci-sa-te-inregistrezi-iata-cum-poti-ocoli-blocajul-in-cazul-trimiterii-fotografiei-cu-ci-ul">article, in Romanian</ExtLink>). A failed photo is the point where a new customer either finds another way through or gives up. The same step ships to every bank on the platform.
               </p>
             </Reveal>
           </div>
@@ -277,7 +277,7 @@ export default function CaseStudyEngineIdPhoto() {
             <div className="lg:col-span-7 lg:col-start-6">
               <Reveal delay={0.08}>
                 <p className="text-2xl md:text-3xl font-medium leading-snug tracking-tight text-[var(--text)]">
-                  When the photo fails, the app says what went wrong, gives one tip and offers three ways on: try again, use a different document, or finish later with progress saved.
+                  When the ID photo fails, the app says what went wrong and gives one tip. Then it offers three ways to carry on: try again, use a different document, or finish later with progress saved.
                 </p>
               </Reveal>
               <RevealGroup className="mt-8 flex flex-wrap gap-3">
@@ -291,7 +291,12 @@ export default function CaseStudyEngineIdPhoto() {
 
         {/* ── How it works ── */}
         <section className={sectionClass}>
-          <Reveal><h2 className="text-2xl font-medium mb-12">How it works</h2></Reveal>
+          <Reveal><h2 className="text-2xl font-medium mb-4">How it works</h2></Reveal>
+          <Reveal delay={0.08}>
+            <p className="mb-12 max-w-2xl text-sm text-[var(--text-400)] leading-relaxed">
+              The example follows a new customer signing up in the Salt Bank app. Sign-up has five steps: your details, address, ID document, selfie video and setting a PIN. The customer has done the first two and is now on step 3, the photo of their ID.
+            </p>
+          </Reveal>
           <StepRail steps={railSteps} />
         </section>
 
@@ -351,7 +356,7 @@ export default function CaseStudyEngineIdPhoto() {
                 <div className="space-y-4">
                   <h2 id="prototype-heading" tabIndex={-1} className="text-2xl font-medium outline-none">See how the feature works for yourself</h2>
                   <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
-                    This is a working prototype of the flow. The camera is simulated and every card photo fails on purpose, so you can try each way on: try again, use a different document, or finish later.
+                    This is a working prototype of the flow. The camera is simulated and every card photo fails on purpose, so you can try each way to carry on: try again, use a different document, or finish later.
                   </p>
                 </div>
               }
@@ -384,7 +389,7 @@ export default function CaseStudyEngineIdPhoto() {
           <Reveal className="max-w-3xl">
             <h2 className="text-sm font-medium text-[var(--text-400)] mb-3">What is real and what is not</h2>
             <p className="text-xs text-[var(--text-500)] leading-relaxed">
-              Two screens are rebuilt from Salt's own public video. Every screen in the ID photo step is my own design, built from parts of those real screens, because nothing public shows that step. The product may already handle some of this where I can't see it. The 30 day hold, the reminder date and the tips are my own product choices, since Salt's real retention rules and accepted documents are not public. All names, dates, numbers and the document drawing are made up. Moonmeadow Bank is invented and imitates no real bank.
+              Two screens are rebuilt from Salt's own public video. Every screen in the ID photo step is my own design, built from parts of those real screens, because nothing public shows that step. The product may already handle some of this where I can't see it. The 30 day hold on saved progress, the reminder date and the tips are my own product choices, since Salt's real retention rules and accepted documents are not public. All names, dates, numbers and the document drawing are made up. Moonmeadow Bank is invented and imitates no real bank.
             </p>
           </Reveal>
         </section>
