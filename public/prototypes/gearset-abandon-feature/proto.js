@@ -405,6 +405,7 @@ ${todo(`Close or update ${f.ticket}`, 'In Jira', 3)}</div></div>`,
   const ptoast = doc.getElementById('ptoast');
 
   let st = preset(params.get('screen') || 's01') || initial();
+  if (params.get('menu') === '0' && st.screen === 's01') st = { ...st, menu: false };
   let toastTimer = 0;
 
   function fit() {
@@ -431,6 +432,7 @@ ${todo(`Close or update ${f.ticket}`, 'In Jira', 3)}</div></div>`,
     const ae = doc.activeElement;
     const keep = focusMode === 'keep' && ae && ae.dataset && ae.dataset.act ? '[data-act="' + ae.dataset.act + '"]' + (ae.dataset.i ? '[data-i="' + ae.dataset.i + '"]' : '') : '';
     view.className = 'scr';
+    view.setAttribute('data-screen', st.screen);
     view.innerHTML = renderScreen(st);
     if (anim && !isStatic()) { void view.offsetWidth; view.classList.add('a-' + anim); }
     if (keep) {

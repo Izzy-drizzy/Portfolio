@@ -375,8 +375,8 @@
   // ---------- rendering ----------
   function renderScreen(s) {
     const html = S[s.screen]();
-    if (PHONE[s.screen]) return `<div class="phbg"><div class="scr ph">${html}</div></div>`;
-    return `<div class="scr web">${html}</div>`;
+    if (PHONE[s.screen]) return `<div class="phbg"><div class="scr ph" data-screen="${s.screen}">${html}</div></div>`;
+    return `<div class="scr web" data-screen="${s.screen}">${html}</div>`;
   }
   const snapshot = (s) => ({ source: 'concept-proto', type: 'state', screen: s.screen, canGoBack: canGoBack(s) });
 

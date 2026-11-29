@@ -649,6 +649,7 @@ ${opt('ear', 'Listen to the recording', 'Play it back to see what you can pick o
     }
     extraH = 0;
     view.className = 'scr sc-' + st.screen;
+    view.setAttribute('data-screen', st.screen);
     rootEl.style.setProperty('--sh', designH() + 'px');
     view.innerHTML = renderScreen(st);
     if (changed && !noMotion()) { void view.offsetWidth; view.classList.add('a-screen'); }

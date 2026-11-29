@@ -292,7 +292,8 @@ export default function CaseStudyDuffelAssistantRecord() {
               jumpsLabel="Jump to a step"
               captions={protoCaptions}
               initialScreen="s01"
-              hint="Click the buttons inside the screen. Nothing is sent or stored."
+              hint="Follow the orange hints inside the screen. Nothing is sent or stored."
+              hints
               narrowHint="This is a desktop screen. Scroll sideways to see all of it."
               restartLabel="Start again"
               intro={

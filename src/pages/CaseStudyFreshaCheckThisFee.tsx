@@ -298,7 +298,8 @@ export default function CaseStudyFreshaCheckThisFee() {
               jumpsLabel="Jump to a state"
               captions={protoCaptions}
               initialScreen="s01"
-              hint="Tap the buttons inside the phone. Nothing is sent or stored."
+              hint="Follow the orange hints inside the phone. Nothing is sent or stored."
+              hints
               restartLabel="Start again"
               intro={
                 <div className="space-y-4">

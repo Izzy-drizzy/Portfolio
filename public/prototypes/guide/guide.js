@@ -1,11 +1,14 @@
 /* Guided hints for the concept prototypes.
    Load after proto.js and the prototype's hints.js, which sets window.ConceptHints:
      { size: 'phone' | 'desktop', start?: '<screen id>', screens: { <id>: [rule, ...] } }
-   A rule is { sel, text, when?, unless?, seen? } or { end: true, text }.
+   A rule is { sel, text, when?, unless?, seen?, place? } or { end: true, text }.
      sel     CSS selector inside the live screen. The first match that is rendered and not disabled is the target.
      when    selector that must match inside the live screen
      unless  selector that must not match inside the live screen
      seen    screen id, or list of ids, the visitor must already have been on since the start (kept in memory only)
+     place   'above' or 'below': the side of the target the bubble takes when it fits there
+   The screen is #view .scr:not(.out), or #view itself when the prototype paints straight into it. Its id is its
+   data-screen, or its id attribute when it is a child of #view.
    The first rule that applies wins. Nothing here changes the prototype: the layer is pointer-events none and aria-hidden.
    Does nothing with ?static=1 or without window.ConceptHints. No storage, no network. */
 (function () {
@@ -87,10 +90,12 @@
   function liveScreen() {
     var list = view.querySelectorAll('.scr');
     for (var i = list.length - 1; i >= 0; i--) if (!list[i].classList.contains('out')) return list[i];
-    return null;
+    // some prototypes paint straight into #view, which then is the screen and carries data-screen itself
+    return view.classList.contains('scr') && !view.classList.contains('out') ? view : null;
   }
   function screenId(el) {
-    return el ? (el.getAttribute('data-screen') || el.id || '') : '';
+    if (!el) return '';
+    return el.getAttribute('data-screen') || (el === view ? '' : el.id) || '';
   }
   function usable(el) {
     if (!el || !el.getClientRects().length) return false;
@@ -158,6 +163,8 @@
   // the scrolling part of the live screen, where pills sit. Falls back to the frame
   function areaFor(F, live) {
     var n = areaCache.get(live);
+    // when #view is the screen it is the same element on every screen, so what was found there before does not hold
+    if (live === view || (n && !n.isConnected)) n = undefined;
     if (n === undefined) {
       n = null;
       if (isScroller(live)) n = live;
@@ -253,7 +260,10 @@
     var y;
     var under = true;
     // below when there is room, unless that would cover another control and above would not
-    if (fitsBelow && !(fitsAbove && covers(F, live, el, x, below, bw, bh) && !covers(F, live, el, x, above, bw, bh))) y = below;
+    // a rule can ask for a side with place: 'above' | 'below', for when the other side hides what the step is about
+    if (rule.place === 'above' && fitsAbove) { y = above; under = false; }
+    else if (rule.place === 'below' && fitsBelow) y = below;
+    else if (fitsBelow && !(fitsAbove && covers(F, live, el, x, below, bw, bh) && !covers(F, live, el, x, above, bw, bh))) y = below;
     else if (fitsAbove) { y = above; under = false; } else if (F.h - t.b >= t.t) y = clamp(below, m, F.h - m - bh);
     else { y = clamp(above, m, F.h - m - bh); under = false; }
     var rad = num('--gh-radius');
@@ -316,7 +326,7 @@
 
   new MutationObserver(update).observe(view, {
     childList: true, subtree: true, attributes: true,
-    attributeFilter: ['class', 'disabled', 'aria-disabled', 'inert', 'hidden', 'style', 'open', 'aria-expanded'],
+    attributeFilter: ['class', 'data-screen', 'disabled', 'aria-disabled', 'inert', 'hidden', 'style', 'open', 'aria-expanded'],
   });
   win.addEventListener('scroll', update, true);
   win.addEventListener('resize', update);

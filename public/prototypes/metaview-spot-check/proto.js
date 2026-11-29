@@ -451,6 +451,7 @@ ${dlg('modal', `
     const oldFoot = animate && anim === 'reveal' ? view.querySelector('.sfoot') : null;
     const ghost = oldFoot ? oldFoot.cloneNode(true) : null;
     view.className = 'scr';
+    view.setAttribute('data-screen', st.screen);
     view.innerHTML = renderScreen(st);
     if (ghost) {
       ghost.classList.add('ghost');

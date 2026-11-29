@@ -377,9 +377,8 @@
   // anim: '' (none), 'enter' (screen change) or 'sheetin'
   function paint(anim, focusAfter) {
     phone.className = 'phone ' + brands[st.brand].cls;
-    view.className = 'scr';
-    view.innerHTML = renderScreen(st);
-    if (anim) { void view.offsetWidth; view.classList.add(anim); }
+    view.innerHTML = '<div class="scr" data-screen="' + screenId(st) + '">' + renderScreen(st) + '</div>';
+    if (anim) { void view.offsetWidth; view.firstChild.classList.add(anim); }
     syncCamera();
     syncGround();
     if (focusAfter) {

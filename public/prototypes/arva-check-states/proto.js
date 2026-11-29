@@ -431,6 +431,7 @@ ${me(`${D.t.confirm}:30`, 'Confirmed the profile as Rejected', '4 checks accepte
       if (gCard) gCard.scrollTop = oldTop;
     }
     view.className = 'scr on-' + st.screen + (PANELS.indexOf(st.screen) >= 0 ? ' has-panel' : '');
+    view.setAttribute('data-screen', st.screen);
     rootEl.style.setProperty('--sh', designH() + 'px');
     view.innerHTML = renderScreen(st, { motion, staticMode });
     if (changed && motion) { void view.offsetWidth; view.classList.add('a-screen'); }

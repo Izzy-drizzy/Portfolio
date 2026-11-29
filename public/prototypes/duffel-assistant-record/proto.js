@@ -458,6 +458,7 @@
     }
     const h = HEIGHTS[st.screen];
     view.className = 'scr';
+    view.setAttribute('data-screen', st.screen);
     view.style.setProperty('--H', h + 'px');
     rootEl.style.setProperty('--sh', designH() + 'px');
     view.innerHTML = renderScreen(st);
