@@ -263,8 +263,8 @@ def card_asos():
     d.text((70, 380), 'An unsolicited concept for', font=sub, fill='#9A9A9A')
     d.text((70, 416), 'the ASOS Stylist', font=sub, fill='#9A9A9A')
     im = Image.open('public/images/asos-outfit-in-your-size/screens/s01.webp').convert('RGB')
-    crop = im.crop((40, 735, 1040, 1730)).resize((400, 398), Image.LANCZOS)  # the outfit card and its total only
-    x, y = 680, 116
+    crop = im.crop((10, 812, 1070, 1740)).resize((400, 350), Image.LANCZOS)  # the outfit heading and its first two pieces
+    x, y = 680, 140
     mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
     bg.paste(crop, (x, y), mask)
     d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)

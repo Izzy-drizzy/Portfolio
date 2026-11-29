@@ -18,7 +18,7 @@ import { FaintNumeral, NumberMarker } from '../components/concept/FaintNumeral';
 const IMG = '/images/asos-outfit-in-your-size/screens';
 const W = 1080;
 // Each screen keeps its own height, so no image is stretched or cropped.
-const HEIGHTS: Record<string, number> = {"r01": 2340, "r02": 2340, "s01": 2430, "s02": 2340, "s03": 2340, "s04": 2340, "s04b": 2340, "s05": 2340, "s06": 2340, "s07": 2340, "s08": 2340};
+const HEIGHTS: Record<string, number> = {"r01": 2340, "r02": 2352, "s01": 3522, "s02": 2340, "s03": 2340, "s04": 2340, "s04b": 2340, "s05": 2340, "s06": 2340, "s07": 2340, "s08": 2340};
 const STEP = 0.07; // seconds between screens in a row
 
 const linkClass = 'underline underline-offset-2 decoration-[var(--border-md)] hover:text-[var(--text)] hover:decoration-[#F45D01]';
@@ -28,17 +28,17 @@ function ExtLink({ href, children }: { href: string; children: ReactNode }) {
 }
 
 const alts: Record<string, string> = {
-  r01: "The Stylist chat rebuilt from the App Store images, with a request, a reply, a product card and a Try on button",
-  r02: "The My Orders screen rebuilt from the App Store images, with a list of past orders",
-  s01: "The Stylist reply with four pieces of an outfit, each with its price in the shopper's size and a line saying whether it is in stock, and a total for the pieces that can be bought",
-  s02: "A sheet listing the four pieces with the size already chosen for each, a line about where the sizes come from, and a Swap button on the sold-out trousers",
-  s03: "A swap screen with three similar trousers in stock in W32 L32, each with its price and the outfit total it would give",
-  s04: "A sheet explaining why size M was chosen for the polo, with the orders it came from",
-  s04b: "The same sheet with size S chosen, showing £32.00 against £28.00 for M before anything is added",
-  s05: "The outfit after the swap, with all four pieces in the shopper's size, a total of £165.00 and one button to add the outfit to the bag",
-  s06: "The bag with four pieces under the outfit's name, each with a way to remove it",
-  s07: "A Stylist message saying nothing similar is in stock, with a button to take the outfit without that piece and a button to be told when it is back",
-  s08: "A Stylist message saying the size is back in stock, with the time stock was checked",
+  r01: "The Stylist chat as a plain app screen on white, with the shopper's request in a dark bubble, a reply in a grey bubble, a photo of a sage overshirt with a heart and a Try on button, a second photo of a navy polo, and a prompt bar at the bottom",
+  r02: "The My Orders screen on white, with an order marked We've sent it with a green progress bar, photos of a grey tee, blue jeans and trainers, and a Track parcel link, then a delivered order with a tan polo and black loafers",
+  s01: "The Stylist reply with photos of four pieces in a grid: a sage overshirt and a navy polo in the shopper's size, tailored trousers marked out of stock in your size with the price struck through, and loafers with 2 left in your size, then a total of £125.00 for three pieces and buttons to see the pieces or add three pieces to the bag",
+  s02: "A sheet over the chat listing the four pieces with a photo, the price in the chosen size, a size box and a stock line for each, a note that the sizes come from orders the shopper kept, and a Swap button on the out-of-stock trousers",
+  s03: "A sheet with three similar trousers in stock in W32 L32, each with a photo, its price and the outfit total it would give, the slate pair tagged closest match, and a Choose button on each",
+  s04: "A sheet explaining why size M was chosen for the knitted polo, with the orders it came from and a size list where each size shows its own price, XS out of stock and M ticked",
+  s04b: "The same sheet with S ticked in the size list, showing £32.00 against £28.00 for M before anything is added, with buttons to use S or keep M",
+  s05: "The pieces sheet after the swap, with the slate trousers in stock, all four pieces in the shopper's size, a total of £165.00 and a green button to add the outfit to the bag",
+  s06: "The bag with the four pieces under the outfit's name, each with a photo, its price, a size box and a Remove link, then the sub-total of £165.00 and a green Checkout button",
+  s07: "A Stylist message saying nothing similar is in stock, with photos of the three pieces that can be bought, a total of £125.00, a green button to add them to the bag and a grey button to be told when W32 L32 is back",
+  s08: "A later Stylist message saying the tailored trousers are back in W32 L32, with a photo of the trousers, the time stock was checked, an outfit total of £163.00 and a button to add them to the outfit",
 };
 
 const src = (id: string) => `${IMG}/${id}.webp`;
@@ -57,8 +57,8 @@ const stripClass = (n: number) =>
 const stripItem = 'w-[62%] max-w-[16rem] shrink-0 snap-center md:w-auto md:max-w-none md:shrink';
 
 const steps: { title: string; body: string; ids: string[] }[] = [
-  { title: "The outfit.", body: "The request is something smart for a friend's birthday dinner. The reply is a card of four pieces. Each has its price in the shopper's size and a line under it: in your size, 2 left in your size, or sold out in your size. The total counts only what can be bought, £125.00 for three pieces.", ids: ["s01"] },
-  { title: "The pieces.", body: "A sheet lists each piece with the size already chosen. A line at the top says the sizes come from orders the shopper kept and that any of them can be changed. The sold-out trousers offer Swap.", ids: ["s02"] },
+  { title: "The outfit.", body: "The request is something smart for a friend's birthday dinner. The reply is an outfit of four pieces, each with a photo. Each has its price in the shopper's size and a line under it: in your size, 2 left in your size, or out of stock in your size. The total counts only what can be bought, £125.00 for three pieces.", ids: ["s01"] },
+  { title: "The pieces.", body: "A sheet lists each piece with the size already chosen. A line at the top says the sizes come from orders the shopper kept and that any of them can be changed. The out-of-stock trousers offer Swap.", ids: ["s02"] },
   { title: "Swap.", body: "Three similar trousers that are in stock in W32 L32, each with its price and the outfit total it would give.", ids: ["s03"] },
   { title: "Why this size.", body: "Tapping the size on the polo shows where M came from: kept in four orders, with L sent back once. Choosing S shows £32.00 against £28.00 for M before anything is added.", ids: ["s04", "s04b"] },
   { title: "After the swap.", body: "All four pieces are in the shopper's size, the total is £165.00, and one button adds the outfit to the bag.", ids: ["s05"] },
@@ -188,7 +188,7 @@ export default function CaseStudyAsosOutfitInYourSize() {
                   <Shown id="r01" />
                   <Shown id="r02" />
                 </div>
-                <figcaption className="pt-3 text-xs text-[var(--text-500)] leading-relaxed">The Stylist chat and My Orders in ASOS's App Store images, rebuilt.</figcaption>
+                <figcaption className="pt-3 text-xs text-[var(--text-500)] leading-relaxed">The Stylist chat and My Orders, redrawn from ASOS's App Store images with stock photos.</figcaption>
               </figure>
             </Reveal>
           </div>
@@ -332,7 +332,10 @@ export default function CaseStudyAsosOutfitInYourSize() {
           <Reveal className="max-w-3xl">
             <h2 className="text-sm font-medium text-[var(--text-400)] mb-3">What is real and what is not</h2>
             <p className="text-xs text-[var(--text-500)] leading-relaxed">
-              The first two screens are rebuilt from App Store images of the Stylist chat and My Orders. Everything else is my design, including the top bar of the chat, the sheets and the bag, because none of those can be seen in public. The size history is data I assume ASOS holds from past orders. The clothes are drawn as flat shapes and are not real products. Jost stands in for the app's typeface. The shopper, the pieces, the prices, the stock and the times are made up.
+              The first two screens are redrawn from App Store images of the Stylist chat and My Orders, with stock photos in place of the products those images show. Everything else is my design, including the chat's top bar and white background, the sheets and the bag, because none of those can be seen in public. The size history is data I assume ASOS holds from past orders. The clothes are stock photos and are not ASOS products. Jost stands in for the app's typeface. The shopper, the pieces, the prices, the stock and the times are made up.
+            </p>
+            <p className="mt-3 text-xs text-[var(--text-500)] leading-relaxed">
+              Photos are from Pexels, by BD Jewel, Sueda Güzeldere, Ron Lach, Aravind Kowtharapu, Ayush Karandikar, vazhnik, José Martin Segura Benites, Monstera Production, eduardo199o9, Katana, mohamed abdelghaffar and Akingbola Opeyemi.
             </p>
           </Reveal>
         </section>
