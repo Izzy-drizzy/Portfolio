@@ -60,12 +60,12 @@ function Screen({ id, delay, loading }: { id: string; delay?: number; loading?: 
 }
 
 const railSteps = [
-  { title: 'Heat loss as a range.', body: 'The job at 14 Alder Road is 7.4 kW as entered and marked "Not final". It could be 7.2 to 10.5 kW. Three inputs are listed with what each is worth, and the heat pump card says the 8 kW unit was sized on an unconfirmed wall type. The plan marks the walls in question.', ids: ['s01'] },
-  { title: 'One input.', body: 'Wall construction came from an EPC lodged in 2019 and nobody has checked it. If the wall is solid brick the total is 10.2 kW. The designer adds it to the site checks, or confirms it from the office with a reason.', ids: ['s02'] },
-  { title: 'On site.', body: 'The surveyor sees three checks, largest first, and they work offline. The wall check takes a thickness at a window reveal and a photo of the brickwork. Choosing solid brick shows the new total before it is saved.', ids: ['p01', 'p02'] },
-  { title: 'Back in the office.', body: 'The total is 10.2 kW with no range. Each confirmation carries who made it, when, and the photo. The 8 kW unit is now 2.2 kW short, and the screen offers the 12 kW unit from the installer\'s own inventory.', ids: ['s03'] },
-  { title: 'The unit changed.', body: 'With 12 kW selected and the emitters reviewed, the job is ready to move to Proposal.', ids: ['s04'] },
-  { title: 'Sending anyway.', body: 'If the designer sends the proposal with inputs unconfirmed, the screen lists them, asks for a note for the job record, and offers to send the site checks first.', ids: ['s05'] },
+  { title: 'Heat loss as a range.', body: 'The heat loss as entered is 7.4 kW, and it is marked "Not final". The screen says it could be 7.2 to 10.5 kW. Below, three unconfirmed inputs are listed, each with how much it could change the total. The heat pump card warns that the 8 kW unit was sized on an unconfirmed wall type. The floor plan marks the walls in question.', ids: ['s01'] },
+  { title: 'One input.', body: 'The designer opens "Wall construction". It says the wall is cavity, filled. That value came from an EPC lodged in 2019, and nobody has checked it on site. If the wall is solid brick, the total becomes 10.2 kW. The designer can add the input to the site checks. Or they can confirm it from the office and give a reason.', ids: ['s02'] },
+  { title: 'On site.', body: "The surveyor's phone lists three checks, largest first, and they work offline. The wall check asks for the wall's thickness at a window reveal and a photo of the brickwork. The surveyor chooses solid brick, and the phone shows the new total before it is saved.", ids: ['p01', 'p02'] },
+  { title: 'Back in the office.', body: 'The total is now 10.2 kW, with no range. Each confirmation shows who made it, when, and the photo. The 8 kW unit is now 2.2 kW short. The screen offers the 12 kW unit from the installer\'s own inventory.', ids: ['s03'] },
+  { title: 'The unit changed.', body: 'The designer picks the 12 kW unit and reviews the emitters. The job is then ready to move to Proposal.', ids: ['s04'] },
+  { title: 'Sending anyway.', body: 'The designer can also send the proposal before the inputs are confirmed. If they do, the screen lists the unconfirmed inputs and asks for a note for the job record. It also offers to send the site checks first.', ids: ['s05'] },
 ].map((s) => ({
   key: s.title,
   text: (
@@ -89,20 +89,20 @@ const railSteps = [
 }));
 
 const decisions = [
-  'The total is a range for as long as an input is unconfirmed, and the width of the range is the sum of what the open inputs are worth.',
-  'Inputs are ranked by their effect in kW. A surveyor with ten minutes left does the wall first.',
-  'The designer can still send the proposal. The job record keeps what was unconfirmed and why it went.',
+  'The total stays a range for as long as an input is unconfirmed. The width of the range is the sum of how much the unconfirmed inputs could change it.',
+  'Inputs are ranked by how much they could change the total, in kW. A surveyor with ten minutes left does the wall first.',
+  'The designer can still send the proposal. The job record keeps what was unconfirmed and why it was sent anyway.',
 ];
 
 const tests = [
   'Do designers act on the range or read past it? Watch whether they open the list before choosing a unit.',
   'Will a surveyor do three more checks at the end of a visit? Time them on real surveys.',
-  "Can the effect of each assumption be worked out fast enough to rank the list as the survey changes? That is a question for Spruce's engineers.",
+  "Can the effect of each unconfirmed input be worked out fast enough to rank the list as the survey changes? That is a question for Spruce's engineers.",
 ];
 
 const protoCaptions: Record<string, string> = {
   s01: 'Heat loss as a range. Three inputs nobody has checked. Open wall construction.',
-  s02: 'One input. Where it came from and what it is worth. Click Add to site checks.',
+  s02: 'One input. Where it came from and how much it could change the total. Click Add to site checks.',
   p01: "On the surveyor's phone. Three checks, largest first.",
   p02: 'The wall check. A thickness and a photo. Confirm it.',
   s03: 'Back in the office. 10.2 kW with no range, and the 8 kW unit is short. Click Use this unit.',
@@ -142,7 +142,7 @@ export default function CaseStudySpruceInputsNobodyChecked() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SEO title="The inputs nobody checked" description="An unsolicited concept for Spruce's heat loss design. Not affiliated with Spruce." path="/for/spruce" noindex />
+      <SEO title="Flagging the heat loss inputs nobody has checked on site" description="An unsolicited concept for Spruce's heat loss design. Not affiliated with Spruce." path="/for/spruce" noindex />
       <Navigation onOpenContact={() => setContactOpen(true)} />
       <ReadingProgress />
       <main>
@@ -150,7 +150,7 @@ export default function CaseStudySpruceInputsNobodyChecked() {
         {/* ── Hero ── */}
         <section className="pt-28 pb-16 px-7 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center overflow-hidden">
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">The inputs nobody checked</h1></Reveal>
+            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Flagging the heat loss inputs nobody has checked on site</h1></Reveal>
             <Reveal delay={0.08}>
               <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
                 An unsolicited concept for Spruce's heat loss design. Not affiliated with Spruce.
@@ -185,10 +185,10 @@ export default function CaseStudySpruceInputsNobodyChecked() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">What the product does today</h2></Reveal>
             <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6 space-y-4 text-sm text-[var(--text-400)] leading-relaxed">
               <p>
-                Spruce is software for heat pump installers. A job moves through estimate, survey, design, proposal and paperwork. The <ExtLink href="https://www.spruce.eco/survey-design">survey page</ExtLink> says floor plans and property details can come from the address, and that errors are flagged while the surveyor is still measuring.
+                Spruce is software for heat pump installers. A job moves through five stages: estimate, survey, design, proposal and paperwork. In the survey, a surveyor visits the house and measures it. In the design stage, a designer works out the heat loss: how much heat the house loses, in kW. The heat pump is sized to cover it. The <ExtLink href="https://www.spruce.eco/survey-design">survey page</ExtLink> says floor plans and property details can come from the address. It also says errors are flagged while the surveyor is still measuring.
               </p>
               <p>
-                Spruce's own <ExtLink href="https://www.spruce.eco/insights/heat-pump-design-software-for-engineers-what-to-look-for">guide for engineers</ExtLink>, dated 21 July 2026, says most heat pump failures come from wrong inputs and that the arithmetic is rarely the problem. A wall recorded as cavity when it is solid brick can move the total heat loss by 2 to 4 kW, and the report looks correct either way. The guide lists EPC import with the ability to override as something good software should have, because EPC values are assumptions.
+                Spruce's own <ExtLink href="https://www.spruce.eco/insights/heat-pump-design-software-for-engineers-what-to-look-for">guide for engineers</ExtLink>, dated 21 July 2026, says most heat pump failures come from wrong inputs. It says the arithmetic is rarely the problem. A wall recorded as cavity when it is solid brick can move the total heat loss by 2 to 4 kW, and the report looks correct either way. The guide says good software should import values from the property's EPC, its energy certificate, and let the user override them, because EPC values are assumptions.
               </p>
             </Reveal>
           </div>
@@ -206,10 +206,10 @@ export default function CaseStudySpruceInputsNobodyChecked() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">The gap</h2></Reveal>
             <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6 space-y-4 text-sm text-[var(--text-400)] leading-relaxed">
               <p>
-                An override helps once someone knows which value to doubt. Nothing I could find in public shows, for one job, which inputs are still assumptions, how much each could move the total, or a way to send them to the person on site.
+                An override helps once someone knows which value to doubt. Nothing I could find in public shows which inputs on a job are still assumptions, or how much each could move the total. I also found no way to send those inputs to the surveyor on site.
               </p>
               <p>
-                The app is behind a login and I saw it only through Spruce's marketing mock-ups. Spruce may already flag unconfirmed inputs in some form.
+                The app is behind a login, and I saw it only through Spruce's marketing mock-ups. Spruce may already flag unconfirmed inputs in some form.
               </p>
             </Reveal>
           </div>
@@ -222,7 +222,7 @@ export default function CaseStudySpruceInputsNobodyChecked() {
             <div className="lg:col-span-7 lg:col-start-6">
               <Reveal delay={0.08}>
                 <p className="text-2xl md:text-3xl font-medium leading-snug tracking-tight text-[var(--text)]">
-                  The heat loss screen lists the inputs nobody has checked on site, largest effect first. The total is shown as a range until they are confirmed. Each one becomes a check the surveyor completes on their phone with a measurement and a photo.
+                  The heat loss screen lists the inputs nobody has checked on site, with the largest effect first. Until they are confirmed, the total is shown as a range. Each input becomes a check that the surveyor completes on their phone, with a measurement and a photo.
                 </p>
               </Reveal>
             </div>
@@ -231,12 +231,17 @@ export default function CaseStudySpruceInputsNobodyChecked() {
 
         {/* ── How it works ── */}
         <section className={sectionClass}>
-          <Reveal><h2 className="text-2xl font-medium mb-12">How it works</h2></Reveal>
+          <Reveal><h2 className="text-2xl font-medium mb-4">How it works</h2></Reveal>
+          <Reveal delay={0.08}>
+            <p className="mb-12 max-w-2xl text-sm text-[var(--text-400)] leading-relaxed">
+              The example follows one job, a house at 14 Alder Road. A designer in the office is working out its heat loss, and an 8 kW heat pump has been chosen for it. Three of the inputs are unconfirmed, which means nobody has checked them on site.
+            </p>
+          </Reveal>
           <StepRail steps={railSteps} />
           <div className={`${split} mt-16`}>
             <Reveal className="lg:col-span-5">
               <p className="text-sm text-[var(--text-400)] leading-relaxed">
-                When every input was confirmed and matched, the screen says so in one line.
+                When every input has been confirmed on site and matched what was entered, the screen says so in one line.
               </p>
             </Reveal>
             <div className="lg:col-span-7">

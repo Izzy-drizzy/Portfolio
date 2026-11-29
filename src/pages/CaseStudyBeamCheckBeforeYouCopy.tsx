@@ -58,12 +58,12 @@ function Screen({ id, delay, loading }: { id: string; delay?: number; loading?: 
 }
 
 const railSteps = [
-  { title: 'The draft.', body: "Hannah's note on a review visit with Mrs Pearce has twelve statements. A bar above it says three should be checked before she copies it, and each is marked in place: one differs from the recording, one was not found in it, one is hard to hear.", ids: ['s01'] },
-  { title: 'Differs from the recording.', body: 'The note says two falls this month. Beside it is the transcript at 14:32, where Mrs Pearce says she had one fall, last month. Hannah can change the note to match, keep it and say why, or remove it.', ids: ['s02'] },
-  { title: 'Not found in the recording.', body: 'The note says there are no concerns about her medication. The screen says medication is not mentioned in the 34 minutes and lists what the recording does cover. Hannah can remove the statement, or keep it and say where it comes from.', ids: ['s03'] },
-  { title: 'Hard to hear.', body: 'The statement about who does the shopping comes from a stretch where a kettle is boiling. The waveform marks 21:10 to 22:40 and the transcript shows its best attempt in lighter type. Hannah can listen and keep it, change it or remove it.', ids: ['s04'] },
-  { title: 'Checked.', body: 'The note shows what changed. A check record says who checked, when, and what was changed, removed and kept. Copying is now the main action.', ids: ['s05'] },
-  { title: 'Copied.', body: 'The note is ready to paste into the case record, and the check record can be copied as one line.', ids: ['s07'] },
+  { title: 'The draft.', body: "Beam Notes has drafted Hannah's note from the recording. The note has twelve statements, each with the time in the recording it came from. A bar above the note says three statements should be checked before she copies it. Each of the three is marked in place. One differs from the recording, one was not found in it and one is hard to hear.", ids: ['s01'] },
+  { title: 'Differs from the recording.', body: 'The note says Mrs Pearce had two falls this month. Beside it is the transcript at 14:32. There, Mrs Pearce says she had one fall, last month. Hannah can change the note to match the recording. She can also keep the statement and say why, or remove it.', ids: ['s02'] },
+  { title: 'Not found in the recording.', body: 'The note says there are no concerns about her medication. The screen says medication is not mentioned anywhere in the 34 minutes of recording, and it lists what the recording does cover. Hannah can remove the statement. She can also keep it and say where it comes from, for example the medication chart.', ids: ['s03'] },
+  { title: 'Hard to hear.', body: "The statement about who does Mrs Pearce's shopping comes from a stretch of the recording where a kettle is boiling. The waveform, a picture of the sound, marks 21:10 to 22:40. The transcript shows its best attempt at those words in lighter type. Hannah can listen to that stretch, then keep the statement, change it or remove it.", ids: ['s04'] },
+  { title: 'Checked.', body: 'Once all three are checked, the note shows what changed. A check record beside it says who checked, when, and what was changed, removed and kept. "Copy note to the case record" is now the main button.', ids: ['s05'] },
+  { title: 'Copied.', body: 'The note is ready to paste into the case record. The check record can also be copied, as one line.', ids: ['s07'] },
 ].map((s) => ({
   key: s.title,
   text: (
@@ -81,15 +81,15 @@ const railSteps = [
 }));
 
 const closing = [
-  { id: 's06', text: 'Any other statement opens the moment it came from.' },
-  { id: 's08', text: 'A note with nothing flagged says so and says it still needs reading through.' },
-  { id: 's09', text: 'A recording too poor to draft from says what could be heard and gives three ways on.' },
+  { id: 's06', text: 'Any other statement in the note opens the moment in the recording it came from.' },
+  { id: 's08', text: 'When nothing is flagged, the note says so. It also says the note still needs reading through.' },
+  { id: 's09', text: 'When a recording is too poor to draft a note from, the screen says what could be heard. It offers three options: try another recording, write the note by hand or listen to the recording.' },
 ];
 
 const decisions = [
   'The screens say what was found in the recording. They never say a statement is true.',
-  'The worker can always keep a statement. When they do, the record shows it was their decision and their reason.',
-  'Each kind of flag has a word and an icon as well as a colour, and the visit itself is ordinary. Nothing on the screens is there for effect.',
+  'The worker can always keep a statement. When they do, the check record shows it was their decision and their reason.',
+  'Each kind of flag has a word and an icon as well as a colour. The visit itself is ordinary, and nothing on the screens is there for effect.',
 ];
 
 const tests = [
@@ -140,7 +140,7 @@ export default function CaseStudyBeamCheckBeforeYouCopy() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SEO title="Check before you copy" description="An unsolicited concept for Beam Notes. Not affiliated with Beam." path="/for/beam" noindex />
+      <SEO title="Showing which statements in an AI-drafted note to check before it is copied" description="An unsolicited concept for Beam Notes. Not affiliated with Beam." path="/for/beam" noindex />
       <Navigation onOpenContact={() => setContactOpen(true)} />
       <ReadingProgress />
       <main>
@@ -148,7 +148,7 @@ export default function CaseStudyBeamCheckBeforeYouCopy() {
         {/* ── Hero ── */}
         <section className="pt-28 pb-16 px-7 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center overflow-hidden">
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Check before you copy</h1></Reveal>
+            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Showing which statements in an AI-drafted note to check before it is copied</h1></Reveal>
             <Reveal delay={0.08}>
               <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
                 An unsolicited concept for Beam Notes. Not affiliated with Beam.
@@ -183,7 +183,7 @@ export default function CaseStudyBeamCheckBeforeYouCopy() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">What the product does today</h2></Reveal>
             <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6 space-y-4 text-sm text-[var(--text-400)] leading-relaxed">
               <p>
-                <ExtLink href="https://beam.org/product/notes">Beam Notes</ExtLink> records a visit, drafts a note from a template, and lets the worker review it and copy it into the council's own system. <ExtLink href="https://beam.org/blog/notes-public-trust-in-ai">Beam's post on public trust</ExtLink> says every summary has to be reviewed, edited and approved by a social worker before it is saved. <ExtLink href="https://playbook.somerset.gov.uk/somerset-work-your-way/focus-planning-spelling-tools/guide-to-beam-notes/">Somerset Council's guide</ExtLink> tells workers to check key details using the built-in citations and the transcript. So the note already links back to what was said.
+                Council social workers visit people and write up each visit as a note. <ExtLink href="https://beam.org/product/notes">Beam Notes</ExtLink> records the visit and uses AI to draft the note from a template. The worker reviews the note and copies it into the council's own system. <ExtLink href="https://beam.org/blog/notes-public-trust-in-ai">Beam's post on public trust</ExtLink> says every summary has to be reviewed, edited and approved by a social worker before it is saved. <ExtLink href="https://playbook.somerset.gov.uk/somerset-work-your-way/focus-planning-spelling-tools/guide-to-beam-notes/">Somerset Council's guide</ExtLink> tells workers to check key details using the built-in citations and the transcript, which is the recording written out as text. So the note already links back to what was said.
               </p>
               <p>
                 No screen of Beam Notes is public. I worked from these descriptions and from the look of Beam's site.
@@ -198,7 +198,7 @@ export default function CaseStudyBeamCheckBeforeYouCopy() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">The gap</h2></Reveal>
             <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6 space-y-4 text-sm text-[var(--text-400)] leading-relaxed">
               <p>
-                The worker answers for the record, and checking takes whatever time they have. The Ada Lovelace Institute interviewed 39 social workers in 17 authorities and reported in February 2026 that workers carry full responsibility for what these tools write, and that the time they spend checking varies a great deal (<ExtLink href="https://localgovernmentlawyer.co.uk/adult-social-care/391-adult-care-news/99712-ai-transcription-tools-in-social-work-introducing-new-risks-to-people-and-society-such-as-bias-and-hallucinations-report-warns">summary</ExtLink>). In <ExtLink href="https://www.nesta.org.uk/report/ai-sral-magicnotes/">Nesta's deliberation</ExtLink> with 137 members of the public, inaccuracy was the top concern, with worry about accents and poor audio, and a fear that busy workers would check less carefully over time.
+                The worker is responsible for what the note says, and they check it in whatever time they have. The Ada Lovelace Institute interviewed 39 social workers in 17 authorities. Its report, from February 2026, says workers carry full responsibility for what these tools write. It also says the time they spend checking varies a great deal (<ExtLink href="https://localgovernmentlawyer.co.uk/adult-social-care/391-adult-care-news/99712-ai-transcription-tools-in-social-work-introducing-new-risks-to-people-and-society-such-as-bias-and-hallucinations-report-warns">summary</ExtLink>). In <ExtLink href="https://www.nesta.org.uk/report/ai-sral-magicnotes/">Nesta's deliberation</ExtLink> with 137 members of the public, inaccuracy was the top concern. People also worried about accents and poor audio, and feared that busy workers would check less carefully over time.
               </p>
               <p>
                 Citations make every statement checkable. They do not say which statements to check first. A note that reads well gives no sign of where it might be wrong.
@@ -214,7 +214,7 @@ export default function CaseStudyBeamCheckBeforeYouCopy() {
             <div className="lg:col-span-7 lg:col-start-6">
               <Reveal delay={0.08}>
                 <p className="text-2xl md:text-3xl font-medium leading-snug tracking-tight text-[var(--text)]">
-                  Before a note is copied, Beam Notes shows the few statements most worth checking, each beside the moment in the recording it came from. It marks any statement it could not find in the recording, and it keeps a record of what the worker checked and changed.
+                  Before a worker copies a note, Beam Notes shows the few statements most worth checking. Each one sits beside the moment in the recording it came from. Beam Notes marks any statement it could not find in the recording. It also keeps a record of what the worker checked and changed.
                 </p>
               </Reveal>
             </div>
@@ -223,7 +223,12 @@ export default function CaseStudyBeamCheckBeforeYouCopy() {
 
         {/* ── How it works ── */}
         <section className={sectionClass}>
-          <Reveal><h2 className="text-2xl font-medium mb-12">How it works</h2></Reveal>
+          <Reveal><h2 className="text-2xl font-medium mb-4">How it works</h2></Reveal>
+          <Reveal delay={0.08}>
+            <p className="mb-12 max-w-2xl text-sm text-[var(--text-400)] leading-relaxed">
+              The example follows Hannah, who works in adult social care at a made-up council. She has recorded a 34-minute review visit with Mrs Pearce, who lives alone.
+            </p>
+          </Reveal>
           <StepRail steps={railSteps} />
           <div className="mt-16 space-y-16">
             {closing.map((c) => (

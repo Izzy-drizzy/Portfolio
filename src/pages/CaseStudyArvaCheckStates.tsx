@@ -43,7 +43,7 @@ function ExtLink({ href, children }: { href: string; children: ReactNode }) {
 }
 
 const alts: Record<string, string> = {
-  r01: "A customer profile rebuilt from Arva's 2024 launch post: a list of checks, each with a one-line reason, a confidence figure and an Accepted chip, and one open to two columns, User-provided and Agent-inferred",
+  r01: "A customer profile rebuilt from Arva's 2024 launch post: a list of checks, each with a one-line reason, a confidence score and an Accepted chip, and one open to two columns, User-provided and Agent-inferred",
   s01: 'The customer profile for Tamarind Row Trading Ltd: a status row counting one check that needs review, one that could not run and one still running, a Confirm button that is off with the reason beside it, and five checks in mixed states',
   s02: 'The Business activities check opened to User-provided and Agent-inferred columns, each inferred value with its source and date, disagreeing values paired, and a Why 62% explanation',
   s03: 'The company website opened in a side panel over the profile, with the captured text, the sentence the agent used, the address, the capture time and the agent version',
@@ -66,14 +66,14 @@ function Screen({ id, delay, loading }: { id: string; delay?: number; loading?: 
 }
 
 const railSteps = [
-  { title: 'Checks in mixed states.', body: 'Imogen, an analyst at Acme Bank, opens the made-up Tamarind Row Trading Ltd. Two checks are accepted, one needs review at 62%, one is still running and one could not run. The status row counts them, and Confirm is off with the reason beside it.', ids: ['s01'] },
-  { title: 'The evidence.', body: 'Business activities opens to the same two columns as today. Every inferred value now carries its source and the date it was read. Values that disagree are marked and paired, and "Why 62%" gives the two things that lowered the score.', ids: ['s02'] },
-  { title: 'A source.', body: 'The company website opens in a side panel with the captured text, the sentence the agent used, the address, the capture time and the agent version. The registry and the domain record open the same way.', ids: ['s03', 's03b', 's03c'] },
-  { title: 'The decision.', body: 'Imogen chooses Accept, Reject or Ask the customer for more. A reason is required, and saving without one marks the field and says what is missing.', ids: ['s04', 's04b'] },
-  { title: 'After the decision.', body: 'The row reads Rejected by Imogen Clarke, with the time and her reason. The agent\'s own result stays underneath.', ids: ['s05'] },
-  { title: 'Running and could not run.', body: 'Documents shows which of the three files it is reading. Sanctions screening says what failed and what it blocks, and offers Retry.', ids: ['s06'] },
-  { title: 'Ready to confirm.', body: 'After the retry every check is accepted or decided, and the status row says which result the profile will get.', ids: ['s07'] },
-  { title: 'The audit log.', body: 'Every step by the agent and by Imogen, in time order, with her entries set apart from the agent\'s.', ids: ['s08'] },
+  { title: 'Checks in mixed states.', body: 'Imogen opens the customer profile. It has five checks. Two are accepted. One, "Business activities", needs review at 62%. One is still running and one could not run. The status row at the top counts them. The "Confirm" button is off, and the reason is written beside it.', ids: ['s01'] },
+  { title: 'The evidence.', body: 'Imogen opens "Business activities". It shows the same two columns as the 2024 screen. Each value the agent inferred now has its source and the date it was read. Values that disagree are marked "Differs" and paired, so she can see which two clash. A box headed "Why 62%" gives the two things that lowered the score.', ids: ['s02'] },
+  { title: 'A source.', body: 'Imogen opens one source, the company website, in a side panel. The panel shows the text the agent captured, with the sentence it used marked. It also gives the web address, the time of capture and the agent version. The company registry record and the domain record, which says when the web address was registered, open the same way.', ids: ['s03', 's03b', 's03c'] },
+  { title: 'The decision.', body: 'Imogen chooses "Accept", "Reject" or "Ask the customer for more". She has to give a reason. If she saves without one, the field is marked and a line says what is missing.', ids: ['s04', 's04b'] },
+  { title: 'After the decision.', body: 'Imogen rejects the check. The row now reads "Rejected by Imogen Clarke", with the time and her reason. The agent\'s own result stays underneath it.', ids: ['s05'] },
+  { title: 'Running and could not run.', body: 'Two other checks are still open. "Documents" is still running, and it shows which of its three files it is reading. "Sanctions screening", which looks for matches on the company and its owners, could not run because the screening provider did not respond. It says what failed and what it blocks, and offers "Retry".', ids: ['s06'] },
+  { title: 'Ready to confirm.', body: 'After the retry, every check is either accepted or decided by Imogen. The status row says which result the profile will get if she confirms. Here it is "Rejected".', ids: ['s07'] },
+  { title: 'The audit log.', body: 'The "Audit log" tab lists every step by the agent and by Imogen, in time order. Her entries are set apart from the agent\'s.', ids: ['s08'] },
 ].map((s) => ({
   key: s.title,
   text: (
@@ -91,15 +91,15 @@ const railSteps = [
 }));
 
 const decisions = [
-  'A fact with no source says so. One industry code on the evidence screen is marked "No source" because the agent inferred it from the website text.',
+  'A fact with no source says so. On the evidence screen, one industry code is marked "No source" because the agent inferred it from the website text.',
   "The analyst's decision sits beside the agent's result. Both stay in the record.",
-  'Every state has a word and an icon as well as a colour, and says what it blocks and what to do next.',
+  'Every state has a word and an icon as well as a colour. Each one also says what it blocks and what to do next.',
 ];
 
 const tests = [
-  'Do paired values help an analyst find the reason for a low score? Give analysts the same case with and without the pairing and time them.',
-  'Does a required reason improve the record or slow sign-off? Compare the reasons analysts write with what an auditor needs to read later.',
-  'Do the state names mean the same thing at different banks? Check Needs review, Running and Could not run with analysts from two or three teams.',
+  'Do paired values help an analyst find the reason for a low score? Give analysts the same case with and without the pairing, and time them.',
+  'Does a required reason make the record better, or does it slow sign-off? Compare the reasons analysts write with what an auditor needs to read later.',
+  'Do the state names mean the same thing at different banks? Check "Needs review", "Running" and "Could not run" with analysts from two or three teams.',
 ];
 
 const protoCaptions: Record<string, string> = {
@@ -148,7 +148,7 @@ export default function CaseStudyArvaCheckStates() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SEO title="One check, every state" description="An unsolicited concept for Arva's customer profile. Not affiliated with Arva AI." path="/for/arva" noindex />
+      <SEO title="Customer checks that show their evidence and can be overruled with a reason" description="An unsolicited concept for Arva's customer profile. Not affiliated with Arva AI." path="/for/arva" noindex />
       <Navigation onOpenContact={() => setContactOpen(true)} />
       <ReadingProgress />
       <main>
@@ -156,7 +156,7 @@ export default function CaseStudyArvaCheckStates() {
         {/* ── Hero ── */}
         <section className="pt-28 pb-16 px-7 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center overflow-hidden">
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">One check, every state</h1></Reveal>
+            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Customer checks that show their evidence and can be overruled with a reason</h1></Reveal>
             <Reveal delay={0.08}>
               <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
                 An unsolicited concept for Arva's customer profile. Not affiliated with Arva AI.
@@ -191,10 +191,13 @@ export default function CaseStudyArvaCheckStates() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">What the product does today</h2></Reveal>
             <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6 space-y-4 text-sm text-[var(--text-400)] leading-relaxed">
               <p>
-                Arva's agents do the review work when a bank takes on a business customer. The one product screen I could find in public is in <ExtLink href="https://www.ycombinator.com/launches/LZW-arva-ai-ai-agents-for-instant-global-kyb-onboarding">Arva's 2024 launch post on Y Combinator</ExtLink>. It shows a customer profile as a list of checks. Each check has a one-line reason, a confidence figure and an Accepted chip, and one of them opens to two columns, User-provided and Agent-inferred.
+                When a bank takes on a business customer, it has to review who the business is and what it does. Arva's AI agents do that review work. The one product screen I could find in public is in <ExtLink href="https://www.ycombinator.com/launches/LZW-arva-ai-ai-agents-for-instant-global-kyb-onboarding">Arva's 2024 launch post on Y Combinator</ExtLink>. It shows a customer profile as a list of checks. Each check tests one thing about the customer, such as its incorporation or its business activities.
               </p>
               <p>
-                Arva's pages today say each risk decision links to its sources, that analysts keep the final judgment, and that analyst decisions and overrides are used to improve the agents (<ExtLink href="https://www.arva.ai/agents/onboarding-ai">Onboarding AI</ExtLink>, <ExtLink href="https://www.arva.ai/platform/agentcore">AgentCore</ExtLink>).
+                Each check has a one-line reason, a confidence score and an "Accepted" chip. One check opens to two columns. "User-provided" is what the customer said. "Agent-inferred" is what the agent found.
+              </p>
+              <p>
+                Arva's pages today say that each risk decision links to its sources and that analysts keep the final judgment. They also say that analyst decisions and overrides are used to improve the agents (<ExtLink href="https://www.arva.ai/agents/onboarding-ai">Onboarding AI</ExtLink>, <ExtLink href="https://www.arva.ai/platform/agentcore">AgentCore</ExtLink>).
               </p>
             </Reveal>
           </div>
@@ -211,10 +214,10 @@ export default function CaseStudyArvaCheckStates() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">The gap</h2></Reveal>
             <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6 space-y-4 text-sm text-[var(--text-400)] leading-relaxed">
               <p>
-                The 2024 screen shows checks that went well. It does not show where an inferred fact came from, what a check looks like while it is running or when it could not run, or how an analyst disagrees with one check. The posting for this role asks for complete journeys with loading, empty, error and validation states, and for dense information that is easier to scan and act on.
+                The 2024 screen shows checks that went well. It does not show where an inferred fact came from. It does not show what a check looks like while it is still running, or when it could not run. It also does not show how an analyst disagrees with one check. The posting for this role asks for complete journeys that include loading, empty, error and validation states. It also asks for dense information that is easier to scan and act on.
               </p>
               <p>
-                The live product is behind a login and two years newer than that screen, so some of this very likely exists already. What follows is how I would design it from the public starting point.
+                The live product is behind a login, and it is two years newer than that screen. Some of this very likely exists already. What follows is how I would design it, starting from the one public screen.
               </p>
             </Reveal>
           </div>
@@ -227,7 +230,7 @@ export default function CaseStudyArvaCheckStates() {
             <div className="lg:col-span-7 lg:col-start-6">
               <Reveal delay={0.08}>
                 <p className="text-2xl md:text-3xl font-medium leading-snug tracking-tight text-[var(--text)]">
-                  Each check on a customer profile opens to the evidence behind every inferred fact. A check has a designed state for running, for could not run and for needs review. The analyst can overrule one check with a reason, and the reason is written to the audit log.
+                  Each check on a customer profile opens to the evidence behind every fact the agent inferred. Each check also has a designed state for "Running", "Could not run" and "Needs review". The analyst can overrule a single check by giving a reason. The reason is written to the audit log, the record an auditor reads later.
                 </p>
               </Reveal>
             </div>
@@ -236,12 +239,17 @@ export default function CaseStudyArvaCheckStates() {
 
         {/* ── How it works ── */}
         <section className={sectionClass}>
-          <Reveal><h2 className="text-2xl font-medium mb-12">How it works</h2></Reveal>
+          <Reveal><h2 className="text-2xl font-medium mb-4">How it works</h2></Reveal>
+          <Reveal delay={0.08}>
+            <p className="mb-12 max-w-2xl text-sm text-[var(--text-400)] leading-relaxed">
+              The example follows one analyst, Imogen, at Acme Bank. She is reviewing a made-up company, Tamarind Row Trading Ltd. The company says it sells coffee wholesale. The agent found a website that describes payment services for online gaming.
+            </p>
+          </Reveal>
           <StepRail steps={railSteps} />
           <div className={`${split} mt-16`}>
             <Reveal className="lg:col-span-5">
               <p className="text-sm text-[var(--text-400)] leading-relaxed">
-                A customer with no documents yet sees one line on what will appear there and how documents arrive.
+                For a customer with no documents yet, the "Documents" tab shows one line. It says what will appear there and how documents arrive.
               </p>
             </Reveal>
             <div className="lg:col-span-7">
@@ -337,7 +345,7 @@ export default function CaseStudyArvaCheckStates() {
           <Reveal className="max-w-3xl">
             <h2 className="text-sm font-medium text-[var(--text-400)] mb-3">What is real and what is not</h2>
             <p className="text-xs text-[var(--text-500)] leading-relaxed">
-              The first screen is rebuilt from the 2024 screen in Arva's launch post. The rest is my design. I have not seen the logged-in product. These labels come from Arva's screen: Dashboard, Customers, Agents, API keys, Profile, Documents, Audit log, Accepted, Confirm, User-provided and Agent-inferred. Guesses and stand-ins: the other state names, the source chips, the decision panel, the layout of the audit log, the icons, and Outfit standing in for Arva's typeface. All people, companies, company numbers, scores, times and web addresses on my screens are made up, including Tamarind Row Trading Ltd. Acme Bank is the placeholder name in Arva's own screen.
+              The first screen is rebuilt from the 2024 screen in Arva's launch post. The rest is my design. I have not seen the logged-in product. These labels come from Arva's screen: Dashboard, Customers, Agents, API keys, Profile, Documents, Audit log, Accepted, Confirm, User-provided and Agent-inferred. These are guesses or stand-ins: the other state names, the source chips, the decision panel, the layout of the audit log, the icons, and Outfit standing in for Arva's typeface. All people, companies, company numbers, scores, times and web addresses on my screens are made up, including Tamarind Row Trading Ltd. Acme Bank is the placeholder name in Arva's own screen.
             </p>
           </Reveal>
         </section>

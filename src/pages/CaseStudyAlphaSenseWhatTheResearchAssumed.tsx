@@ -60,13 +60,13 @@ function Screen({ id, delay, loading }: { id: string; delay?: number; loading?: 
 }
 
 const railSteps = [
-  { title: 'A run in progress.', body: 'Imogen asks how European grocery retailers are talking about own-label pricing over the last two quarters. Beside the plan is a list, "Assumed so far". Three choices are marked Assumed: the period, the six companies and the sources. A fourth needs her answer.', ids: ['s01'] },
-  { title: 'The question.', body: 'Two of the six companies have held no earnings call since June. She can leave both out or use their older calls. The screen says which option the run will take if she does not answer, and at what time. Two sections that do not depend on the answer are still being written.', ids: ['s02'] },
-  { title: 'Answered and left running.', body: 'She leaves both out. The run shrinks to a card she can walk away from, with the stage, the time left and the first section ready to read.', ids: ['s03'] },
-  { title: 'The report.', body: 'Five sections with citations. A button at the top says "5 assumptions". Each paragraph has a marker in the margin with the number of choices it rests on, and a line under each heading names them.', ids: ['s04'] },
-  { title: 'The assumptions.', body: 'A panel lists all five: what the run chose, what else it could have been, why, and which sections rest on it. The one Imogen answered carries her name and the time.', ids: ['s05'] },
-  { title: 'Change one.', body: 'She opens the period and picks Q3 and Q4 2026. Before anything runs, the panel says 2 of 5 sections rest on it, the re-run takes about 6 minutes against about 22 for the whole run, and sections 1, 3 and 4 stay as they are.', ids: ['s06'] },
-  { title: 'Re-running two sections.', body: 'The report stays readable. Sections 2 and 5 say Updating and the other three say Unchanged. When they finish, each carries the time it was updated and a way to compare it with what it said before.', ids: ['s07', 's08'] },
+  { title: 'A run in progress.', body: 'While the run works, a panel beside the plan lists each assumption as it is made. The panel is called "Assumed so far". Three assumptions are marked "Assumed": the period, the six companies to compare and the sources. A fourth is marked "Needs your answer".', ids: ['s01'] },
+  { title: 'The question.', body: 'Imogen opens the fourth. Two of the six companies, Pellam Foods and Westerby Market, have held no earnings call since June. She can leave both out or use their older calls. The screen says which option the run will take if she does not answer, and at what time. Meanwhile the run keeps writing two sections that do not depend on the answer.', ids: ['s02'] },
+  { title: 'Answered and left running.', body: 'She chooses "Leave both out". The run shrinks to a small card, so she can do other work while it finishes. The card shows the stage and the time left. It also shows that the first section is ready to read.', ids: ['s03'] },
+  { title: 'The report.', body: 'The finished report has five sections, with citations. A button at the top says "5 assumptions". Each paragraph has a marker in the margin with the number of assumptions it rests on. A line under each heading names them.', ids: ['s04'] },
+  { title: 'The assumptions.', body: 'The "5 assumptions" button opens a panel that lists all five. Each one says what the run chose, what else it could have been, why, and which sections rest on it. The one Imogen answered carries her name and the time.', ids: ['s05'] },
+  { title: 'Change one.', body: 'She opens the period. The run had read "the last two quarters" as Q2 and Q3 2026, and she picks Q3 and Q4 2026 instead. Before anything runs, the panel says what the change costs. Two of the five sections rest on the period. The re-run takes about 6 minutes, against about 22 for the whole run. Sections 1, 3 and 4 stay as they are.', ids: ['s06'] },
+  { title: 'Re-running two sections.', body: 'The report stays readable while two sections re-run. Sections 2 and 5 say "Updating". The other three say "Unchanged". When the two finish, each shows the time it was updated and a way to compare it with what it said before.', ids: ['s07', 's08'] },
 ].map((s) => ({
   key: s.title,
   text: (
@@ -84,22 +84,22 @@ const railSteps = [
 }));
 
 const decisions = [
-  'An assumption is written as a choice, with what else it could have been.',
-  'The run asks only when the answer changes the result, and it never stops the whole run to ask. If nobody answers, it says what it will do and when.',
-  'A change re-runs the least it can, and gives the cost before it starts.',
+  'Each assumption is written as a choice, with what else it could have been.',
+  'The run asks only when the answer changes the result. It never stops the whole run to ask. If nobody answers, it says what it will do and when.',
+  'A change re-runs as little of the report as it can. It gives the cost before it starts.',
 ];
 
 const tests = [
-  'Do analysts read the list before the report or after? Watch where they go first on a finished run.',
-  'Is one question during a run welcome? Count how often it is answered before the default applies.',
+  'Do analysts read the list of assumptions before the report or after? Watch where they go first on a finished run.',
+  "Do analysts welcome one question during a run? Count how often they answer it before the run's default applies.",
   "Can a run be split so that two sections re-run without the other three? That is a question for AlphaSense's engineers before any design goes further.",
 ];
 
 const protoCaptions: Record<string, string> = {
-  s01: 'A run in progress. Three choices assumed, and one needs an answer. Click Answer.',
+  s01: 'A run in progress. Three assumptions made, and one needs an answer. Click Answer.',
   s02: 'The question. Two options, and what the run does if nobody answers. Choose Leave both out.',
   s03: 'Answered and left running. Section 1 is ready. Click Open report.',
-  s04: 'The report. Each paragraph shows how many choices it rests on. Click 5 assumptions.',
+  s04: 'The report. Each paragraph shows how many assumptions it rests on. Click 5 assumptions.',
   s05: 'The assumptions. What the run chose, why, and which sections rest on it. Click Change on the period.',
   s06: 'Change one. 2 of 5 sections, about 6 minutes. Click Re-run 2 sections.',
   s07: 'Re-running two sections. The other three say Unchanged.',
@@ -139,7 +139,7 @@ export default function CaseStudyAlphaSenseWhatTheResearchAssumed() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SEO title="What the research assumed" description="An unsolicited concept for Deep Research in AlphaSense. Not affiliated with AlphaSense." path="/for/alphasense" noindex />
+      <SEO title="A research run that lists its assumptions and lets you change them" description="An unsolicited concept for Deep Research in AlphaSense. Not affiliated with AlphaSense." path="/for/alphasense" noindex />
       <Navigation onOpenContact={() => setContactOpen(true)} />
       <ReadingProgress />
       <main>
@@ -147,7 +147,7 @@ export default function CaseStudyAlphaSenseWhatTheResearchAssumed() {
         {/* ── Hero ── */}
         <section className="pt-28 pb-16 px-7 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center overflow-hidden">
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">What the research assumed</h1></Reveal>
+            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">A research run that lists its assumptions and lets you change them</h1></Reveal>
             <Reveal delay={0.08}>
               <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
                 An unsolicited concept for Deep Research in AlphaSense. Not affiliated with AlphaSense.
@@ -182,7 +182,7 @@ export default function CaseStudyAlphaSenseWhatTheResearchAssumed() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">What the product does today</h2></Reveal>
             <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6 space-y-4 text-sm text-[var(--text-400)] leading-relaxed">
               <p>
-                Deep Research is an option in AlphaSense's Generative Search box. <ExtLink href="https://www.alpha-sense.com/resources/product-articles/introducing-deep-research-in-alphasense/">AlphaSense's article on it</ExtLink> describes a run that plans, searches, shows its reasoning and writes a report with a citation beside each claim. The article puts a run at 10 to 30 minutes. The <ExtLink href="https://help.alpha-sense.com/en/articles/11065807-deep-research-conduct-in-depth-multi-step-research-autonomously">help centre page</ExtLink> says the reader can open a full log of how the plan was formed, and that three reports can run at a time.
+                Deep Research is an option in AlphaSense's Generative Search box. <ExtLink href="https://www.alpha-sense.com/resources/product-articles/introducing-deep-research-in-alphasense/">AlphaSense's article on it</ExtLink> describes what happens when a reader asks it a question. The run plans, searches, shows its reasoning and writes a report with a citation beside each claim. The article puts a run at 10 to 30 minutes. The <ExtLink href="https://help.alpha-sense.com/en/articles/11065807-deep-research-conduct-in-depth-multi-step-research-autonomously">help centre page</ExtLink> says the reader can open a full log of how the plan was formed. It also says three reports can run at a time.
               </p>
               <p>
                 The product is behind a login. I worked from the images in that article and from these two descriptions.
@@ -202,10 +202,10 @@ export default function CaseStudyAlphaSenseWhatTheResearchAssumed() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">The gap</h2></Reveal>
             <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6 space-y-4 text-sm text-[var(--text-400)] leading-relaxed">
               <p>
-                A citation says where a sentence came from. It does not say what the run decided for itself along the way: which months "the last two quarters" means, which companies count as peers, which kinds of source it left out. A log records those choices in the order they happened, and I found nothing public that lists them for the reader or lets the reader change one.
+                A citation says where a sentence came from. It does not say what the run decided for itself along the way. A question about "the last two quarters" leaves the run to decide which months that means. It also decides which companies count as peers and which kinds of source to leave out. The log records those choices in the order they happened. I found nothing public that lists them for the reader or lets the reader change one.
               </p>
               <p>
-                A wrong choice is expensive because the fix is another run. In <ExtLink href="https://aws.amazon.com/marketplace/reviews/reviews-list/prodview-fcrh3e2janq5y?page=1">reviews on the AWS Marketplace page</ExtLink> from October 2026, one says a run takes 10 to 20 minutes and one says outputs sometimes contain errors or misreadings. These are a few short reviews of a product rated 4.6.
+                A wrong choice is expensive, because the fix is another run. In <ExtLink href="https://aws.amazon.com/marketplace/reviews/reviews-list/prodview-fcrh3e2janq5y?page=1">reviews on the AWS Marketplace page</ExtLink> from October 2026, one says a run takes 10 to 20 minutes. Another says outputs sometimes contain errors or misreadings. These are a few short reviews of a product rated 4.6.
               </p>
               <p>
                 I did not see a run in progress in the real product, so some of this may already be there.
@@ -221,7 +221,7 @@ export default function CaseStudyAlphaSenseWhatTheResearchAssumed() {
             <div className="lg:col-span-7 lg:col-start-6">
               <Reveal delay={0.08}>
                 <p className="text-2xl md:text-3xl font-medium leading-snug tracking-tight text-[var(--text)]">
-                  A Deep Research run lists every choice it made that the question did not settle. It asks about the one that matters while it is still working. Each paragraph of the report shows which choices it rests on, and the reader can change one and re-run only the sections it touches.
+                  A Deep Research run lists its assumptions: every choice it made that the question did not settle. While it is still working, it asks the reader about the one that matters. In the finished report, each paragraph shows which assumptions it rests on. The reader can change one and re-run only the sections it affects.
                 </p>
               </Reveal>
             </div>
@@ -230,12 +230,17 @@ export default function CaseStudyAlphaSenseWhatTheResearchAssumed() {
 
         {/* ── How it works ── */}
         <section className={sectionClass}>
-          <Reveal><h2 className="text-2xl font-medium mb-12">How it works</h2></Reveal>
+          <Reveal><h2 className="text-2xl font-medium mb-4">How it works</h2></Reveal>
+          <Reveal delay={0.08}>
+            <p className="mb-12 max-w-2xl text-sm text-[var(--text-400)] leading-relaxed">
+              The example follows one analyst, Imogen. She asks Deep Research: "How are European grocery retailers talking about own-label pricing over the last two quarters?" Own-label goods are the ones a retailer sells under its own brand.
+            </p>
+          </Reveal>
           <StepRail steps={railSteps} />
           <div className={`${split} mt-16`}>
             <Reveal className="lg:col-span-5">
               <p className="text-sm text-[var(--text-400)] leading-relaxed">
-                A question that named the company, the call and the topic leaves nothing to choose, and the panel says so in one line.
+                If a question names the company, the call and the topic, the run has nothing to choose. The panel then says "Nothing assumed" in one line.
               </p>
             </Reveal>
             <div className="lg:col-span-7">
