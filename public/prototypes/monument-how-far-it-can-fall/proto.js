@@ -8,7 +8,7 @@
   const B = {
     portfolio: 320000, savings: 60000,
     borrowCap: 0.50,      // most you can borrow, share of portfolio
-    noticeAt: 0.60,       // we get in touch when the loan passes this share
+    noticeAt: 0.60,       // we write to you when the loan passes this share
     actionAt: 0.75,       // you must act when the loan passes this share
     loan: 144000, minLoan: 25000,
     rate: 0.064, workingDays: 5,
@@ -104,19 +104,19 @@
   const zbar = ({ loan, value, mark = true }) => {
     const nl = loan / B.noticeAt, al = loan / B.actionAt;
     const pn = pos(nl), pa = pos(al);
-    const zones = [['fine', 0, pn, 'Fine'], ['notice', pn, pa, 'We tell you'], ['act', pa, 100, 'Act']].filter((z) => z[2] > z[1]);
+    const zones = [['fine', 0, pn, 'Fine'], ['notice', pn, pa, 'We write to you'], ['act', pa, 100, 'Act']].filter((z) => z[2] > z[1]);
     const bar = zones.map((z) => `<div class="z ${z[0]}" style="width:${(z[2] - z[1]).toFixed(2)}%"></div>`).join('');
     const pv = pos(value);
     const mcls = pv < 14 ? 'l0' : pv > 86 ? 'r0' : '';
     const mlabel = mark ? `<div class="lbls" style="height:30px;margin:0 0 10px"><div class="lb ${mcls}" data-p="mlbl" style="left:${pv}%"><b>${gbp(value)}</b>${mark === 'today' ? 'today' : 'portfolio'}</div></div>` : '';
     const lb = (v, lbl, p, c) => `<div class="lb ${c || ''}" style="left:${p}%"><b>${gbp(v)}</b>${lbl}</div>`;
-    const under = `<div class="lbls">${nl <= axisTop && nl >= axisLow ? lb(nl, 'we tell you', pn, (pa - pn < 24 || pn > 86) ? 'r0' : '') : ''}${al >= axisLow && al <= axisTop ? lb(al, 'you act', pa, pa > 86 ? 'r0' : '') : ''}</div>`;
+    const under = `<div class="lbls">${nl <= axisTop && nl >= axisLow ? lb(nl, 'we write', pn, (pa - pn < 24 || pn > 86) ? 'r0' : '') : ''}${al >= axisLow && al <= axisTop ? lb(al, 'you act', pa, pa > 86 ? 'r0' : '') : ''}</div>`;
     return `<div class="zb">${mlabel}<div style="position:relative"><div class="bar">${bar}</div>${mark ? `<div class="mk" data-p="mk" style="left:${pv}%"><i style="top:-3px;height:28px"></i></div>` : ''}</div>${under}</div>`;
   };
   const legend = (loan) => `<div class="legend">
   <div class="lg"><i style="background:var(--fine)"></i><div><b>Above ${gbp(loan / B.noticeAt)}</b><br><span>Fine. Nothing to do.</span></div></div>
-  <div class="lg"><i style="background:var(--notice)"></i><div><b>${gbp(loan / B.noticeAt)} down to ${gbp(loan / B.actionAt)}</b><br><span>We get in touch. We do not ask you to do anything.</span></div></div>
-  <div class="lg"><i style="background:var(--act)"></i><div><b>Below ${gbp(loan / B.actionAt)}</b><br><span>You need to act within ${B.workingDays} working days.</span></div></div></div>`;
+  <div class="lg"><i style="background:var(--notice)"></i><div><b>${gbp(loan / B.noticeAt)} down to ${gbp(loan / B.actionAt)}</b><br><span>We write to you. You do not need to do anything.</span></div></div>
+  <div class="lg"><i style="background:var(--act)"></i><div><b>Below ${gbp(loan / B.actionAt)}</b><br><span>You need to act within ${B.workingDays} working days: repay part of the loan or add investments.</span></div></div></div>`;
 
   const money = (n) => { const s = n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); const p = s.split('.'); return `£${p[0]}<span class="dec">.${p[1]}</span>`; };
   // the coloured account header. The status bar and top bar sit in .stick so they can stay in place, the rest is the header body.
@@ -158,7 +158,11 @@
   </div>
   <div class="card">
     <h3>How far your portfolio can fall</h3>
-    <p style="margin-top:4px;margin-bottom:14px"><b style="color:var(--ink)">${gbp(D.noticeRoom)}</b> before we get in touch. <b style="color:var(--ink)">${gbp(D.actionRoom)}</b> before you need to act.</p>
+    <p style="margin-top:4px">Your portfolio is worth ${gbp(B.portfolio)} today.</p>
+    <div class="legend" style="margin:8px 0 14px">
+      <div class="lg"><i style="background:var(--notice)"></i><div><b>If it falls ${gbp(D.noticeRoom)}, to ${gbp(D.noticeLevel)}</b><br><span>We write to you. You do not need to do anything.</span></div></div>
+      <div class="lg"><i style="background:var(--act)"></i><div><b>If it falls ${gbp(D.actionRoom)}, to ${gbp(D.actionLevel)}</b><br><span>You need to act within ${B.workingDays} working days: repay part of the loan or add investments.</span></div></div>
+    </div>
     <div data-zbar>${zbar({ loan: B.loan, value: B.portfolio, mark: 'today' })}</div>
   </div>
   <div class="risk"><b>Before you borrow</b>Your investments can fall as well as rise. If they fall far enough, we may ask you to repay part of the loan.</div>
@@ -172,7 +176,7 @@
     <div class="drow"><div class="l">Amount</div><div class="v">${gbp(B.loan)}</div></div>
     <div class="drow"><div class="l">Rate<small>Interest only. Paid monthly.</small></div><div class="v">${pct(B.rate, 1)} a year<small>variable</small></div></div>
     <div class="drow"><div class="l">Monthly interest</div><div class="v">${gbp(D.monthly)}</div></div>
-    <div class="drow"><div class="l">We get in touch<small>Nothing for you to do.</small></div><div class="v">below ${gbp(D.noticeLevel)}<small>a fall of ${gbp(D.noticeRoom)} (${pct(D.noticeRoomPct)})</small></div></div>
+    <div class="drow"><div class="l">We write to you<small>Nothing for you to do.</small></div><div class="v">below ${gbp(D.noticeLevel)}<small>a fall of ${gbp(D.noticeRoom)} (${pct(D.noticeRoomPct)})</small></div></div>
     <div class="drow"><div class="l">You need to act<small>Within ${B.workingDays} working days.</small></div><div class="v">below ${gbp(D.actionLevel)}<small>a fall of ${gbp(D.actionRoom)} (${pct(D.actionRoomPct)})</small></div></div>
   </div>
   <div class="sec" style="padding-top:2px">Where the money goes</div>
@@ -187,7 +191,7 @@
   <div style="height:16px"></div>
   <div class="card" style="margin-top:0">
     <span class="pill fine">All fine</span>
-    <h2 style="margin-top:12px">Your portfolio can fall ${gbp(D.noticeRoom)} before we get in touch</h2>
+    <h2 style="margin-top:12px">Your portfolio can fall ${gbp(D.noticeRoom)} before we write to you</h2>
     <div style="margin-top:20px">${zbar({ loan: B.loan, value: B.portfolio, mark: 'today' })}</div>
     ${legend(B.loan)}
   </div>
@@ -206,8 +210,8 @@
   const STOP_POS = ORDER.map((o) => posS(st[o].fall));             // 0, 40, 56, 84
   const stopTxt = {
     a: { pill: ['fine', 'All fine'], head: 'Today, nothing has fallen', next: 'Nothing to do.' },
-    b: { pill: ['fine', 'Still fine'], head: 'A fall of 20% leaves you in the fine zone', next: 'Nothing to do.' },
-    c: { pill: ['notice', 'We get in touch'], head: 'A fall of 28% means we write to you', next: 'You do not need to do anything.' },
+    b: { pill: ['fine', 'Still fine'], head: 'A fall of 20% changes nothing for you', next: 'Nothing to do.' },
+    c: { pill: ['notice', 'We write to you'], head: 'A fall of 28% means we write to you', next: 'You do not need to do anything.' },
     d: { pill: ['act', 'You need to act'], head: 'A fall of 42% means you must act', next: `Repay ${gbp(D.repay)} within ${B.workingDays} working days.` },
   };
   const roomTxt = (n) => n >= 0 ? `${gbp(n)} left` : `Passed by ${gbp(-n)}`;
@@ -232,7 +236,7 @@
     <h2 style="margin-top:12px;font-size:20px" data-p="head">${t.head}</h2>
     <div style="margin-top:18px">${zbar({ loan: B.loan, value: s.value })}</div>
     <div style="margin-top:12px">
-      <div class="drow"><div class="l">Before we get in touch</div><div class="v" data-p="r1">${roomTxt(s.toNotice)}</div></div>
+      <div class="drow"><div class="l">Before we write to you</div><div class="v" data-p="r1">${roomTxt(s.toNotice)}</div></div>
       <div class="drow"><div class="l">Before you need to act</div><div class="v" data-p="r2">${roomTxt(s.toAction)}</div></div>
       <div class="drow"><div class="l">Loan to value<small>The loan as a share of your portfolio.</small></div><div class="v" data-p="r3" style="font-weight:500;font-size:13px">${pct(s.ltv, 1).replace('.0%', '%')}</div></div>
     </div>
@@ -248,11 +252,11 @@
   S.s06 = () => `${hdr({ time: '09:41', backGo: 'back', name: 'Investment loan', sub: `${pct(B.rate, 1)} variable, interest only`, big: money(B.loan), rate: 'Loan balance', state: 'state-notice', tag: dshort(D.fallDay), stats: [['Portfolio now', gbp(st.c.value)], ['Fall in value', pct(st.c.fall)]] })}
   <div style="height:16px"></div>
   <div class="card">
-    <span class="pill notice">We are getting in touch</span>
+    <span class="pill notice">No action needed</span>
     <h2 style="margin-top:12px">Your portfolio has fallen. You do not need to do anything.</h2>
     <p>Your portfolio is worth ${gbp(st.c.value)}, which is ${gbp(B.portfolio - st.c.value)} less than when you borrowed. We write to you when it is below ${gbp(D.noticeLevel)}.</p>
     <div style="margin-top:20px">${zbar({ loan: B.loan, value: st.c.value })}</div>
-    <div class="drow" style="margin-top:12px;border-top:1px solid var(--line);padding-top:13px"><div class="l">Room before you need to act<small>You act if it falls below ${gbp(D.actionLevel)}.</small></div><div class="v">${gbp(st.c.toAction)}</div></div>
+    <div class="drow" style="margin-top:12px;border-top:1px solid var(--line);padding-top:13px"><div class="l">Left before you need to act<small>You need to act if it falls below ${gbp(D.actionLevel)}.</small></div><div class="v">${gbp(st.c.toAction)}</div></div>
     <div class="drow"><div class="l">Loan to value<small>The loan as a share of your portfolio.</small></div><div class="v" style="font-weight:500;font-size:13px">${pct(st.c.ltv, 1)}</div></div>
   </div>
   <div class="sec" style="padding-top:2px">If you want more room</div>
@@ -289,8 +293,8 @@
     <div class="drow"><div class="l">Interest after</div><div class="v">${gbp(D.monthlyAfter)} a month<small>now ${gbp(D.monthly)}</small></div></div>
   </div>
   <div class="card">
-    <h3>Back at the edge of fine</h3>
-    <p style="margin-bottom:16px">Your loan will be ${pct(B.noticeAt)} of your portfolio. A further fall would mean we write to you again.</p>
+    <h3>This leaves no room</h3>
+    <p style="margin-bottom:16px">After this repayment your loan will be ${pct(B.noticeAt)} of your portfolio, which is the level where we write to you. If your portfolio falls any further, we write to you again.</p>
     ${zbar({ loan: D.repayTarget, value: st.d.value })}
   </div>
   ${btn('repay', '', 'Repay ' + gbp(D.repay))}
@@ -309,8 +313,8 @@
     <div class="drow"><div class="l">Savings left</div><div class="v">${gbp(D.savingsAfter)}</div></div>
   </div>
   <div class="card">
-    <h3>Room before the next notice: ${gbp(0)}</h3>
-    <p style="margin-bottom:16px">Your loan sits at the ${pct(B.noticeAt)} line. If your portfolio falls any further we write to you. You would need to act if it fell below ${gbp(D.afterActionLevel)}, which is ${gbp(D.afterActionRoom)} (${pct(D.afterActionRoomPct)}) from here.</p>
+    <h3>What happens if it falls again</h3>
+    <p style="margin-bottom:16px">Your loan is now ${pct(B.noticeAt)} of your portfolio, which is the level where we write to you. If your portfolio falls any further, we write to you again. You would need to act if it fell below ${gbp(D.afterActionLevel)}, a fall of ${gbp(D.afterActionRoom)} (${pct(D.afterActionRoomPct)}) from here.</p>
     ${zbar({ loan: D.repayTarget, value: st.d.value })}
   </div>
   ${btn('done', '', 'Done')}
@@ -319,7 +323,7 @@
   // ---------- state machine (pure) ----------
   // state: { screen, repaid, history }. history lists the screens left behind, oldest first, and is cleared by Restart.
   const SCREENS = ['s01', 's02', 's03', 's04', 's05a', 's05b', 's05c', 's05d', 's06', 's07', 's08', 's09'];
-  const HEIGHTS = { s01: 780, s02: 1040, s03: 960, s04: 1060, s05a: 1010, s05b: 1010, s05c: 1010, s05d: 1010, s06: 1110, s07: 1130, s08: 940, s09: 960 };
+  const HEIGHTS = { s01: 780, s02: 1170, s03: 960, s04: 1100, s05a: 1010, s05b: 1010, s05c: 1010, s05d: 1010, s06: 1120, s07: 1130, s08: 950, s09: 960 };
   const HISTORY_MAX = 50;
   const initial = () => ({ screen: 's01', repaid: false, history: [] });
   const isStop = (screen) => STOP_SCREENS.indexOf(screen) >= 0;

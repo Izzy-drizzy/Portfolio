@@ -19,8 +19,8 @@ const IMG = '/images/monument-how-far-it-can-fall/screens';
 const W = 1080;
 // Native height of each screen in px (all are 1080 wide). Each image is shown at its own ratio, never cropped or stretched.
 const H: Record<string, number> = {
-  r01: 2340, r02: 2340, s01: 2340, s02: 3120, s03: 2880, s04: 3180, s05a: 3030, s05b: 3030, s05c: 3030, s05d: 3030,
-  s06: 3330, s07: 3390, s08: 2820, s09: 2880,
+  r01: 2340, r02: 2340, s01: 2340, s02: 3510, s03: 2880, s04: 3300, s05a: 3030, s05b: 3030, s05c: 3030, s05d: 3030,
+  s06: 3360, s07: 3390, s08: 2850, s09: 2880,
 };
 const STEP = 0.07; // seconds between screens in a row
 
@@ -34,17 +34,17 @@ const alts: Record<string, string> = {
   r01: "Monument's list of savings accounts rebuilt from the App Store images, with an illustration, a name and an arrow on each row",
   r02: "The top of an Easy Access Savings account in Monument's app, rebuilt from the App Store images, with the name, balance and rate centred on a teal header",
   s01: 'The home screen with a total balance of £380,000.00 on a teal header, Easy Access Savings at £60,000.00, Investments at £320,000.00, and under Discover more a card saying Borrow against your investments, up to £160,000 without selling',
-  s02: 'The What you can borrow screen with £144,000 chosen, a cost of £768 a month, and a bar showing £80,000 before Monument gets in touch and £128,000 before the client needs to act',
+  s02: 'The What you can borrow screen with £144,000 chosen and a cost of £768 a month. A list says Monument writes if the portfolio falls £80,000, to £240,000, and the client needs to act if it falls £128,000, to £192,000. A bar under it shows both levels',
   s03: 'The review screen with both levels in pounds and as a percentage fall, where the money goes, the risk warning in full and a Confirm button',
-  s04: 'The loan screen with the headline Your portfolio can fall £80,000 before we get in touch, a bar in three colours, loan to value of 45% in small type and a Try a fall button',
+  s04: 'The loan screen with the headline Your portfolio can fall £80,000 before we write to you, a bar in three colours, loan to value of 45% in small type and a Try a fall button',
   s05a: 'The Try a fall screen with a control of four stops, set to today, and a line saying nothing has fallen',
-  s05b: 'The Try a fall screen with the control at down 20%, saying everything is still fine',
+  s05b: 'The Try a fall screen with the control at down 20%, saying the fall changes nothing for the client',
   s05c: 'The Try a fall screen with the control at down 28%, saying Monument writes and nothing is asked',
   s05d: 'The Try a fall screen with the control at down 42%, saying to repay £32,640 within 5 working days',
   s06: 'The notice: the portfolio is at £230,400, it has fallen, the client does not need to do anything, and £38,400 is left before they would',
   s07: 'The action needed screen with one amount, £32,640, one date, Monday 21 December 2026, the ways to pay starting with Easy Access Savings, and a box on what happens if nothing is done',
   s08: 'The repay from savings screen showing savings after, loan after and interest after, before confirming',
-  s09: 'The confirmation that the loan now sits on the 60% line, so any further fall means another letter',
+  s09: 'The confirmation that £32,640 was repaid, saying the loan is now 60% of the portfolio, so any further fall means another letter',
 };
 
 const src = (id: string) => `${IMG}/${id}.webp`;
@@ -63,26 +63,26 @@ const stripClass = (n: number) =>
 const stripItem = 'w-[62%] max-w-[16rem] shrink-0 snap-center md:w-auto md:max-w-none md:shrink';
 
 const steps: { title: string; body: string; ids: string[] }[] = [
-  { title: 'The offer.', body: 'The accounts screen gains an Investments row at £320,000 and a card: borrow up to £160,000 without selling.', ids: ['s01'] },
-  { title: 'What you can borrow.', body: 'The client picks £144,000. The screen gives the cost as £768 a month and says £320,000 stays invested. A bar shows the two distances: £80,000 before Monument gets in touch, £128,000 before the client needs to act.', ids: ['s02'] },
-  { title: 'Review.', body: 'Both levels appear again in pounds and as a percentage fall, with where the money goes and the risk warning in full, before Confirm.', ids: ['s03'] },
-  { title: 'The loan.', body: 'The headline on the loan is "Your portfolio can fall £80,000 before we get in touch". Loan to value is there in small type, at 45%, with a line on what it means.', ids: ['s04'] },
-  { title: 'Try a fall.', body: 'A control with four stops. At 20% down everything is still fine. At 28% Monument writes and nothing is asked. At 42% the screen says to repay £32,640 within 5 working days. Each stop links to the message the client would get.', ids: ['s05a', 's05b', 's05c', 's05d'] },
-  { title: 'The notice.', body: 'The portfolio is at £230,400. The screen says it has fallen and that the client does not need to do anything, then gives the £38,400 left before they would.', ids: ['s06'] },
-  { title: 'Action needed.', body: 'One amount and one date: repay £32,640 by Monday 21 December 2026. The ways to pay start with Easy Access Savings, where the money already is. A box says what happens if nothing is done by that date.', ids: ['s07'] },
-  { title: 'Repaying from savings.', body: 'Before confirming, the client sees savings after, loan after and interest after. The confirmation says the loan now sits on the 60% line, so any further fall means another letter.', ids: ['s08', 's09'] },
+  { title: "The offer.", body: "The home screen shows the client's investments, worth £320,000, beside their savings. A card below offers a loan against those investments: up to £160,000 without selling.", ids: ['s01'] },
+  { title: "What you can borrow.", body: "The client picks £144,000. The screen gives the cost, £768 a month, and says all £320,000 stays invested. It then says how far the portfolio can fall. If it falls £80,000, to £240,000, Monument writes and the client does not need to do anything. If it falls £128,000, to £192,000, the client has to act within 5 working days.", ids: ['s02'] },
+  { title: "Review.", body: "Before Confirm, the client sees both levels again, in pounds and as a percentage fall. The screen also says where the money goes and gives the risk warning in full.", ids: ['s03'] },
+  { title: "The loan.", body: "Once the loan is open, its headline is \"Your portfolio can fall £80,000 before we write to you\". A bar shows today's value against the two levels. \"Loan to value\" is still there in small type, at 45%, with a line saying what it means.", ids: ['s04'] },
+  { title: "Try a fall.", body: "The client can move a control to see what a fall would do. It has four stops. At today's value and at 20% down, nothing changes. At 28% down, Monument writes and asks for nothing. At 42% down, the client has to repay £32,640 within 5 working days. Each of the last two stops links to the message the client would get.", ids: ['s05a', 's05b', 's05c', 's05d'] },
+  { title: "The notice.", body: "This is the message at 28% down. The portfolio is worth £230,400. The screen says it has fallen and that the client does not need to do anything. It also says the portfolio can fall another £38,400 before they would.", ids: ['s06'] },
+  { title: "Action needed.", body: "This is the message at 42% down. It gives one amount and one date: repay £32,640 by Monday 21 December 2026. The ways to pay start with Easy Access Savings, because that money is already with Monument. A box says what happens if nothing is done by that date.", ids: ['s07'] },
+  { title: "Repaying from savings.", body: "Before confirming, the client sees what the repayment changes: their savings, the loan and the monthly interest. The confirmation says the loan is back within the limit. It also says the loan is now 60% of the portfolio, which is the level where Monument writes, so any further fall means another letter.", ids: ['s08', 's09'] },
 ];
 
 const decisions = [
-  'Pounds come first. Loan to value stays on the screen in small type, with a sentence that says what it is.',
-  'The client can read the notice and the request to act before they borrow. Try a fall links to both.',
-  'The repayment screen says that the smallest repayment leaves no room before the next notice. The client can then choose to repay more.',
+  "Pounds come first. \"Loan to value\" stays on the screen in small type, with a sentence that says what it is.",
+  "The client can read both messages before they borrow: the notice and the request to act. Try a fall links to each one.",
+  "The smallest repayment only brings the loan back to the level where Monument writes. The repayment screen says so, and the client can then choose to repay more.",
 ];
 
 const tests = [
-  'Do clients read the two distances correctly? Show the loan screen, ask what happens if the portfolio falls to £230,000, and count the right answers.',
-  'Does trying a fall change what people borrow? Compare the amounts chosen with and without it.',
-  'Does the risk wording still do its job in this layout? Sit down with compliance and with clients, and check that the warning is read and understood before Confirm.',
+  "Do clients read the two levels correctly? Show the loan screen, ask what happens if the portfolio falls to £230,000, and count the right answers.",
+  "Does trying a fall change how much people borrow? Compare the amounts chosen with and without it.",
+  "Does the risk warning still do its job in this layout? Sit down with compliance and with clients, and check that the warning is read and understood before Confirm.",
 ];
 
 const railSteps = steps.map((s) => ({
@@ -107,17 +107,17 @@ const protoCaptions: Record<string, string> = {
   r01: "Monument's savings screens in the App Store images, rebuilt.",
   r02: "Monument's savings screens in the App Store images, rebuilt.",
   s01: 'The offer on the accounts screen. Tap Borrow against your investments.',
-  s02: 'What you can borrow, with both distances in pounds. Tap Review.',
+  s02: 'What you can borrow, and how far the portfolio can fall. Tap Review.',
   s03: 'Review. Both levels again, before Confirm.',
   s04: 'The loan. The headline is how far the portfolio can fall. Tap Try a fall.',
   s05a: 'Try a fall. Drag the control or tap a stop.',
-  s05b: 'Down 20%. Everything is still fine.',
-  s05c: 'Down 28%. Monument writes and nothing is asked. Tap See what we would send.',
+  s05b: 'Down 20%. Nothing changes for the client.',
+  s05c: 'Down 28%. Monument writes and asks for nothing. Tap See what we would send.',
   s05d: 'Down 42%. The screen says how much to repay and by when.',
   s06: 'The notice. Nothing to do yet, and how much room is left. Tap the example to see the day you would have to act.',
   s07: 'Action needed. One amount, one date and the ways to pay. Tap From Easy Access Savings.',
   s08: 'Repaying from savings. What changes, before confirming.',
-  s09: 'Repaid. The loan now sits on the 60% line.',
+  s09: 'Repaid. The loan is now 60% of the portfolio, the level where Monument writes.',
 };
 
 const protoJumps = [
@@ -149,7 +149,7 @@ export default function CaseStudyMonumentHowFarItCanFall() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SEO title="How far it can fall" description="An unsolicited concept for Monument's lending against investments. Not affiliated with Monument Bank." path="/for/monument" noindex />
+      <SEO title="Borrowing against investments: how far they can fall before you must act" description="An unsolicited concept for Monument's lending against investments. Not affiliated with Monument Bank." path="/for/monument" noindex />
       <Navigation onOpenContact={() => setContactOpen(true)} />
       <ReadingProgress />
       <main>
@@ -157,7 +157,7 @@ export default function CaseStudyMonumentHowFarItCanFall() {
         {/* ── Hero ── */}
         <section className="pt-28 pb-16 px-7 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center overflow-hidden">
           <div className="lg:col-span-6 flex flex-col gap-6">
-            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">How far it can fall</h1></Reveal>
+            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Borrowing against investments: how far they can fall before you must act</h1></Reveal>
             <Reveal delay={0.08}>
               <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
                 An unsolicited concept for Monument's lending against investments. Not affiliated with Monument Bank.
@@ -193,7 +193,7 @@ export default function CaseStudyMonumentHowFarItCanFall() {
                 Monument's app today is for savings. Three of its screens can be seen in the <ExtLink href="https://apps.apple.com/gb/app/monument-bank/id1556211953">App Store images</ExtLink>: the list of savings accounts, the start of opening an account, and the top of an account's detail.
               </p>
               <p>
-                Lending against investments is on the way. Monument hired a <ExtLink href="https://www.monument.co/blog/xavier-de-pauw-joins-monument-as-director-of-lending">Director of Lending in May 2026</ExtLink>, and the post gives Lombard-style lending as the direction. A <ExtLink href="https://alternativecreditinvestor.com/2025/02/25/monument-bank-and-firenze-ink-160m-lombard-lending-partnership/">partnership article from February 2025</ExtLink> describes loans from £25,000 with the collateral valued daily. The posting for this role says the product is being built and names four journeys: finding it, understanding what you can borrow, drawing down, and managing the loan as markets move.
+                Lending against investments is on the way. This is a loan secured on a client's investment portfolio, so the client can borrow without selling. Monument hired a <ExtLink href="https://www.monument.co/blog/xavier-de-pauw-joins-monument-as-director-of-lending">Director of Lending in May 2026</ExtLink>, and the post gives Lombard-style lending, the industry's name for this kind of loan, as the direction. A <ExtLink href="https://alternativecreditinvestor.com/2025/02/25/monument-bank-and-firenze-ink-160m-lombard-lending-partnership/">partnership article from February 2025</ExtLink> describes loans from £25,000, with the investments held as security valued every day. The posting for this role says the product is being built and names four journeys: finding it, understanding what you can borrow, drawing down, and managing the loan as markets move.
               </p>
               <figure className="m-0 pt-4">
                 <RevealGroup className="grid grid-cols-2 items-start gap-4 max-w-xl">
@@ -212,10 +212,13 @@ export default function CaseStudyMonumentHowFarItCanFall() {
             <Reveal className="lg:col-span-4"><h2 className="text-2xl font-medium">The gap</h2></Reveal>
             <Reveal delay={0.08} className={bodyCol}>
               <p>
-                No lending screen and no investments screen is public, so there is nothing to fix. I picked the hardest of the four journeys in the posting, which is the loan while markets move.
+                Monument has not shown a lending screen or an investments screen in public, so there was no existing screen to improve. I designed the loan from the first offer to a repayment, and centred it on the hardest of the four journeys in the posting: managing the loan as markets move.
               </p>
               <p>
-                A loan like this is usually explained with loan to value. That number goes up when the portfolio goes down, and few clients outside the industry think in it. What a client wants to know is how far their investments can fall before the bank asks them for anything.
+                In a loan like this, the investments are the security. If they lose value, the loan becomes a larger share of what they are worth. Past one level the bank writes to the client. Past a second level the client has to repay part of the loan or add more investments.
+              </p>
+              <p>
+                Lenders usually describe those levels with a ratio called "loan to value", which is the loan as a percentage of the portfolio. The ratio goes up when the portfolio goes down, and few clients outside the industry think in it. A client's question is in pounds: how far can my investments fall before the bank asks me for anything?
               </p>
             </Reveal>
           </div>
@@ -228,7 +231,7 @@ export default function CaseStudyMonumentHowFarItCanFall() {
             <div className="lg:col-span-7 lg:col-start-6">
               <Reveal delay={0.08}>
                 <p className="text-2xl md:text-3xl font-medium leading-snug tracking-tight text-[var(--text)]">
-                  The loan screen says in pounds how far the portfolio can fall before Monument gets in touch, and how far before the client has to act. The client can try a fall and see the result before it happens. When the day comes, the screen gives one amount, one date and the ways to pay, starting with the client's own Monument savings.
+                  The loan screen says in pounds how far the portfolio can fall before Monument writes to the client, and how far before the client has to act. The client can try a fall and see what would happen before it does. If that day comes, the screen gives one amount, one date and the ways to pay, starting with the client's own Monument savings.
                 </p>
               </Reveal>
             </div>
@@ -237,7 +240,12 @@ export default function CaseStudyMonumentHowFarItCanFall() {
 
         {/* ── How it works ── */}
         <section className={sectionClass}>
-          <Reveal><h2 className="text-2xl font-medium mb-12">How it works</h2></Reveal>
+          <Reveal><h2 className="text-2xl font-medium mb-4">How it works</h2></Reveal>
+          <Reveal delay={0.08}>
+            <p className="mb-12 max-w-2xl text-sm text-[var(--text-400)] leading-relaxed">
+              The example follows one client. Their portfolio is worth £320,000 and they borrow £144,000. In this concept Monument writes to them if the portfolio falls below £240,000, and they have to act if it falls below £192,000.
+            </p>
+          </Reveal>
           <StepRail steps={railSteps} />
         </section>
 
@@ -279,7 +287,7 @@ export default function CaseStudyMonumentHowFarItCanFall() {
           <Reveal>
             <PrototypeFrame
               src="/prototypes/monument-how-far-it-can-fall/index.html"
-              title="Interactive prototype: how far it can fall"
+              title="Interactive prototype: a loan against investments"
               width={360}
               height={780}
               frame="phone"
@@ -326,7 +334,7 @@ export default function CaseStudyMonumentHowFarItCanFall() {
           <Reveal className="max-w-3xl">
             <h2 className="text-sm font-medium text-[var(--text-400)] mb-3">What is real and what is not</h2>
             <p className="text-xs text-[var(--text-500)] leading-relaxed">
-              The first two screens are rebuilt from Monument's App Store images, as far as they could be read. Everything else is my design. Every lending rule on these screens is made up: borrowing up to 50% of the portfolio, the levels at 60% and 75%, the 5 working days and the 6.4% rate. The £25,000 minimum is from the February 2025 article. The Investments row is made up too, because investments have not launched. Monument's own team will know the real rules, and the design would change to fit them. The amber and red on the bar are mine, since the brand has no warning colours in public. Source Serif 4 and DM Sans stand in for Monument's typefaces. All people, balances and dates are made up.
+              The first two screens are rebuilt from Monument's App Store images, as far as they could be read. Everything else is my design. Every lending rule on these screens is made up: borrowing up to 50% of the portfolio, Monument writing when the loan passes 60% of the portfolio, the client having to act when it passes 75%, the 5 working days and the 6.4% rate. The £25,000 minimum is from the February 2025 article. The Investments row is made up too, because investments have not launched. Monument's own team will know the real rules, and the design would change to fit them. The amber and red on the bar are mine, since the brand has no warning colours in public. Source Serif 4 and DM Sans stand in for Monument's typefaces. All people, balances and dates are made up.
             </p>
           </Reveal>
         </section>
