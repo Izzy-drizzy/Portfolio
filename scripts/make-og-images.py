@@ -316,3 +316,147 @@ def card_alphasense():
 
 
 card_alphasense()
+
+
+# Yonder page (/for/yonder): a title card with one crop of the reason and the slide to confirm (no logo or wordmark in the crop).
+def card_yonder():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    text_block(d, 'Clearing a stopped card payment from the app and showing where a longer account check stands', ['An unsolicited concept for', 'the Yonder app'], 550)
+    im = Image.open('public/images/yonder-blocked-payment/screens/s02.webp').convert('RGB')
+    crop = im.crop((20, 1040, 700, 1493)).resize((460, 306), Image.LANCZOS)  # the reason and the slide only
+    x, y = 660, 162
+    mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
+    bg.paste(crop, (x, y), mask)
+    d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
+    bg.save('public/og/yonder-blocked-payment.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('yonder-blocked-payment')
+
+
+card_yonder()
+
+
+# Blacklane page (/for/blacklane): a title card with one crop of the not confirmed status and its time (no logo or wordmark in the crop).
+def card_blacklane():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    text_block(d, 'Showing a guest whether a chauffeur is confirmed for their pickup, and what happens if that changes', ['An unsolicited concept for', 'the Blacklane app'], 550)
+    im = Image.open('public/images/blacklane-chauffeur-confirmed/screens/s02.webp').convert('RGB')
+    crop = im.crop((20, 230, 700, 683)).resize((460, 306), Image.LANCZOS)  # the status and the time only
+    x, y = 660, 162
+    mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
+    bg.paste(crop, (x, y), mask)
+    d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
+    bg.save('public/og/blacklane-chauffeur-confirmed.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('blacklane-chauffeur-confirmed')
+
+
+card_blacklane()
+
+
+# Zable page (/for/zable): a title card with one crop of the repayment warning on Home (no logo or wordmark in the crop).
+def card_zable():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    text_block(d, 'Telling a card customer days ahead that their repayment will not go through', ['An unsolicited concept for', 'the Zable app'], 550)
+    im = Image.open('public/images/zable-repayment-warning/screens/s01.webp').convert('RGB')
+    crop = im.crop((20, 725, 700, 1178)).resize((460, 306), Image.LANCZOS)  # the warning card only
+    x, y = 660, 162
+    mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
+    bg.paste(crop, (x, y), mask)
+    d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
+    bg.save('public/og/zable-repayment-warning.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('zable-repayment-warning')
+
+
+card_zable()
+
+
+# Sotheby's page (/for/sothebys): a title card with one crop of the specialist, the answer date and the record (no logo or wordmark in the crop).
+def card_sothebys():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    text_block(d, 'Telling a seller who has their item and the date they will hear back', ['An unsolicited concept for', "selling with Sotheby's online"], 560)
+    im = Image.open('public/images/sothebys-where-your-item-is/screens/s02.webp').convert('RGB')
+    crop = im.crop((1814, 640, 2794, 1728)).resize((400, 444), Image.LANCZOS)  # the status, the specialist, the answer date and the record only
+    x, y = 710, 93
+    mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
+    bg.paste(crop, (x, y), mask)
+    d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
+    bg.save('public/og/sothebys-where-your-item-is.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('sothebys-where-your-item-is')
+
+
+card_sothebys()
+
+
+# Faculty page (/for/faculty): a title card with one crop of the four assumptions list (no logo or wordmark in the crop).
+def card_faculty():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    text_block(d, 'Showing the assumptions behind a recommendation so a user can challenge one and see what changes', ['An unsolicited concept for', 'Faculty Frontier'], 530)
+    im = Image.open('public/images/faculty-challenge-an-assumption/screens/s01.webp').convert('RGB')
+    crop = im.crop((1200, 820, 2860, 1740)).resize((520, 288), Image.LANCZOS)  # the four assumptions only
+    x, y = 640, 171
+    mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
+    bg.paste(crop, (x, y), mask)
+    d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
+    bg.save('public/og/faculty-challenge-an-assumption.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('faculty-challenge-an-assumption')
+
+
+card_faculty()
+
+
+# Spendesk page (/for/spendesk): a title card with one crop of the invoice's fields and the needs attention card (no logo or wordmark in the crop).
+def card_spendesk():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    text_block(d, 'Showing where each field on a supplier invoice came from, and how far a correction reaches', ['An unsolicited concept for', 'Spendesk accounts payable'], 570)
+    im = Image.open('public/images/spendesk-where-a-field-came-from/screens/s02.webp').convert('RGB')
+    crop = im.crop((1580, 195, 2830, 1990)).resize((336, 482), Image.LANCZOS)  # the needs attention card and the fields only
+    x, y = 710, 74
+    mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
+    bg.paste(crop, (x, y), mask)
+    d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
+    bg.save('public/og/spendesk-where-a-field-came-from.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('spendesk-where-a-field-came-from')
+
+
+card_spendesk()
+
+
+# Humaans page (/for/humaans): a title card with one crop of the side panel listing the people behind a figure (no logo or wordmark in the crop).
+def card_humaans():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    text_block(d, 'Showing the people behind each attrition figure in a Humaans report', ['An unsolicited concept for', 'Humaans'], 540)
+    im = Image.open('public/images/humaans-people-behind-the-number/screens/s03.webp').convert('RGB')
+    crop = im.crop((1490, 0, 2880, 1160)).resize((480, 401), Image.LANCZOS)  # the side panel with the three people only
+    x, y = 660, 115
+    mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
+    bg.paste(crop, (x, y), mask)
+    d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
+    bg.save('public/og/humaans-people-behind-the-number.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('humaans-people-behind-the-number')
+
+
+card_humaans()
+
+
+# Palantir page (/for/palantir): a title card with one crop of the stopped at step 3 callout and the first checks (no logo or wordmark in the crop).
+def card_palantir():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    text_block(d, 'Showing which setting stops a named person from opening a custom Foundry application', ['An unsolicited concept for', "Foundry Developer Console"], 560)
+    im = Image.open('public/images/palantir-why-they-cannot-open-it/screens/s02.webp').convert('RGB')
+    crop = im.crop((1340, 285, 2830, 1560)).resize((450, 385), Image.LANCZOS)  # the callout and the first three checks only
+    x, y = 690, 123
+    mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
+    bg.paste(crop, (x, y), mask)
+    d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
+    bg.save('public/og/palantir-why-they-cannot-open-it.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('palantir-why-they-cannot-open-it')
+
+
+card_palantir()

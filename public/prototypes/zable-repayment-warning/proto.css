@@ -1,0 +1,174 @@
+/* Concept prototype: Zable repayment warning. Unsolicited concept for the Zable app, not affiliated with Zable or Lendable.
+   Screen styles are carried over from the static build (gen.mjs). The additions are at the end. */
+@font-face { font-family: 'Hanken Grotesk'; font-weight: 400; font-style: normal; font-display: swap; src: url('fonts/hanken-grotesk-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-weight: 500; font-style: normal; font-display: swap; src: url('fonts/hanken-grotesk-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-weight: 600; font-style: normal; font-display: swap; src: url('fonts/hanken-grotesk-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-weight: 700; font-style: normal; font-display: swap; src: url('fonts/hanken-grotesk-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Bricolage Grotesque'; font-weight: 700; font-style: normal; font-display: swap; src: url('fonts/bricolage-grotesque-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Bricolage Grotesque'; font-weight: 800; font-style: normal; font-display: swap; src: url('fonts/bricolage-grotesque-latin-800-normal.woff2') format('woff2'); }
+
+:root{--yellow:#fff56b;--ever:#0a3a36;--ink:#1f1f1f;--bg:#f7f7f7;--card:#fff;--mute:#55635f;--line:#e6e8e6;--pink:#fdbeff;--lime:#d1ffc0;--blue:#c5d5ff;--orange:#ffd48a;--red:#d92d20;
+ --t12:12px;--t14:14px;--t16:16px;--t18:18px;--t22:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hanken Grotesk',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.ph{min-height:100%;position:relative;display:flex;flex-direction:column;background:var(--bg);font-size:var(--t16);line-height:1.3;font-family:'Hanken Grotesk',sans-serif;color:var(--ink)}
+.disp{font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif}
+[data-act]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* status bar */
+.status{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 34px;font-weight:700;font-size:15px;position:relative;z-index:2}
+.status .r{display:flex;gap:6px;align-items:center}
+/* home */
+.home{flex:1;display:flex;flex-direction:column;position:relative}
+.home .wash{position:absolute;left:0;right:0;top:0;z-index:0}
+.home>*:not(.wash){position:relative;z-index:1}
+.hdr{display:flex;align-items:center;gap:10px;padding:2px 16px 0;height:42px}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#c5d5ff,#e7d3ff);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:var(--t12);color:var(--ever);flex:none}
+.prem{font-weight:600;font-size:var(--t14);color:var(--ever);text-decoration:underline;text-decoration-color:#2f8f5b;text-underline-offset:3px;text-decoration-thickness:2px}
+.chip{margin-left:auto;display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:15px;background:rgba(10,58,53,.12);font-weight:600;font-size:var(--t12);color:var(--ever)}
+.bell{width:36px;height:36px;border-radius:50%;background:rgba(10,58,53,.12);display:flex;align-items:center;justify-content:center;color:var(--ever);position:relative;flex:none}
+.bell b{position:absolute;right:-1px;top:-2px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:var(--t12);font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+.ban{margin:10px 16px 0;height:64px;border-radius:16px;display:flex;align-items:center;gap:12px;padding:0 14px 0 10px;background:linear-gradient(100deg,#f3c6f7 0%,#c9d3ff 45%,#cfeedd 100%)}
+.ban .tx{flex:1}
+.ban .t{font-weight:600;font-size:var(--t14);color:var(--ink);line-height:1.2}
+.ban .s{font-weight:500;font-size:var(--t14);color:#145a38;margin-top:2px}
+.bal{text-align:center;margin-top:26px;position:relative}
+.bal .lb{font-size:var(--t14);color:var(--mute);font-weight:500}
+.amt{display:flex;justify-content:center;align-items:baseline;gap:2px;margin-top:6px;color:var(--ever);position:relative}
+.amt .cur{font-family:'Bricolage Grotesque';font-weight:700;font-size:22px}
+.amt .w{font-family:'Bricolage Grotesque';font-weight:800;font-size:46px;letter-spacing:-1px;line-height:1}
+.amt .p{font-family:'Bricolage Grotesque';font-weight:700;font-size:24px}
+.amt .go{position:absolute;left:calc(50% + 78px);top:8px;width:34px;height:34px;border-radius:50%;background:rgba(10,58,53,.12);display:flex;align-items:center;justify-content:center;color:var(--ever)}
+.bal .av2{font-size:var(--t14);color:var(--mute);font-weight:500;margin-top:8px}
+.ready{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:var(--t14);font-weight:600;color:var(--ever)}
+.ready i{width:20px;height:20px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center;font-style:normal}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 24px;border-radius:21px;background:var(--ever);color:#fff;font-weight:600;font-size:var(--t14);border:0;font-family:inherit}
+.pill.big{height:52px;border-radius:26px;font-size:var(--t16);width:100%}
+.pill.alt{background:transparent;color:var(--ever);box-shadow:inset 0 0 0 2px var(--ever)}
+.paywrap{text-align:center;margin-top:16px}
+.card{margin:0 16px;background:var(--card);border-radius:16px;box-shadow:0 1px 2px rgba(10,58,53,.06)}
+.fy{margin-top:12px;padding:14px 14px 4px}
+.fy h3{font-size:var(--t14);font-weight:500;color:var(--mute);margin-bottom:6px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0}
+.row .ar{width:44px;flex:none;display:flex;justify-content:center}
+.row .tx{flex:1}
+.row .t{font-size:var(--t16);font-weight:600;color:var(--ink);line-height:1.25}
+.row .s{font-size:var(--t14);color:var(--mute);margin-top:2px;line-height:1.3}
+.row .go{color:var(--ever);flex:none}
+.tabs{margin-top:auto;flex:none;height:86px;background:rgba(255,255,255,.96);border-top:1px solid var(--line);display:flex;padding:10px 4px 0;position:sticky;bottom:0;z-index:5}
+.tabs .tb{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:#66726e;font-size:var(--t12);font-weight:500}
+.tabs .tb.on{color:var(--ink);font-weight:700}
+.tabs:after{content:'';position:absolute;left:50%;bottom:8px;width:128px;height:5px;margin-left:-64px;border-radius:3px;background:#1f1f1f}
+.spacer{height:24px;flex:none}
+/* notice */
+.notice{margin-top:22px;padding:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px 0 9px;border-radius:14px;font-size:var(--t12);font-weight:700;color:var(--ever)}
+.tag.warn{background:var(--orange)}
+.tag.bad{background:#ffc9c2}
+.tag.ok{background:var(--lime)}
+.notice h4{font-size:var(--t18);font-weight:600;margin-top:12px;line-height:1.25;color:var(--ink)}
+.notice p{font-size:var(--t14);color:var(--mute);margin-top:6px;line-height:1.4}
+.notice .pill{margin-top:14px}
+b.m,.m{color:var(--ever);font-weight:700}
+/* flow screens */
+.flow{flex:1;display:flex;flex-direction:column;position:relative;background:linear-gradient(180deg,#fff56b 0,#fff9a8 70px,var(--bg) 200px)}
+.bar{height:52px;flex:none;display:flex;align-items:center;padding:0 16px;position:relative}
+.bar .bk{width:36px;height:36px;border-radius:50%;background:rgba(10,58,53,.12);display:flex;align-items:center;justify-content:center;color:var(--ever);position:relative;z-index:1}
+.bar h2{position:absolute;left:0;right:0;text-align:center;font-size:var(--t16);font-weight:600;color:var(--ever);pointer-events:none}
+.pad{padding:8px 16px 28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pad .card{margin:0}
+.h1{font-family:'Bricolage Grotesque';font-weight:700;font-size:var(--t22);line-height:1.15;color:var(--ever);letter-spacing:-.2px}
+.kv{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:var(--t14)}
+.kv:first-child{border-top:0}
+.kv.col{flex-direction:column;gap:3px}.kv.col b{text-align:left}
+.kv span{color:var(--mute);flex:none}
+.kv b{font-weight:600;text-align:right;color:var(--ink);font-size:var(--t14)}
+.kv b.m{color:var(--ever)}
+.blk{padding:16px}
+.fig{font-family:'Bricolage Grotesque';font-weight:800;font-size:36px;color:var(--ever);letter-spacing:-.5px;line-height:1}
+.cap{font-size:var(--t14);color:var(--mute);line-height:1.4}
+.txt{font-size:var(--t14);color:var(--ink);line-height:1.45}
+.sec{font-size:var(--t14);font-weight:600;color:var(--ever);margin:10px 4px 0}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:14px}
+.opt .tile{width:44px;height:44px;border-radius:12px;background:var(--lime);display:flex;align-items:center;justify-content:center;color:var(--ever);flex:none}
+.opt:nth-of-type(2) .tile{background:var(--blue)}
+.opt .tx{flex:1}
+.opt .t{font-size:var(--t16);font-weight:600;line-height:1.25}
+.opt .s{font-size:var(--t14);color:var(--mute);margin-top:3px;line-height:1.4}
+.opt .go{color:var(--ever);align-self:center;flex:none}
+.note{display:flex;gap:10px;align-items:flex-start;font-size:var(--t14);color:var(--ink);line-height:1.45}
+.note svg{flex:none;color:var(--ever);margin-top:1px}
+.bnk{display:flex;gap:12px;align-items:center}
+.bnk .tile{width:48px;height:48px;border-radius:12px;background:var(--blue);display:flex;align-items:center;justify-content:center;color:var(--ever)}
+.list{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.list div{display:flex;gap:10px;align-items:flex-start;font-size:var(--t14);line-height:1.4}
+.list svg{flex:none;color:var(--ever);margin-top:1px}
+.wait{display:flex;gap:14px;align-items:center;padding:16px;background:#fff;border-radius:16px;box-shadow:inset 0 0 0 2px var(--ever)}
+.spin{width:28px;height:28px;border-radius:50%;border:3px solid rgba(10,58,53,.18);border-top-color:var(--ever);flex:none}
+.wait .t{font-size:var(--t16);font-weight:600}
+.wait .s{font-size:var(--t14);color:var(--mute);margin-top:2px;line-height:1.4}
+.link{text-align:center;font-size:var(--t14);font-weight:600;color:var(--ever);text-decoration:underline;text-underline-offset:3px;padding:8px}
+.done{text-align:center;padding:12px 8px 4px}
+.done .circle{width:72px;height:72px;border-radius:50%;background:var(--lime);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;color:var(--ever)}
+.done .h1{margin-bottom:10px}
+.done p{font-size:var(--t16);color:var(--ink);line-height:1.45}
+.scrim{position:absolute;inset:0;background:rgba(10,32,30,.45);z-index:5;display:block;width:100%;height:100%}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:10px 16px 28px;z-index:6;display:flex;flex-direction:column;gap:12px}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:#cfd4d2;margin:0 auto 6px}
+.field{display:flex;align-items:center;gap:10px;height:56px;border-radius:14px;padding:0 16px;box-shadow:inset 0 0 0 2px var(--ever);font-size:var(--t16);color:var(--mute)}
+.field b{font-family:'Bricolage Grotesque';font-size:var(--t22);font-weight:700;color:var(--ever)}
+.dates{background:var(--bg);border-radius:14px;padding:4px 14px}
+
+/* ================= prototype additions ================= */
+[data-act]:focus-visible{outline:2px solid var(--ever);outline-offset:2px}
+.scr[data-screen="s06"] .sheet [data-act]:focus-visible{outline-offset:-2px}
+.pg{display:contents}
+.pill:active,.opt:active,.row:active,.wait:active,.link:active,.bk:active,.ban:active,.chip:active,.bell:active,.tb:active,.ready:active{opacity:.82}
+button.scrim{border:0;padding:0;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+
+/* page frame and scaling */
+html,body{margin:0;overflow:hidden;height:100%}
+body{background:#fff}
+html.standalone body{background:#e9e8e4}
+html.framed,html.framed body{background:#fff}
+#stage{position:absolute;inset:0;overflow:hidden}
+#scaler{position:absolute;left:var(--x,0px);top:var(--y,0px);width:360px;height:780px;transform:scale(var(--s,1));transform-origin:0 0}
+.frame{width:360px;height:780px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:16px;line-height:1.3}
+html.standalone .frame{box-shadow:0 2px 16px rgba(0,0,0,.2)}
+.fineprint{position:absolute;left:var(--x,0px);width:calc(360px * var(--s,1));top:calc(var(--y,0px) + 780px * var(--s,1) + 8px);margin:0;text-align:center;font:400 11px/1.4 'Hanken Grotesk',system-ui,sans-serif;color:#5c5c63}
+html.framed .fineprint,html.static .fineprint{display:none}
+
+/* screen layers: each one scrolls on its own */
+#view{position:absolute;inset:0}
+.scr{position:absolute;inset:0;background:var(--bg);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none;width:0;height:0}
+.scr:focus{outline:none}
+.scr.out{pointer-events:none}
+html.static .scr{overflow:hidden}
+
+/* toast */
+.toast{position:absolute;left:24px;right:24px;bottom:40px;z-index:20;background:var(--ever);color:#fff;border-radius:12px;padding:12px 16px;font:600 14px/1.35 'Hanken Grotesk',system-ui,sans-serif;text-align:center;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity 160ms ease-out,transform 160ms ease-out}
+.toast.show{opacity:1;transform:none}
+
+/* ---------- motion. Only in .scr.live, which the script adds when motion is allowed ---------- */
+@keyframes scr-in{from{opacity:0}to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sheet-up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes sheet-down{from{transform:none}to{transform:translateY(100%)}}
+@keyframes scrim-in{from{opacity:0}to{opacity:1}}
+@keyframes scrim-out{from{opacity:1}to{opacity:0}}
+.scr.fade-in{animation:scr-in 160ms ease-out backwards}
+.scr.live .spin{animation:spin 900ms linear infinite}
+.scr.live .sheet{animation:sheet-up 260ms cubic-bezier(.2,.8,.2,1) backwards}
+.scr.live .scrim{animation:scrim-in 200ms ease-out backwards}
+/* closing the sheet: the page underneath is the same page, so only the sheet and the scrim leave */
+.scr.closing{background:transparent}
+.scr.closing .ph,.scr.closing .flow{background:none}
+.scr.closing .pg{visibility:hidden}
+.scr.closing .sheet{animation:sheet-down 220ms cubic-bezier(.4,0,1,1) forwards}
+.scr.closing .scrim{animation:scrim-out 220ms ease-out forwards}
+
+html.static *,html.static *::before,html.static *::after{animation:none !important;transition:none !important}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+html.static #scaler{transform:none}

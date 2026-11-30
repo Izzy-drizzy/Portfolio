@@ -33,6 +33,14 @@ const CaseStudyAsosOutfitInYourSize = lazy(() => import('./pages/CaseStudyAsosOu
 const CaseStudyBeamCheckBeforeYouCopy = lazy(() => import('./pages/CaseStudyBeamCheckBeforeYouCopy.tsx'));
 const CaseStudySpruceInputsNobodyChecked = lazy(() => import('./pages/CaseStudySpruceInputsNobodyChecked.tsx'));
 const CaseStudyAlphaSenseWhatTheResearchAssumed = lazy(() => import('./pages/CaseStudyAlphaSenseWhatTheResearchAssumed.tsx'));
+const CaseStudyYonderBlockedPayment = lazy(() => import('./pages/CaseStudyYonderBlockedPayment.tsx'));
+const CaseStudyBlacklaneChauffeurConfirmed = lazy(() => import('./pages/CaseStudyBlacklaneChauffeurConfirmed.tsx'));
+const CaseStudyZableRepaymentWarning = lazy(() => import('./pages/CaseStudyZableRepaymentWarning.tsx'));
+const CaseStudySothebysWhereYourItemIs = lazy(() => import('./pages/CaseStudySothebysWhereYourItemIs.tsx'));
+const CaseStudyFacultyChallengeAnAssumption = lazy(() => import('./pages/CaseStudyFacultyChallengeAnAssumption.tsx'));
+const CaseStudySpendeskWhereAFieldCameFrom = lazy(() => import('./pages/CaseStudySpendeskWhereAFieldCameFrom.tsx'));
+const CaseStudyHumaansPeopleBehindTheNumber = lazy(() => import('./pages/CaseStudyHumaansPeopleBehindTheNumber.tsx'));
+const CaseStudyPalantirWhyTheyCannotOpenIt = lazy(() => import('./pages/CaseStudyPalantirWhyTheyCannotOpenIt.tsx'));
 const CaseStudyArtboxHQ = lazy(() => import('./pages/CaseStudyArtboxHQ.tsx'));
 import './index.css';
 
@@ -81,6 +89,14 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/for/beam" element={<CaseStudyBeamCheckBeforeYouCopy />} />
           <Route path="/for/spruce" element={<CaseStudySpruceInputsNobodyChecked />} />
           <Route path="/for/alphasense" element={<CaseStudyAlphaSenseWhatTheResearchAssumed />} />
+          <Route path="/for/yonder" element={<CaseStudyYonderBlockedPayment />} />
+          <Route path="/for/blacklane" element={<CaseStudyBlacklaneChauffeurConfirmed />} />
+          <Route path="/for/zable" element={<CaseStudyZableRepaymentWarning />} />
+          <Route path="/for/sothebys" element={<CaseStudySothebysWhereYourItemIs />} />
+          <Route path="/for/faculty" element={<CaseStudyFacultyChallengeAnAssumption />} />
+          <Route path="/for/spendesk" element={<CaseStudySpendeskWhereAFieldCameFrom />} />
+          <Route path="/for/humaans" element={<CaseStudyHumaansPeopleBehindTheNumber />} />
+          <Route path="/for/palantir" element={<CaseStudyPalantirWhyTheyCannotOpenIt />} />
         </Routes>
         </Suspense>
       </BrowserRouter>

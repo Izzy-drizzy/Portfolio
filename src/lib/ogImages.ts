@@ -28,4 +28,12 @@ export const OG_IMAGES: Record<string, string> = {
   '/for/beam': '/og/beam-check-before-you-copy.jpg',
   '/for/spruce': '/og/spruce-inputs-nobody-checked.jpg',
   '/for/alphasense': '/og/alphasense-what-the-research-assumed.jpg',
+  '/for/yonder': '/og/yonder-blocked-payment.jpg',
+  '/for/blacklane': '/og/blacklane-chauffeur-confirmed.jpg',
+  '/for/zable': '/og/zable-repayment-warning.jpg',
+  '/for/sothebys': '/og/sothebys-where-your-item-is.jpg',
+  '/for/faculty': '/og/faculty-challenge-an-assumption.jpg',
+  '/for/spendesk': '/og/spendesk-where-a-field-came-from.jpg',
+  '/for/humaans': '/og/humaans-people-behind-the-number.jpg',
+  '/for/palantir': '/og/palantir-why-they-cannot-open-it.jpg',
 };
