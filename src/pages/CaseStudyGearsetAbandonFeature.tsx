@@ -125,7 +125,7 @@ export default function CaseStudyGearsetAbandonFeature() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SEO title="Removing a feature from every environment it has already been promoted to" description="An unsolicited concept for Gearset Pipelines. Not affiliated with Gearset." path="/for/gearset" noindex />
+      <SEO title="Designing feature removal in Gearset Pipelines for teams abandoning a promoted change" description="Unsolicited concept, not affiliated with Gearset. An Abandon feature action works out where a feature has reached and prepares its removal as an ordinary pull request, a proposed code change." path="/for/gearset" noindex />
       <Navigation onOpenContact={() => setContactOpen(true)} />
       <ReadingProgress />
       <main>
@@ -133,14 +133,14 @@ export default function CaseStudyGearsetAbandonFeature() {
         {/* ── Hero ── */}
         <section className="pt-28 pb-16 px-7 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center overflow-hidden">
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Removing a feature from every environment it has already been promoted to</h1></Reveal>
+            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Designing feature removal in Gearset Pipelines for teams abandoning a promoted change</h1></Reveal>
             <Reveal delay={0.08}>
               <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
-                An unsolicited concept for Gearset Pipelines. Not affiliated with Gearset.
+                An Abandon feature action works out where a feature has reached and prepares its removal as an ordinary pull request, a proposed code change.
               </p>
             </Reveal>
             <Reveal delay={0.16}>
-              <p className="text-xs text-[var(--text-500)] leading-relaxed">Made for: Product Designer, Gearset. November 2026.</p>
+              <p className="text-xs text-[var(--text-500)] leading-relaxed">Unsolicited concept, not affiliated with Gearset. Made for: Product Designer, Gearset. November 2026.</p>
             </Reveal>
             <Reveal delay={0.24}>
               <a href="#prototype" onClick={goToPrototype} className="inline-flex items-center gap-1.5 rounded text-sm text-[#F45D01] underline underline-offset-2 decoration-[#F45D01]/40 hover:decoration-[#F45D01] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text)]">

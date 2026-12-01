@@ -134,7 +134,7 @@ export default function CaseStudyBlacklaneChauffeurConfirmed() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SEO title="Showing a guest whether a chauffeur is confirmed for their pickup, and what happens if that changes" description="An unsolicited concept for the Blacklane app. Not affiliated with Blacklane." path="/for/blacklane" noindex />
+      <SEO title="Designing choices for guests whose chauffeur drops out before pickup" description="Unsolicited concept, not affiliated with Blacklane. The ride screen says in words whether a chauffeur is confirmed, with choices if that changes." path="/for/blacklane" noindex />
       <Navigation onOpenContact={() => setContactOpen(true)} />
       <ReadingProgress />
       <main>
@@ -142,14 +142,14 @@ export default function CaseStudyBlacklaneChauffeurConfirmed() {
         {/* ── Hero ── */}
         <section className="pt-28 pb-16 px-7 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center overflow-hidden">
           <div className="lg:col-span-6 flex flex-col gap-6">
-            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Showing a guest whether a chauffeur is confirmed for their pickup, and what happens if that changes</h1></Reveal>
+            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Designing choices for guests whose chauffeur drops out before pickup</h1></Reveal>
             <Reveal delay={0.08}>
               <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
-                An unsolicited concept for the Blacklane app. Not affiliated with Blacklane.
+                The ride screen says in words whether a chauffeur is confirmed, with choices if that changes.
               </p>
             </Reveal>
             <Reveal delay={0.16}>
-              <p className="text-xs text-[var(--text-500)] leading-relaxed">Made for: Senior Product Designer. November 2026.</p>
+              <p className="text-xs text-[var(--text-500)] leading-relaxed">Unsolicited concept, not affiliated with Blacklane. Made for: Senior Product Designer. November 2026.</p>
             </Reveal>
             <Reveal delay={0.24}>
               <a href="#prototype" onClick={goToPrototype} className="inline-flex items-center gap-1.5 rounded text-sm text-[#F45D01] underline underline-offset-2 decoration-[#F45D01]/40 hover:decoration-[#F45D01] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text)]">

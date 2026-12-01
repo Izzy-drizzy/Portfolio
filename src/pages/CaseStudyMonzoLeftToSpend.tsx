@@ -30,7 +30,7 @@ export default function CaseStudyMonzoLeftToSpend() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SEO title="Left to spend, until payday: a Monzo concept" description="Unsolicited concept for Monzo's Left to spend figure: it follows your pay, shows what you have per day, and opens up the sum behind the number." path="/for/monzo" noindex />
+      <SEO title="Redesigning Monzo's Left to spend for customers paid weekly or fortnightly" description="Unsolicited concept, not affiliated with Monzo. Left to spend reads your pay pattern from incoming salary and opens up its sum so you can correct it." path="/for/monzo" noindex />
       <Navigation onOpenContact={() => setContactOpen(true)} />
       <main>
 
@@ -44,15 +44,15 @@ export default function CaseStudyMonzoLeftToSpend() {
               <span className="text-[var(--text-300)]">Left to spend, until payday</span>
             </motion.div>
             <motion.h1 variants={fadeUp} custom={1} className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">
-              Left to spend, until payday
+              Redesigning Monzo's Left to spend for customers paid weekly or fortnightly
             </motion.h1>
             <motion.p variants={fadeUp} custom={2} className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
-              A concept for Monzo's existing "Left to spend" figure. It reads your pay pattern from your incoming salary, shows how much you have per day until the next payday, and opens up the sum behind the number so you can correct it.
+              Left to spend reads your pay pattern from incoming salary and opens up its sum so you can correct it.
             </motion.p>
             <motion.div variants={fadeUp} custom={3} className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-500)]">
               <span>November 2026</span>
               <span className="w-1 h-1 rounded-full bg-gray-600" />
-              <span>Concept - unsolicited, not affiliated with Monzo</span>
+              <span>Unsolicited concept, not affiliated with Monzo</span>
             </motion.div>
             <motion.div variants={fadeUp} custom={4} className="flex flex-col gap-3">
               <SectionLabel>Project Tags</SectionLabel>

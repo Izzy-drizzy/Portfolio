@@ -133,7 +133,7 @@ export default function CaseStudyZableRepaymentWarning() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SEO title="Telling a card customer days ahead that their repayment will not go through" description="An unsolicited concept for the Zable app. Not affiliated with Zable or Lendable." path="/for/zable" noindex />
+      <SEO title="Designing an early warning for card customers before a repayment fails" description="Unsolicited concept, not affiliated with Zable or Lendable. Days before a repayment, the app checks the paying account can take the money, and Home gives the reason and fixes if not." path="/for/zable" noindex />
       <Navigation onOpenContact={() => setContactOpen(true)} />
       <ReadingProgress />
       <main>
@@ -141,14 +141,14 @@ export default function CaseStudyZableRepaymentWarning() {
         {/* ── Hero ── */}
         <section className="pt-28 pb-16 px-7 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center overflow-hidden">
           <div className="lg:col-span-6 flex flex-col gap-6">
-            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Telling a card customer days ahead that their repayment will not go through</h1></Reveal>
+            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Designing an early warning for card customers before a repayment fails</h1></Reveal>
             <Reveal delay={0.08}>
               <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
-                An unsolicited concept for the Zable app. Not affiliated with Zable or Lendable.
+                Days before a repayment, the app checks the paying account can take the money, and Home gives the reason and fixes if not.
               </p>
             </Reveal>
             <Reveal delay={0.16}>
-              <p className="text-xs text-[var(--text-500)] leading-relaxed">Made for: Senior Product Designer. November 2026.</p>
+              <p className="text-xs text-[var(--text-500)] leading-relaxed">Unsolicited concept, not affiliated with Zable or Lendable. Made for: Senior Product Designer. November 2026.</p>
             </Reveal>
             <Reveal delay={0.24}>
               <a href="#prototype" onClick={goToPrototype} className="inline-flex items-center gap-1.5 rounded text-sm text-[#F45D01] underline underline-offset-2 decoration-[#F45D01]/40 hover:decoration-[#F45D01] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text)]">

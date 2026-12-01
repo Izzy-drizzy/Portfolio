@@ -136,7 +136,7 @@ export default function CaseStudyCorgiContractCheck() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SEO title="Checking an insurance policy against a client contract's requirements" description="An unsolicited concept for Corgi's policyholder platform and the operations tool behind it. Not affiliated with Corgi." path="/for/corgi" noindex />
+      <SEO title="Designing Corgi's policy check for startups matching their cover to a client's contract" description="Unsolicited concept, not affiliated with Corgi. Corgi lists each requirement in a pasted insurance clause beside its source sentence, and says whether the policy meets it." path="/for/corgi" noindex />
       <Navigation onOpenContact={() => setContactOpen(true)} />
       <ReadingProgress />
       <main>
@@ -144,14 +144,14 @@ export default function CaseStudyCorgiContractCheck() {
         {/* ── Hero ── */}
         <section className="pt-28 pb-16 px-7 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center overflow-hidden">
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Checking an insurance policy against a client contract's requirements</h1></Reveal>
+            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Designing Corgi's policy check for startups matching their cover to a client's contract</h1></Reveal>
             <Reveal delay={0.08}>
               <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
-                An unsolicited concept for Corgi's policyholder platform and the operations tool behind it. Not affiliated with Corgi.
+                Corgi lists each requirement in a pasted insurance clause beside its source sentence, and says whether the policy meets it.
               </p>
             </Reveal>
             <Reveal delay={0.16}>
-              <p className="text-xs text-[var(--text-500)] leading-relaxed">Made for: Design Engineer. November 2026.</p>
+              <p className="text-xs text-[var(--text-500)] leading-relaxed">Unsolicited concept, not affiliated with Corgi. Made for: Design Engineer. November 2026.</p>
             </Reveal>
             <Reveal delay={0.24}>
               <a href="#prototype" onClick={goToPrototype} className="inline-flex items-center gap-1.5 rounded text-sm text-[#F45D01] underline underline-offset-2 decoration-[#F45D01]/40 hover:decoration-[#F45D01] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text)]">

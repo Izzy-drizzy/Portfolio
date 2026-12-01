@@ -149,7 +149,7 @@ export default function CaseStudyMonumentHowFarItCanFall() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SEO title="Borrowing against investments: how far they can fall before you must act" description="An unsolicited concept for Monument's lending against investments. Not affiliated with Monument Bank." path="/for/monument" noindex />
+      <SEO title="Designing a market-fall test for clients borrowing against their investments" description="Unsolicited concept, not affiliated with Monument Bank. The loan screen says in pounds how far the portfolio can fall before the client must act, and lets them try a fall first." path="/for/monument" noindex />
       <Navigation onOpenContact={() => setContactOpen(true)} />
       <ReadingProgress />
       <main>
@@ -157,14 +157,14 @@ export default function CaseStudyMonumentHowFarItCanFall() {
         {/* ── Hero ── */}
         <section className="pt-28 pb-16 px-7 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center overflow-hidden">
           <div className="lg:col-span-6 flex flex-col gap-6">
-            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Borrowing against investments: how far they can fall before you must act</h1></Reveal>
+            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Designing a market-fall test for clients borrowing against their investments</h1></Reveal>
             <Reveal delay={0.08}>
               <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
-                An unsolicited concept for Monument's lending against investments. Not affiliated with Monument Bank.
+                The loan screen says in pounds how far the portfolio can fall before the client must act, and lets them try a fall first.
               </p>
             </Reveal>
             <Reveal delay={0.16}>
-              <p className="text-xs text-[var(--text-500)] leading-relaxed">Made for: Product Design Lead, Investment-Backed Lending. November 2026.</p>
+              <p className="text-xs text-[var(--text-500)] leading-relaxed">Unsolicited concept, not affiliated with Monument Bank. Made for: Product Design Lead, Investment-Backed Lending. November 2026.</p>
             </Reveal>
             <Reveal delay={0.24}>
               <a href="#prototype" onClick={goToPrototype} className="inline-flex items-center gap-1.5 rounded text-sm text-[#F45D01] underline underline-offset-2 decoration-[#F45D01]/40 hover:decoration-[#F45D01] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text)]">

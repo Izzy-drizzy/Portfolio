@@ -64,7 +64,7 @@ def card_engine():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 60)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, 'When an ID photo fails: the reason, one tip and three ways to carry on', ["A concept for Engine by Starling's", 'onboarding'], 490)
+    text_block(d, 'Designing options after a failed ID photo for new bank customers', ["A concept for Engine by Starling's", 'onboarding'], 490)
     shots = [('s03', 600, 70), ('s07', 800, 130), ('s09', 1000, 70)]
     for sid, x, y in shots:
         ph = Image.open(f'public/images/engine-id-photo/screens/{sid}.webp').convert('RGB')
@@ -81,7 +81,7 @@ def card_metaview():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, 'A blind spot check on the applicants Metaview rated a poor fit', ['An unsolicited concept for', "Metaview's Application Review"], 480)
+    text_block(d, 'Designing a spot check for recruiters before they reject AI-rated applicants', ['An unsolicited concept for', "Metaview's Application Review"], 480)
     im = Image.open('public/images/metaview-spot-check/screens/s02.webp').convert('RGB')
     crop = im.crop((1464, 0, 2880, 1487)).resize((560, 588), Image.LANCZOS)  # the right-hand panel only
     x, y = 590, 42
@@ -97,7 +97,7 @@ def card_gearset():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, 'Removing a feature from every environment it has already been promoted to', ['An unsolicited concept for', 'Gearset Pipelines'], 530)
+    text_block(d, 'Designing feature removal in Gearset Pipelines for teams abandoning a promoted change', ['An unsolicited concept for', 'Gearset Pipelines'], 530)
     im = Image.open('public/images/gearset-abandon-feature/screens/s03.webp').convert('RGB')
     crop = im.crop((1795, 500, 2800, 1330)).resize((520, 430), Image.LANCZOS)  # the Needs a person panel only
     x, y = 640, 100
@@ -113,7 +113,7 @@ def card_corgi():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 58)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, "Checking an insurance policy against a client contract's requirements", ['An unsolicited concept for', "Corgi's policyholder platform"], 590)
+    text_block(d, "Designing Corgi's policy check for startups matching their cover to a client's contract", ['An unsolicited concept for', "Corgi's policyholder platform"], 590)
     im = Image.open('public/images/corgi-contract-check/screens/s04.webp').convert('RGB')
     crop = im.crop((1760, 43, 2822, 1152)).resize((440, 459), Image.LANCZOS)  # the cyber limit panel only
     x, y = 700, 85
@@ -129,7 +129,7 @@ def card_granola():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, 'One status line that says where your iPhone recording is', ['An unsolicited concept for', 'Granola on iPhone'], 530)
+    text_block(d, "Designing Granola's recording status for people whose notes wait on a connection", ['An unsolicited concept for', 'Granola on iPhone'], 530)
     im = Image.open('public/images/granola-recording-status/screens/s04.webp').convert('RGB')
     crop = im.crop((30, 570, 1050, 1430)).resize((510, 430), Image.LANCZOS)  # the uploading card only
     x, y = 640, 100
@@ -145,7 +145,7 @@ def card_duffel():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, 'A record of every step the Duffel Assistant took, and why', ['An unsolicited concept for', "Duffel's dashboard"], 530)
+    text_block(d, 'Designing approval rules for the Duffel Assistant, for support teams answering to travellers', ['An unsolicited concept for', "Duffel's dashboard"], 530)
     im = Image.open('public/images/duffel-assistant-record/screens/s05.webp').convert('RGB')
     crop = im.crop((160, 530, 2100, 1440)).resize((520, 244), Image.LANCZOS)  # the rules list only
     x, y = 640, 193
@@ -161,7 +161,7 @@ def card_viber():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, "A payment over a new wallet's limit waits while the recipient verifies", ['An unsolicited concept for', 'Viber Pay'], 530)
+    text_block(d, 'Designing verification from a chat message for recipients with a payment waiting', ['An unsolicited concept for', 'Viber Pay'], 530)
     im = Image.open('public/images/viber-money-that-waits/screens/s02.webp').convert('RGB')
     crop = im.crop((30, 1190, 1050, 1730)).resize((520, 275), Image.LANCZOS)  # the bar and the three figures only
     x, y = 640, 178
@@ -179,7 +179,7 @@ def card_arva():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, 'Customer checks that show their evidence and can be overruled with a reason', ['An unsolicited concept for', "Arva's customer profile"], 530)
+    text_block(d, 'Designing a way for analysts to overrule an AI check they disagree with', ['An unsolicited concept for', "Arva's customer profile"], 530)
     im = Image.open('public/images/arva-check-states/screens/s01.webp').convert('RGB')
     crop = im.crop((464, 430, 2800, 1190)).resize((520, 169), Image.LANCZOS)  # the status row and the first checks only
     x, y = 640, 230
@@ -197,7 +197,7 @@ def card_monument():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, 'Borrowing against investments: how far they can fall before you must act', ['An unsolicited concept for', "Monument's lending against", 'investments'], 550)
+    text_block(d, 'Designing a market-fall test for clients borrowing against their investments', ['An unsolicited concept for', "Monument's lending against", 'investments'], 550)
     im = Image.open('public/images/monument-how-far-it-can-fall/screens/s04.webp').convert('RGB')
     crop = im.crop((60, 950, 1020, 1710)).resize((460, 364), Image.LANCZOS)  # the status pill, the headline and the bar only
     x, y = 660, 133
@@ -215,7 +215,7 @@ def card_letly():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, "Showing a landlord where each month's rent is, from due date to their account", ['An unsolicited concept for', 'the landlord account'], 550)
+    text_block(d, "Designing Letly's late rent step for landlords waiting on a withdrawal", ['An unsolicited concept for', 'the landlord account'], 550)
     im = Image.open('public/images/letly-where-the-rent-is/screens/s02.webp').convert('RGB')
     crop = im.crop((40, 450, 1040, 1360)).resize((460, 419), Image.LANCZOS)  # the four steps only
     x, y = 660, 105
@@ -233,7 +233,7 @@ def card_fresha():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, 'Asking Fresha to check a new client fee when the client was already yours', ['An unsolicited concept for', 'the Fresha business app'], 550)
+    text_block(d, 'Designing a way to question a new client fee for business owners', ['An unsolicited concept for', 'the Fresha business app'], 550)
     im = Image.open('public/images/fresha-check-this-fee/screens/s02.webp').convert('RGB')
     crop = im.crop((40, 1385, 1040, 2050)).resize((460, 306), Image.LANCZOS)  # the fee card only
     x, y = 660, 162
@@ -251,7 +251,7 @@ def card_asos():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, 'Stylist outfits that are checked in your size before you see them', ['An unsolicited concept for', 'the ASOS Stylist'], 570)
+    text_block(d, 'Designing size-checked outfits for shoppers buying a whole look', ['An unsolicited concept for', 'the ASOS Stylist'], 570)
     im = Image.open('public/images/asos-outfit-in-your-size/screens/s01.webp').convert('RGB')
     crop = im.crop((10, 812, 1070, 1740)).resize((400, 350), Image.LANCZOS)  # the outfit heading and its first two pieces
     x, y = 680, 140
@@ -269,7 +269,7 @@ def card_beam():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, 'Showing which statements in an AI-drafted note to check before it is copied', ['An unsolicited concept for', 'Beam Notes'], 530)
+    text_block(d, 'Designing a review of AI-drafted visit notes for time-pressed social workers', ['An unsolicited concept for', 'Beam Notes'], 530)
     im = Image.open('public/images/beam-check-before-you-copy/screens/s01.webp').convert('RGB')
     crop = im.crop((548, 420, 2708, 1724)).resize((520, 314), Image.LANCZOS)  # the check bar and the first flagged statements only
     x, y = 640, 158
@@ -287,7 +287,7 @@ def card_spruce():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, 'Flagging the heat loss inputs nobody has checked on site', ['An unsolicited concept for', "Spruce's heat loss design"], 590)
+    text_block(d, "Designing Spruce's heat loss range for installers working from unchecked inputs", ['An unsolicited concept for', "Spruce's heat loss design"], 590)
     im = Image.open('public/images/spruce-inputs-nobody-checked/screens/s01.webp').convert('RGB')
     crop = im.crop((140, 230, 1020, 1300)).resize((330, 401), Image.LANCZOS)  # the heat loss range and the three inputs only
     x, y = 700, 115
@@ -305,7 +305,7 @@ def card_alphasense():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, 'A research run that lists its assumptions and lets you change them', ['An unsolicited concept for', 'Deep Research'], 570)
+    text_block(d, 'Designing partial reruns for analysts changing wrong assumptions in an AI report', ['An unsolicited concept for', 'Deep Research'], 570)
     im = Image.open('public/images/alphasense-what-the-research-assumed/screens/s01.webp').convert('RGB')
     crop = im.crop((1960, 120, 2870, 1330)).resize((400, 532), Image.LANCZOS)  # the Assumed so far panel only
     x, y = 680, 49
@@ -318,14 +318,14 @@ def card_alphasense():
 card_alphasense()
 
 
-# Yonder page (/for/yonder): a title card with one crop of the reason and the slide to confirm (no logo or wordmark in the crop).
+# Yonder page (/for/yonder): a title card with one crop of the steps of the account check (no logo or wordmark in the crop).
 def card_yonder():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, 'Clearing a stopped card payment from the app and showing where a longer account check stands', ['An unsolicited concept for', 'the Yonder app'], 550)
-    im = Image.open('public/images/yonder-blocked-payment/screens/s02.webp').convert('RGB')
-    crop = im.crop((20, 1040, 700, 1493)).resize((460, 306), Image.LANCZOS)  # the reason and the slide only
+    text_block(d, 'Designing a progress trail for customers waiting on an account review', ['An unsolicited concept for', 'the Yonder app'], 550)
+    im = Image.open('public/images/yonder-blocked-payment/screens/s07.webp').convert('RGB')
+    crop = im.crop((20, 235, 700, 688)).resize((460, 306), Image.LANCZOS)  # the steps of the account check only
     x, y = 660, 162
     mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
     bg.paste(crop, (x, y), mask)
@@ -341,7 +341,7 @@ def card_blacklane():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, 'Showing a guest whether a chauffeur is confirmed for their pickup, and what happens if that changes', ['An unsolicited concept for', 'the Blacklane app'], 550)
+    text_block(d, 'Designing choices for guests whose chauffeur drops out before pickup', ['An unsolicited concept for', 'the Blacklane app'], 550)
     im = Image.open('public/images/blacklane-chauffeur-confirmed/screens/s02.webp').convert('RGB')
     crop = im.crop((20, 230, 700, 683)).resize((460, 306), Image.LANCZOS)  # the status and the time only
     x, y = 660, 162
@@ -359,7 +359,7 @@ def card_zable():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, 'Telling a card customer days ahead that their repayment will not go through', ['An unsolicited concept for', 'the Zable app'], 550)
+    text_block(d, 'Designing an early warning for card customers before a repayment fails', ['An unsolicited concept for', 'the Zable app'], 550)
     im = Image.open('public/images/zable-repayment-warning/screens/s01.webp').convert('RGB')
     crop = im.crop((20, 725, 700, 1178)).resize((460, 306), Image.LANCZOS)  # the warning card only
     x, y = 660, 162
@@ -377,7 +377,7 @@ def card_sothebys():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, 'Telling a seller who has their item and the date they will hear back', ['An unsolicited concept for', "selling with Sotheby's online"], 560)
+    text_block(d, "Designing Sotheby's answer date for sellers waiting to hear back", ['An unsolicited concept for', "selling with Sotheby's online"], 560)
     im = Image.open('public/images/sothebys-where-your-item-is/screens/s02.webp').convert('RGB')
     crop = im.crop((1814, 640, 2794, 1728)).resize((400, 444), Image.LANCZOS)  # the status, the specialist, the answer date and the record only
     x, y = 710, 93
@@ -395,7 +395,7 @@ def card_faculty():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, 'Showing the assumptions behind a recommendation so a user can challenge one and see what changes', ['An unsolicited concept for', 'Faculty Frontier'], 530)
+    text_block(d, "Designing a way for operations leads to challenge a recommendation's assumptions", ['An unsolicited concept for', 'Faculty Frontier'], 530)
     im = Image.open('public/images/faculty-challenge-an-assumption/screens/s01.webp').convert('RGB')
     crop = im.crop((1200, 820, 2860, 1740)).resize((520, 288), Image.LANCZOS)  # the four assumptions only
     x, y = 640, 171
@@ -413,7 +413,7 @@ def card_spendesk():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, 'Showing where each field on a supplier invoice came from, and how far a correction reaches', ['An unsolicited concept for', 'Spendesk accounts payable'], 570)
+    text_block(d, "Designing Spendesk's bookkeeping agent for finance teams answerable for every entry", ['An unsolicited concept for', 'Spendesk accounts payable'], 570)
     im = Image.open('public/images/spendesk-where-a-field-came-from/screens/s02.webp').convert('RGB')
     crop = im.crop((1580, 195, 2830, 1990)).resize((336, 482), Image.LANCZOS)  # the needs attention card and the fields only
     x, y = 710, 74
@@ -431,7 +431,7 @@ def card_humaans():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, 'Showing the people behind each attrition figure in a Humaans report', ['An unsolicited concept for', 'Humaans'], 540)
+    text_block(d, 'Designing a list of leavers behind each turnover figure for HR teams', ['An unsolicited concept for', 'Humaans'], 540)
     im = Image.open('public/images/humaans-people-behind-the-number/screens/s03.webp').convert('RGB')
     crop = im.crop((1490, 0, 2880, 1160)).resize((480, 401), Image.LANCZOS)  # the side panel with the three people only
     x, y = 660, 115
@@ -449,7 +449,7 @@ def card_palantir():
     bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
     title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
     sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
-    text_block(d, 'Showing which setting stops a named person from opening a custom Foundry application', ['An unsolicited concept for', "Foundry Developer Console"], 560)
+    text_block(d, 'Designing a step-by-step access check for developers debugging a blocked user', ['An unsolicited concept for', "Foundry Developer Console"], 560)
     im = Image.open('public/images/palantir-why-they-cannot-open-it/screens/s02.webp').convert('RGB')
     crop = im.crop((1340, 285, 2830, 1560)).resize((450, 385), Image.LANCZOS)  # the callout and the first three checks only
     x, y = 690, 123

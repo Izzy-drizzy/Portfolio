@@ -149,7 +149,7 @@ export default function CaseStudyViberMoneyThatWaits() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <SEO title="A payment over a new wallet's limit waits while the recipient verifies" description="An unsolicited concept for Viber Pay. Not affiliated with Rakuten Viber." path="/for/viber" noindex />
+      <SEO title="Designing verification from a chat message for recipients with a payment waiting" description="Unsolicited concept, not affiliated with Rakuten Viber. A payment over a new wallet's limit waits while the recipient verifies from a chat message, then arrives or returns to the sender." path="/for/viber" noindex />
       <Navigation onOpenContact={() => setContactOpen(true)} />
       <ReadingProgress />
       <main>
@@ -157,14 +157,14 @@ export default function CaseStudyViberMoneyThatWaits() {
         {/* ── Hero ── */}
         <section className="pt-28 pb-16 px-7 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center overflow-hidden">
           <div className="lg:col-span-6 flex flex-col gap-6">
-            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">A payment over a new wallet's limit waits while the recipient verifies</h1></Reveal>
+            <Reveal delay={0}><h1 className="text-3xl md:text-4xl font-semibold tracking-tight leading-[1.15]">Designing verification from a chat message for recipients with a payment waiting</h1></Reveal>
             <Reveal delay={0.08}>
               <p className="text-sm text-[var(--text-400)] leading-relaxed max-w-md">
-                An unsolicited concept for Viber Pay. Not affiliated with Rakuten Viber.
+                A payment over a new wallet's limit waits while the recipient verifies from a chat message, then arrives or returns to the sender.
               </p>
             </Reveal>
             <Reveal delay={0.16}>
-              <p className="text-xs text-[var(--text-500)] leading-relaxed">Made for: Product Designer (Mobile Native B2C). November 2026.</p>
+              <p className="text-xs text-[var(--text-500)] leading-relaxed">Unsolicited concept, not affiliated with Rakuten Viber. Made for: Product Designer (Mobile Native B2C). November 2026.</p>
             </Reveal>
             <Reveal delay={0.24}>
               <a href="#prototype" onClick={goToPrototype} className="inline-flex items-center gap-1.5 rounded text-sm text-[#F45D01] underline underline-offset-2 decoration-[#F45D01]/40 hover:decoration-[#F45D01] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text)]">
