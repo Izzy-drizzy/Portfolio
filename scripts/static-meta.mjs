@@ -20,7 +20,7 @@ for (const f of pages) {
 }
 
 // Unlisted pages: marked noindex in the static HTML as well as by the SEO component.
-const NOINDEX_ROUTES = ['/for/monzo', '/for/engine', '/for/metaview', '/for/gearset', '/for/corgi', '/for/granola', '/for/duffel', '/for/viber', '/for/arva', '/for/monument', '/for/letly', '/for/fresha', '/for/asos', '/for/beam', '/for/spruce', '/for/alphasense', '/for/yonder', '/for/blacklane', '/for/zable', '/for/sothebys', '/for/faculty', '/for/spendesk', '/for/humaans', '/for/palantir'];
+const NOINDEX_ROUTES = ['/for/monzo', '/for/engine', '/for/metaview', '/for/gearset', '/for/corgi', '/for/granola', '/for/duffel', '/for/viber', '/for/arva', '/for/monument', '/for/letly', '/for/fresha', '/for/asos', '/for/beam', '/for/spruce', '/for/alphasense', '/for/yonder', '/for/blacklane', '/for/zable', '/for/sothebys', '/for/faculty', '/for/spendesk', '/for/humaans', '/for/palantir', '/for/petsathome'];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 let n = 0;
 for (const { route, image } of routes) {

@@ -36,4 +36,5 @@ export const OG_IMAGES: Record<string, string> = {
   '/for/spendesk': '/og/spendesk-where-a-field-came-from.jpg',
   '/for/humaans': '/og/humaans-people-behind-the-number.jpg',
   '/for/palantir': '/og/palantir-why-they-cannot-open-it.jpg',
+  '/for/petsathome': '/og/petsathome.jpg',
 };

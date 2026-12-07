@@ -460,3 +460,21 @@ def card_palantir():
 
 
 card_palantir()
+
+
+# Pets at Home page (/for/petsathome): a title card with one crop of the purchase cards and the price panel (no logo or wordmark in the crop).
+def card_petsathome():
+    bg = Image.new('RGB', (1200, 630), '#141414'); d = ImageDraw.Draw(bg)
+    title = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 64)
+    sub = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 27)
+    text_block(d, 'Redesigning Subscribe and save for pet owners whose second delivery costs more than the first', ['An unsolicited concept for', 'Pets at Home'], 560)
+    im = Image.open('public/images/petsathome/screens/s01.webp').convert('RGB')
+    crop = im.crop((1690, 900, 2730, 1700)).resize((450, 346), Image.LANCZOS)  # the purchase cards and the price panel only
+    x, y = 690, 142
+    mask = Image.new('L', crop.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), 20, fill=255)
+    bg.paste(crop, (x, y), mask)
+    d.rounded_rectangle((x, y, x + crop.width - 1, y + crop.height - 1), 20, outline='#3A3A3A', width=2)
+    bg.save('public/og/petsathome.jpg', 'JPEG', quality=86, optimize=True, progressive=True); print('petsathome')
+
+
+card_petsathome()

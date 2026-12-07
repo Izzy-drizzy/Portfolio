@@ -41,6 +41,7 @@ const CaseStudyFacultyChallengeAnAssumption = lazy(() => import('./pages/CaseStu
 const CaseStudySpendeskWhereAFieldCameFrom = lazy(() => import('./pages/CaseStudySpendeskWhereAFieldCameFrom.tsx'));
 const CaseStudyHumaansPeopleBehindTheNumber = lazy(() => import('./pages/CaseStudyHumaansPeopleBehindTheNumber.tsx'));
 const CaseStudyPalantirWhyTheyCannotOpenIt = lazy(() => import('./pages/CaseStudyPalantirWhyTheyCannotOpenIt.tsx'));
+const CaseStudyPetsAtHome = lazy(() => import('./pages/CaseStudyPetsAtHome.tsx'));
 const CaseStudyArtboxHQ = lazy(() => import('./pages/CaseStudyArtboxHQ.tsx'));
 import './index.css';
 
@@ -97,6 +98,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/for/spendesk" element={<CaseStudySpendeskWhereAFieldCameFrom />} />
           <Route path="/for/humaans" element={<CaseStudyHumaansPeopleBehindTheNumber />} />
           <Route path="/for/palantir" element={<CaseStudyPalantirWhyTheyCannotOpenIt />} />
+          <Route path="/for/petsathome" element={<CaseStudyPetsAtHome />} />
         </Routes>
         </Suspense>
       </BrowserRouter>
